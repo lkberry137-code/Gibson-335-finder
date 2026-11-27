@@ -97,7 +97,10 @@ POSTCODE_CACHE = {
     "BN22 9BH": (50.7905, 0.2890),  # Eastbourne Bonners Music
     "BB7 9YE": (53.8220, -2.4080),  # Whalley Lancs Reidys Home of Music
     "CA3 8UU": (54.9010, -2.9360),  # Carlisle Rainbow Music
-    "SR1 1AA": (54.9069, -1.3838)   # Sunderland Tyne & Wear
+    "SR1 1AA": (54.9069, -1.3838),  # Sunderland Tyne & Wear
+    "S8 0XL": (53.3569, -1.4823),   # Sheffield Rich Tone Music (Broadfield Rd)
+    "HU17 0NQ": (53.8384, -0.4227), # Beverley Guitar Galleries (Flemingate)
+    "HU1 3NA": (53.7443, -0.3418)   # Hull Gough & Davy (Paragon St)
 }
 
 UK_CITY_POSTCODES = {
@@ -2438,7 +2441,10 @@ def start_server(port=8000):
 
 UK_SHOP_POSTCODES = {
     "wildwire": "YO8 8LZ",          # Selby, North Yorkshire (35 miles from Hull HQ!)
-    "rich tone": "S9 3RP",          # Sheffield (60 miles from Hull HQ!)
+    "rich tone": "S8 0XL",          # Sheffield (Broadfield Rd, ~60 miles from Hull HQ!)
+    "guitar galleries": "HU17 0NQ", # Beverley, East Yorkshire (~9 miles from Hull HQ!)
+    "gough & davy": "HU1 3NA",      # Hull City Centre (Paragon St)
+    "gough and davy": "HU1 3NA",    # Hull City Centre (Paragon St)
     "coda music": "SG6 2AL",        # Hertfordshire
     "peach": "CO4 9QP",             # Colchester
     "guitar village": "GU9 7ND",    # Farnham
@@ -2874,10 +2880,13 @@ INDIE_UK_SHOPS = [
     {"slug": "musicstreet", "name": "Music Street", "base": "https://musicstreet.co.uk", "type": "shopify", "postcode": "PE29 3NW", "city": "Huntingdon", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
     {"slug": "worldguitars", "name": "World Guitars", "base": "https://worldguitars.co.uk", "type": "shopify", "postcode": "GL10 2BG", "city": "Stonehouse", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
     {"slug": "regentsounds", "name": "Regent Sounds", "base": "https://www.regentsounds.com", "type": "shopify", "postcode": "WC2H 8LA", "city": "London", "shipping_cost": 25.0, "shipping_carrier": "Dealer UK Courier: £25.00"},
+    {"slug": "guitargalleries", "name": "Guitar Galleries", "base": "https://www.guitar-galleries.co.uk", "type": "shopify", "postcode": "HU17 0NQ", "city": "Beverley", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery / Local Beverley Pickup"},
+    {"slug": "goughanddavy", "name": "Gough & Davy", "base": "https://goughanddavy.co.uk", "type": "shopify", "postcode": "HU1 3NA", "city": "Hull", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery / Local Hull Pickup"},
+    {"slug": "richtone", "name": "Rich Tone Music", "base": "https://richtonemusic.co.uk", "type": "searchanise", "api_key": "7t8j2b3m5g", "postcode": "S8 0XL", "city": "Sheffield", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
 ]
 
 def harvest_live_indie_shops():
-    """Fetches real, in-stock direct website listings from 10 UK independent guitar shops."""
+    """Fetches real, in-stock direct website listings from UK independent guitar shops."""
     print("\n🏪 Harvesting live in-stock guitars from Independent UK Guitar Shops...")
     harvested = []
     seen_ids = set()
@@ -3016,6 +3025,70 @@ def harvest_live_indie_shops():
                             "shipping_available": True,
                             "shipping_cost": shop["shipping_cost"],
                             "shipping_carrier": shop["shipping_carrier"]
+                        })
+                        shop_count += 1
+                elif shop["type"] == "searchanise":
+                    url = (
+                        f"https://www.searchanise.com/getresults?api_key={urllib.parse.quote(shop['api_key'])}"
+                        f"&q={urllib.parse.quote(q)}&output=json&maxResults=20&restrictBy[quantity]=1,"
+                    )
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                    products = data.get("items") or []
+                    for p in products:
+                        try:
+                            qty = int(float(p.get("quantity") or 0))
+                        except (ValueError, TypeError):
+                            qty = 0
+                        if qty <= 0:
+                            continue
+                        pid = f"indie_{shop['slug']}_{p.get('product_id')}"
+                        if pid in seen_ids:
+                            continue
+                        title = re.sub(r'&#8211;|&#8212;|&amp;', '-', (p.get("title") or "").strip())
+                        tlow = title.lower()
+                        if any(b in tlow for b in bad_terms) and "elitist" not in tlow:
+                            continue
+                        if not any(m in tlow for m in ["335", "345", "535", "es-1", "es-2", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
+                            continue
+                        try:
+                            price = round(float(p.get("price") or 0), 2)
+                        except (ValueError, TypeError):
+                            continue
+                        if price < 600:
+                            continue
+                        desc = re.sub(r'<[^>]+>', ' ', p.get("description") or "")
+                        brand = detect_brand_tier(title, desc)
+                        if brand == "Epiphone (Exclude)" or not is_valid_335_model(title, brand):
+                            continue
+                        seen_ids.add(pid)
+                        full_url = p.get("link") or shop["base"]
+                        img_url = p.get("image_link") or ""
+                        era = detect_era(f"{title} {desc[:300]}")
+                        flags = detect_repair_and_case(title, desc)
+                        is_lefty = detect_dexterity(title, desc)
+                        col_only = any(c in tlow for c in ["collection only", "pick up only", "pickup only"])
+                        harvested.append({
+                            "id": pid,
+                            "title": title,
+                            "price": price,
+                            "source": f"{shop['name']} ({shop['city']})",
+                            "source_type": "indie",
+                            "url": full_url,
+                            "image_url": img_url,
+                            "postcode": shop["postcode"],
+                            "brand_tier": brand,
+                            "year": era["year"],
+                            "era_badge": era["badge"],
+                            "era_boost": era.get("boost", 0.0),
+                            "era_notes": era.get("notes", ""),
+                            "has_case": flags["has_case"],
+                            "has_repair": flags["has_repair"],
+                            "is_left_handed": is_lefty,
+                            "shipping_available": not col_only,
+                            "shipping_cost": 0.0 if col_only else shop["shipping_cost"],
+                            "shipping_carrier": "Collection in Person Only" if col_only else shop["shipping_carrier"]
                         })
                         shop_count += 1
             except Exception:
