@@ -729,6 +729,7 @@ function renderListings() {
           </td>
           <td class="py-2.5 px-2 whitespace-nowrap tabular-nums">
             <div class="font-semibold text-foreground">£${item.price.toLocaleString()}${item.is_auction ? `<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 ml-1">AUCTION</span>` : ''}</div>
+            ${Number(item.direct_savings || 0) >= 25 ? `<div class="text-[10px] font-semibold text-emerald-400" title="${escapeQuotes((item.also_on || []).map(a => `${a.platform}: £${Number(a.price).toLocaleString()}`).join(' • '))}">Save £${Math.round(Number(item.direct_savings)).toLocaleString()} direct</div>` : ''}
             ${item.fake_risk ? `
               <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-cherry text-white shadow-sm" title="${escapeQuotes(item.fake_reason || 'Counterfeit red flag detected')}">
                 <i data-lucide="alert-triangle" class="w-3 h-3"></i>
@@ -838,6 +839,12 @@ function renderListings() {
               <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-cherry text-white shadow-sm" title="${escapeQuotes(item.fake_reason || 'Counterfeit red flag detected')}">
                 <i data-lucide="alert-triangle" class="w-3 h-3"></i>
                 <span>FAKE RISK</span>
+              </span>
+            ` : ''}
+            ${Number(item.direct_savings || 0) >= 25 ? `
+              <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-emerald-500/95 text-background shadow-sm tabular-nums" title="${escapeQuotes('Cheaper direct than ' + (item.also_on || []).map(a => `${a.platform} (£${Number(a.price).toLocaleString()})`).join(', '))}">
+                <i data-lucide="badge-pound-sterling" class="w-3 h-3"></i>
+                <span>SAVE £${Math.round(Number(item.direct_savings)).toLocaleString()} DIRECT</span>
               </span>
             ` : ''}
             ${priceDrop > 0 ? `
@@ -954,6 +961,13 @@ function renderListings() {
               </div>
               <span class="text-lg font-bold tracking-tight text-primary tabular-nums">£${m.trueLandedCost.toLocaleString()}</span>
             </div>
+
+            ${Array.isArray(item.also_on) && item.also_on.length > 0 ? `
+            <div class="border-t border-border/70 pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
+              <span class="font-medium text-emerald-400">Also listed on:</span>
+              ${item.also_on.map(alt => `<a href="${alt.url}" target="_blank" rel="noopener noreferrer" class="underline decoration-border hover:text-foreground hover:decoration-primary tabular-nums">${alt.platform} (£${Number(alt.price).toLocaleString()})</a>`).join('<span>•</span>')}
+            </div>
+            ` : ''}
           </div>
 
           ${item.fake_risk && item.fake_reason ? `

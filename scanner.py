@@ -101,7 +101,10 @@ POSTCODE_CACHE = {
     "SR1 1AA": (54.9069, -1.3838),  # Sunderland Tyne & Wear
     "S8 0XL": (53.3569, -1.4823),   # Sheffield Rich Tone Music (Broadfield Rd)
     "HU17 0NQ": (53.8384, -0.4227), # Beverley Guitar Galleries (Flemingate)
-    "HU1 3NA": (53.7443, -0.3418)   # Hull Gough & Davy (Paragon St)
+    "HU1 3NA": (53.7443, -0.3418),  # Hull Gough & Davy (Paragon St)
+    "NE1 4DW": (54.9693, -1.6156),  # Newcastle GuitarGuitar
+    "CF37 5UR": (51.5920, -3.3208), # Pontypridd A Strings (South Wales)
+    "EX1 1JR": (50.7222, -3.5327)   # Exeter Manson Guitar Works (Devon)
 }
 
 UK_CITY_POSTCODES = {
@@ -2920,6 +2923,11 @@ INDIE_UK_SHOPS = [
     {"slug": "guitargalleries", "name": "Guitar Galleries", "base": "https://www.guitar-galleries.co.uk", "type": "shopify", "postcode": "HU17 0NQ", "city": "Beverley", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery / Local Beverley Pickup"},
     {"slug": "goughanddavy", "name": "Gough & Davy", "base": "https://goughanddavy.co.uk", "type": "shopify", "postcode": "HU1 3NA", "city": "Hull", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery / Local Hull Pickup"},
     {"slug": "richtone", "name": "Rich Tone Music", "base": "https://richtonemusic.co.uk", "type": "searchanise", "api_key": "7t8j2b3m5g", "postcode": "S8 0XL", "city": "Sheffield", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
+    {"slug": "guitarguitar", "name": "GuitarGuitar", "base": "https://www.guitarguitar.co.uk", "type": "guitarguitar", "postcode": "NE1 4DW", "city": "Newcastle / UK", "shipping_cost": 0.0, "shipping_carrier": "Free Next-Day UK Delivery"},
+    {"slug": "bonners", "name": "Bonners Music", "base": "https://www.bonnersmusic.co.uk", "type": "shopify", "postcode": "BN22 9BH", "city": "Eastbourne", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
+    {"slug": "rollys", "name": "Rolly's Guitars", "base": "https://rollysguitars.co.uk", "type": "woo", "postcode": "CV47 0AA", "city": "Southam", "shipping_cost": 25.0, "shipping_carrier": "Dealer UK Courier: £25.00"},
+    {"slug": "astrings", "name": "A Strings", "base": "https://www.astrings.co.uk", "type": "shopify", "postcode": "CF37 5UR", "city": "Pontypridd", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
+    {"slug": "mansons", "name": "Manson Guitar Works", "base": "https://www.mansonguitarworks.com", "type": "shopify", "postcode": "EX1 1JR", "city": "Exeter", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
 ]
 
 def harvest_live_indie_shops():
@@ -3143,6 +3151,91 @@ def harvest_live_indie_shops():
                             "shipping_carrier": "Collection in Person Only" if col_only else shop["shipping_carrier"]
                         })
                         shop_count += 1
+                elif shop["type"] == "guitarguitar":
+                    from bs4 import BeautifulSoup
+                    gg_headers = {
+                        "User-Agent": headers["User-Agent"],
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    }
+                    url = f"{shop['base']}/search/?Query={urllib.parse.quote(q)}"
+                    req = urllib.request.Request(url, headers=gg_headers)
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        html = resp.read().decode("utf-8", errors="ignore")
+                    soup = BeautifulSoup(html, "html.parser")
+                    for card in soup.select(".product"):
+                        card_text = card.get_text(" ", strip=True)
+                        card_low = card_text.lower()
+                        if any(oos in card_low for oos in ["awaiting stock", "out of stock", "pre-order", "sold out", "discontinued"]):
+                            continue
+                        if "in stock" not in card_low and "get it " not in card_low:
+                            continue
+                        href = card.get("href", "") if card.name == "a" else ""
+                        if not href:
+                            link_el = card.find("a", href=re.compile(r"/product/"))
+                            href = link_el.get("href", "") if link_el else ""
+                        if not href or "/product/" not in href:
+                            continue
+                        m_pid = re.search(r"/product/([^/-]+)", href)
+                        pid = f"indie_{shop['slug']}_{m_pid.group(1) if m_pid else abs(hash(href))}"
+                        if pid in seen_ids:
+                            continue
+                        title_el = card.select_one("h3, .title, .product-title") or card
+                        title = re.sub(r"\s+", " ", title_el.get_text(" ", strip=True)).strip()
+                        title = re.sub(r"^(?:New Arrival|Pre-Owned|Used|Sale)\s+", "", title, flags=re.I).strip()
+                        # Strip trailing review count / price if fallback link_el was used
+                        title = re.sub(r"\s*\(\d+\)\s*£.*$", "", title).strip()
+                        title = re.sub(r"\s*£[\d,]+.*$", "", title).strip()
+                        tlow = title.lower()
+                        if any(b in tlow for b in bad_terms) and "elitist" not in tlow:
+                            continue
+                        if not any(m in tlow for m in ["335", "345", "535", "es-1", "es-2", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
+                            continue
+                        m_price = re.search(r"£\s*([\d,]+)(?:\.\s*(\d{2}))?", card_text)
+                        if not m_price:
+                            continue
+                        try:
+                            price = round(float(m_price.group(1).replace(",", "") + ("." + m_price.group(2) if m_price.group(2) else "")), 2)
+                        except (ValueError, TypeError):
+                            continue
+                        if price < 600:
+                            continue
+                        brand = detect_brand_tier(title, "")
+                        if brand == "Epiphone (Exclude)" or not is_valid_335_model(title, brand):
+                            continue
+                        seen_ids.add(pid)
+                        full_url = f"{shop['base']}{href}" if href.startswith("/") else href
+                        img_el = card.find("img")
+                        img_url = ""
+                        if img_el:
+                            raw_img = img_el.get("data-src") or img_el.get("src") or ""
+                            if raw_img.startswith("//"):
+                                raw_img = "https:" + raw_img
+                            img_url = raw_img.split("?")[0] if raw_img else ""
+                        era = detect_era(title)
+                        flags = detect_repair_and_case(title, "")
+                        is_lefty = detect_dexterity(title, "")
+                        harvested.append({
+                            "id": pid,
+                            "title": title,
+                            "price": price,
+                            "source": f"{shop['name']} ({shop['city']})",
+                            "source_type": "indie",
+                            "url": full_url,
+                            "image_url": img_url,
+                            "postcode": shop["postcode"],
+                            "brand_tier": brand,
+                            "year": era["year"],
+                            "era_badge": era["badge"],
+                            "era_boost": era.get("boost", 0.0),
+                            "era_notes": era.get("notes", ""),
+                            "has_case": flags["has_case"],
+                            "has_repair": flags["has_repair"],
+                            "is_left_handed": is_lefty,
+                            "shipping_available": True,
+                            "shipping_cost": shop["shipping_cost"],
+                            "shipping_carrier": shop["shipping_carrier"]
+                        })
+                        shop_count += 1
             except Exception:
                 continue
         if shop_count > 0:
@@ -3256,6 +3349,194 @@ def harvest_live_facebook_apify(token, actor_id="apify/facebook-marketplace-scra
     return harvested, True
 
 
+_DEALER_ALIASES = [
+    ("richtone", ["rich tone", "richtonemusic", "richtone"]),
+    ("jordan", ["jordan guitars", "jordanguitars"]),
+    ("soundaffects", ["soundaffects", "sound affects"]),
+    ("atb", ["atb guitars", "atbguitars"]),
+    ("bonners", ["bonners music", "bonnersmusic", "bonners"]),
+    ("rollys", ["rolly's guitars", "rollys guitars", "rollysguitars"]),
+    ("fairdeal", ["fair deal music", "fairdealmusic"]),
+    ("guitarvillage", ["guitar village", "guitarvillage"]),
+    ("notom", ["no.tom", "notom"]),
+    ("wunjo", ["wunjo"]),
+    ("musicstreet", ["music street", "musicstreet"]),
+    ("worldguitars", ["world guitars", "worldguitars"]),
+    ("regentsounds", ["regent sounds", "regentsounds"]),
+    ("guitarguitar", ["guitarguitar"]),
+    ("astrings", ["a strings", "astrings"]),
+    ("mansons", ["manson guitar", "mansons"]),
+    ("guitargalleries", ["guitar galleries", "guitargalleries"]),
+    ("goughanddavy", ["gough & davy", "gough and davy", "goughanddavy"]),
+    ("squealingpig", ["squealing pig", "squealingpig"]),
+    ("wildwire", ["wildwire"]),
+    ("denmarkstreet", ["denmark street", "londonvintagegts", "london vintage"]),
+    ("fatbottom", ["fat bottom", "fatbottom"]),
+    ("coda", ["coda music", "codamusic"]),
+    ("peach", ["peach guitars", "peachguitars"]),
+    ("reidys", ["reidys", "reidy's"]),
+    ("rainbow", ["rainbow music", "rainbowmusic"]),
+]
+
+_DEDUP_STOPWORDS = {
+    "gibson", "usa", "electric", "guitar", "semi", "hollow", "semihollow", "hollowbody",
+    "with", "and", "the", "in", "for", "2nd", "hand", "second", "used", "pre", "owned",
+    "preowned", "ohsc", "case", "hardcase", "hard", "original", "collection", "only",
+    "free", "delivery", "uk", "model", "series", "demo", "video", "inc", "mint", "new"
+}
+
+
+def _canonical_dealer_key(item):
+    src = f"{item.get('source', '')} {item.get('id', '')}".lower()
+    for canon, aliases in _DEALER_ALIASES:
+        if any(a in src for a in aliases):
+            return canon
+    return None
+
+
+def _listing_platform_info(item):
+    lid = str(item.get("id", "")).lower()
+    if lid.startswith("indie_") or item.get("source_type") == "indie":
+        return ("indie", "Direct Website")
+    if lid.startswith("reverb_"):
+        return ("reverb", "Reverb")
+    if lid.startswith("ebay_"):
+        return ("ebay", "eBay UK")
+    if lid.startswith("gumtree_"):
+        return ("gumtree", "Gumtree")
+    if lid.startswith("fb_"):
+        return ("facebook", "Facebook")
+    return ("other", "Other")
+
+
+def _dedup_tokens(title):
+    t = (title or "").lower()
+    t = re.sub(r"es[\s-]?(\d{3})", r"es\1", t)
+    t = re.sub(r"h[\s-]?535", "h535", t)
+    tokens = re.findall(r"[a-z0-9]+", t)
+    return {tok for tok in tokens if len(tok) >= 2 and tok not in _DEDUP_STOPWORDS}
+
+
+def _extract_serial_tag(title):
+    m = re.search(r"#(\d{5,9})\b", title or "")
+    return m.group(1) if m else None
+
+
+def _is_same_dealer_guitar(a, b):
+    # Must be different platforms (never collapse two separate guitars on the same shop site)
+    pa, _ = _listing_platform_info(a)
+    pb, _ = _listing_platform_info(b)
+    if pa == pb:
+        return False
+    # Must match model family & dexterity
+    if (a.get("model_family") or "ES-335") != (b.get("model_family") or "ES-335"):
+        return False
+    if bool(a.get("is_left_handed")) != bool(b.get("is_left_handed")):
+        return False
+    # If both have years, they must match
+    ya, yb = a.get("year"), b.get("year")
+    if ya and yb and int(ya) != int(yb):
+        return False
+    # Prices must be within 30% of each other
+    p1 = float(a.get("price") or 0)
+    p2 = float(b.get("price") or 0)
+    if p1 <= 0 or p2 <= 0:
+        return False
+    if abs(p1 - p2) / max(p1, p2) > 0.30:
+        return False
+    # Exact serial number match -> definite duplicate
+    sa, sb = _extract_serial_tag(a.get("title")), _extract_serial_tag(b.get("title"))
+    if sa and sb:
+        return sa == sb
+    # Title token overlap
+    ta, tb = _dedup_tokens(a.get("title")), _dedup_tokens(b.get("title"))
+    if not ta or not tb:
+        return False
+    inter = len(ta & tb)
+    union = len(ta | tb)
+    jaccard = inter / union if union else 0.0
+    subset_ratio = inter / min(len(ta), len(tb))
+    return jaccard >= 0.60 or (inter >= 3 and subset_ratio >= 0.78)
+
+
+def deduplicate_cross_platform(listings):
+    """Collapses duplicate listings from the same UK dealer across Indie Website / Reverb / eBay,
+    keeping the cheapest direct listing and annotating 'direct_savings' + 'also_on'."""
+    if not listings:
+        return listings
+
+    # Group indices by canonical dealer
+    dealer_groups = {}
+    for idx, item in enumerate(listings):
+        item.pop("direct_savings", None)
+        item.pop("also_on", None)
+        dk = _canonical_dealer_key(item)
+        if dk:
+            dealer_groups.setdefault(dk, []).append(idx)
+
+    dropped = set()
+    merged_clusters = 0
+
+    for dk, indices in dealer_groups.items():
+        if len(indices) < 2:
+            continue
+        # Connected components among matching cross-platform listings for this dealer
+        visited = set()
+        for i in indices:
+            if i in visited:
+                continue
+            cluster = [i]
+            visited.add(i)
+            queue = [i]
+            while queue:
+                curr = queue.pop(0)
+                for j in indices:
+                    if j not in visited and _is_same_dealer_guitar(listings[curr], listings[j]):
+                        visited.add(j)
+                        cluster.append(j)
+                        queue.append(j)
+            if len(cluster) < 2:
+                continue
+
+            # Pick winner: cheapest price first, preferring direct indie website on ties
+            def _rank(idx_item):
+                it = listings[idx_item]
+                plat, _ = _listing_platform_info(it)
+                plat_pri = 0 if plat == "indie" else (1 if plat == "reverb" else 2)
+                return (round(float(it.get("price") or 999999), 2), plat_pri)
+
+            cluster.sort(key=_rank)
+            winner_idx = cluster[0]
+            winner = listings[winner_idx]
+            winner_price = float(winner.get("price") or 0)
+
+            also_on = []
+            max_alt_price = winner_price
+            for alt_idx in cluster[1:]:
+                alt = listings[alt_idx]
+                _, alt_label = _listing_platform_info(alt)
+                alt_price = float(alt.get("price") or 0)
+                if alt_price > max_alt_price:
+                    max_alt_price = alt_price
+                also_on.append({
+                    "platform": alt_label,
+                    "price": round(alt_price, 2),
+                    "url": alt.get("url", "")
+                })
+                dropped.add(alt_idx)
+
+            savings = round(max_alt_price - winner_price, 2)
+            if savings >= 25.0:
+                winner["direct_savings"] = savings
+            if also_on:
+                winner["also_on"] = also_on
+            merged_clusters += 1
+
+    if dropped:
+        print(f"✨ Deduplicated {len(dropped)} cross-platform duplicate listings across {merged_clusters} UK dealer guitars!")
+    return [it for idx, it in enumerate(listings) if idx not in dropped]
+
+
 def _save_combined_deals(enriched, fb_refreshed=False):
     """Merges preserved Gumtree, manual & throttled Facebook Marketplace listings into deals.json."""
     filepath = os.path.join(os.path.dirname(__file__), "deals.json")
@@ -3289,7 +3570,7 @@ def _save_combined_deals(enriched, fb_refreshed=False):
             pass
     if saved_imports:
         track_and_annotate_listings(saved_imports)
-    combined_deals = saved_imports + enriched
+    combined_deals = deduplicate_cross_platform(saved_imports + enriched)
     export_deals_json(combined_deals)
     return combined_deals
 
