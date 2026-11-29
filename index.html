@@ -414,6 +414,26 @@
 
     <!-- Filter & Sort Bar (shadcn Toolbar) -->
     <div class="rounded-xl border border-border bg-card px-4 py-3 text-xs shadow-sm space-y-3">
+      <!-- Quick Filter Presets Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border/80">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground mr-1">
+            <i data-lucide="sparkles" class="w-3 h-3 text-primary"></i>
+            <span>Quick Views</span>
+          </span>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all" data-preset="under2k">Under £2k Steals</button>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all" data-preset="local">&lt; 90m Drive</button>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all" data-preset="vintage_era">90s &amp; Memphis</button>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-emerald-300 hover:border-emerald-500/40 transition-all" data-preset="save_direct">Save Direct</button>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all" data-preset="lightweight">Under 8 lbs</button>
+          <button class="filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-emerald-300 hover:border-emerald-500/40 transition-all" data-preset="drops">Price Drops</button>
+        </div>
+        <button id="resetFiltersBtn" class="hidden inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-2 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors" title="Reset all filters to default">
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+
       <!-- Top Row: Source Filter + Keyword Search + Count & Sort -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Source Filter Tabs -->
@@ -477,6 +497,7 @@
               <option value="distance_asc">Shortest Drive</option>
               <option value="days_desc">Longest on Market (Best Leverage)</option>
               <option value="days_asc">Newest Listed</option>
+              <option value="weight_asc">Lightest Weight</option>
               <option value="year_desc">Newest Year</option>
             </select>
           </div>
@@ -654,7 +675,7 @@
     <span id="toastMsg">Offer message copied to clipboard!</span>
   </div>
 
-  <script src="app.js?v=4.2"></script>
+  <script src="app.js?v=4.3"></script>
   <script>
     if (window.lucide) lucide.createIcons();
   </script>

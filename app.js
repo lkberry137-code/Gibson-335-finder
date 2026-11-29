@@ -12,7 +12,53 @@ let searchQuery = "";
 let filteredDexterity = "right"; // "right" | "all" | "left"
 let viewMode = "grid"; // "grid" | "table"
 let showShortlistOnly = false;
+let activePreset = null; // "under2k" | "local" | "vintage_era" | "save_direct" | "lightweight" | "drops" | null
+let isRestoringFilters = false;
 let lastRenderedListings = [];
+
+const FILTER_STORAGE_KEY = "es335_filters_v1";
+
+function saveFilterState() {
+  try {
+    const state = {
+      currentHub,
+      selectedBrands: [...selectedBrands],
+      filteredModel,
+      filteredSource,
+      filteredActivity,
+      filteredDexterity,
+      viewMode,
+      showShortlistOnly,
+      activePreset,
+      maxPrice: document.getElementById("priceSlider")?.value || "5000",
+      mpg: document.getElementById("mpgSlider")?.value || "38",
+      fuel: document.getElementById("fuelSlider")?.value || "1.42",
+      drive: document.getElementById("driveSlider")?.value || "3",
+      sort: document.getElementById("sortSelect")?.value || "true_cost_asc"
+    };
+    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+  updateResetButtonVisibility();
+}
+
+function updateResetButtonVisibility() {
+  const btn = document.getElementById("resetFiltersBtn");
+  if (!btn) return;
+  const maxPrice = Number(document.getElementById("priceSlider")?.value || 5000);
+  const isDirty = (
+    selectedBrands.size > 0 ||
+    filteredModel !== "all" ||
+    filteredSource !== "all" ||
+    filteredActivity !== "all" ||
+    filteredDexterity !== "right" ||
+    showShortlistOnly ||
+    Boolean(activePreset) ||
+    Boolean(searchQuery) ||
+    maxPrice < 5000
+  );
+  if (isDirty) btn.classList.remove("hidden");
+  else btn.classList.add("hidden");
+}
 let ukMapInstance = null;
 let ukMapLayerGroup = null;
 
@@ -577,6 +623,7 @@ function renderListings() {
   const fuelPrice = parseFloat(document.getElementById("fuelSlider").value);
   const maxDriveHours = parseFloat(document.getElementById("driveSlider").value);
   const sortMode = document.getElementById("sortSelect").value;
+  if (!isRestoringFilters) saveFilterState();
 
   // 1. Filter listings by Brand & Max Price
   let activeListings = rawListings.filter(item => {
@@ -634,6 +681,14 @@ function renderListings() {
     if (filteredActivity === "drops" && !(Number(item.price_drop || 0) > 0)) return false;
     if (filteredActivity === "stale" && !(Number(item.days_on_market || 0) >= 30)) return false;
 
+    // Quick View Preset filters
+    if (activePreset === "vintage_era") {
+      const eb = (item.era_badge || "").toUpperCase();
+      if (!eb.includes("GOOD WOOD") && !eb.includes("MEMPHIS")) return false;
+    }
+    if (activePreset === "save_direct" && !(Number(item.direct_savings || 0) >= 25)) return false;
+    if (activePreset === "lightweight" && !(typeof item.weight_lbs === "number" && item.weight_lbs < 8.0)) return false;
+
     // Max Asking Price filter (slider values < 5000 restrict the price)
     if (maxPrice < 5000 && item.price > maxPrice) {
       return false;
@@ -647,6 +702,11 @@ function renderListings() {
     const metrics = computeListingMetrics(item, mpg, fuelPrice, maxDriveHours);
     return { ...item, metrics };
   });
+
+  // Local < 90m drive preset filter (uses live hub driveHours)
+  if (activePreset === "local") {
+    enriched = enriched.filter(item => item.metrics.hasKnownLocation && item.metrics.driveHours <= 1.5);
+  }
 
   // 3. Filter by Dexterity (Left-Handed vs Right-Handed)
   if (filteredDexterity === "right") {
@@ -663,6 +723,7 @@ function renderListings() {
     if (sortMode === "distance_asc") return a.metrics.driveHours - b.metrics.driveHours;
     if (sortMode === "days_desc") return (b.days_on_market || 0) - (a.days_on_market || 0);
     if (sortMode === "days_asc") return (a.days_on_market ?? 9999) - (b.days_on_market ?? 9999);
+    if (sortMode === "weight_asc") return (a.weight_lbs ?? 99) - (b.weight_lbs ?? 99);
     if (sortMode === "year_desc") return (b.year || 0) - (a.year || 0);
     if (sortMode === "grade") {
       const order = { "A+": 1, "A": 2, "B+": 3, "B": 4, "C": 5 };
@@ -718,7 +779,7 @@ function renderListings() {
               <div class="min-w-0">
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground hover:text-primary transition-colors block truncate" title="${escapeQuotes(item.title)}">${item.title}</a>
                 <div class="text-[11px] text-muted-foreground truncate">
-                  ${m.is345 ? '<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 mr-1">ES-345</span>' : ''}${item.brand_tier} • ${item.source}
+                  ${m.is345 ? '<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 mr-1">ES-345</span>' : ''}${item.brand_tier} • ${item.source}${item.weight_display ? ` • <span class="${Number(item.weight_lbs) < 8 ? 'text-emerald-400 font-medium' : ''}">${item.weight_display}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -813,6 +874,46 @@ function renderListings() {
               : `<span class="inline-flex items-center gap-1 text-[10px] text-muted-foreground/80 tabular-nums"><i data-lucide="clock" class="w-2.5 h-2.5"></i>${daysOnMarket}d</span>`))
       : "";
 
+    // Build clean primary highlight pill (max 1 on image overlay to avoid badge clutter)
+    const directSavings = Number(item.direct_savings || 0);
+    let highlightPillHtml = "";
+    if (item.fake_risk) {
+      highlightPillHtml = `
+        <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-cherry text-white shadow-sm" title="${escapeQuotes(item.fake_reason || 'Counterfeit red flag detected')}">
+          <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+          <span>FAKE RISK</span>
+        </span>`;
+    } else if (directSavings >= 25) {
+      highlightPillHtml = `
+        <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-emerald-500/95 text-background shadow-sm tabular-nums" title="${escapeQuotes('Cheaper direct than ' + (item.also_on || []).map(a => `${a.platform} (£${Number(a.price).toLocaleString()})`).join(', '))}">
+          <i data-lucide="badge-pound-sterling" class="w-3 h-3"></i>
+          <span>SAVE £${Math.round(directSavings).toLocaleString()} DIRECT</span>
+        </span>`;
+    } else if (priceDrop > 0) {
+      highlightPillHtml = `
+        <span class="inline-flex items-center gap-0.5 rounded-md px-2 py-0.5 text-[10px] font-bold bg-emerald-500 text-background shadow-sm tabular-nums">
+          <i data-lucide="trending-down" class="w-3 h-3"></i>
+          <span>−£${Math.round(priceDrop).toLocaleString()}</span>
+        </span>`;
+    }
+
+    // Build compact metadata spec strip (shown quietly below title — zero image clutter)
+    const specParts = [];
+    if (m.is345) {
+      specParts.push(`<span class="font-semibold text-primary">ES-345</span>`);
+    }
+    if (item.weight_display && typeof item.weight_lbs === "number") {
+      const kg = (item.weight_lbs / 2.20462).toFixed(2);
+      const isFeather = item.weight_lbs < 8.0;
+      specParts.push(`<span class="inline-flex items-center gap-1 tabular-nums ${isFeather ? 'text-emerald-400 font-medium' : 'text-muted-foreground'}" title="${kg} kg${isFeather ? ' • Lightweight (< 8 lbs)' : ''}"><i data-lucide="scale" class="w-3 h-3"></i>${item.weight_display}</span>`);
+    }
+    if (m.isLefty) {
+      specParts.push(`<span class="font-semibold text-purple-300">Left-Handed</span>`);
+    }
+    const specStripHtml = specParts.length > 0
+      ? `<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground pt-0.5">${specParts.join('<span class="text-border">•</span>')}</div>`
+      : "";
+
     card.innerHTML = `
       <div>
         <!-- Image & Overlay Badges -->
@@ -820,42 +921,15 @@ function renderListings() {
           <img src="${item.image_url}" alt="${escapeQuotes(item.title)}" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300">
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-background/30"></div>
 
-          <!-- Top Left Badges: Deal Grade, Model, Price Drop & Lefty -->
-          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center">
+          <!-- Top Left Badges: Deal Grade + max 1 highlight pill (+ Auction if applicable) -->
+          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 items-center max-w-[68%]">
             <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] tracking-tight backdrop-blur-md ${m.gradePillClass}">
               ${m.verdict}
             </span>
-            ${m.is345 ? `
-              <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 backdrop-blur-md">
-                ES-345
-              </span>
-            ` : ''}
+            ${highlightPillHtml}
             ${item.is_auction ? `
               <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md">
                 AUCTION
-              </span>
-            ` : ''}
-            ${item.fake_risk ? `
-              <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-cherry text-white shadow-sm" title="${escapeQuotes(item.fake_reason || 'Counterfeit red flag detected')}">
-                <i data-lucide="alert-triangle" class="w-3 h-3"></i>
-                <span>FAKE RISK</span>
-              </span>
-            ` : ''}
-            ${Number(item.direct_savings || 0) >= 25 ? `
-              <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold bg-emerald-500/95 text-background shadow-sm tabular-nums" title="${escapeQuotes('Cheaper direct than ' + (item.also_on || []).map(a => `${a.platform} (£${Number(a.price).toLocaleString()})`).join(', '))}">
-                <i data-lucide="badge-pound-sterling" class="w-3 h-3"></i>
-                <span>SAVE £${Math.round(Number(item.direct_savings)).toLocaleString()} DIRECT</span>
-              </span>
-            ` : ''}
-            ${priceDrop > 0 ? `
-              <span class="inline-flex items-center gap-0.5 rounded-md px-2 py-0.5 text-[10px] font-bold bg-emerald-500 text-background shadow-sm tabular-nums">
-                <i data-lucide="trending-down" class="w-3 h-3"></i>
-                <span>−£${Math.round(priceDrop).toLocaleString()}</span>
-              </span>
-            ` : ''}
-            ${m.isLefty ? `
-              <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold bg-purple-600/90 text-white border border-purple-400/50 backdrop-blur-md">
-                <span>LEFT-HANDED</span>
               </span>
             ` : ''}
           </div>
@@ -897,12 +971,12 @@ function renderListings() {
               <span class="truncate">${item.brand_tier} • ${item.source}</span>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${marketBadgeHtml}
-                ${m.isLefty ? '<span class="text-purple-300 font-semibold">Lefty</span>' : ''}
               </div>
             </div>
             <h3 class="text-sm font-semibold text-foreground leading-snug line-clamp-2" title="${escapeQuotes(item.title)}">
               ${item.title}
             </h3>
+            ${specStripHtml}
           </div>
 
           <!-- Price & Route Comparison Panel -->
@@ -1855,6 +1929,183 @@ function buildClientManualDeal({ url, title, price, geo, hasCase, hasRepair }) {
     loadDeals();
   }, 60000);
 
+  // Quick Filter Presets & Reset Filters
+  const presetBtns = Array.from(document.querySelectorAll(".filter-preset-btn"));
+
+  function syncPresetUI() {
+    presetBtns.forEach(b => {
+      const p = b.getAttribute("data-preset");
+      const isActive = (activePreset === p);
+      b.className = isActive
+        ? "filter-preset-btn rounded-full border border-primary/50 bg-primary/15 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm transition-all"
+        : "filter-preset-btn rounded-full border border-border bg-secondary/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all";
+      b.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function setActivityUI(val) {
+    filteredActivity = val;
+    document.querySelectorAll(".filter-activity-btn").forEach(b => {
+      const active = b.getAttribute("data-activity") === val;
+      b.className = active
+        ? "filter-activity-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all"
+        : "filter-activity-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
+    });
+  }
+
+  function setPriceSliderUI(val) {
+    if (!priceSlider || !priceVal) return;
+    priceSlider.value = String(val);
+    priceVal.textContent = Number(val) >= 5000 ? "£5,000+ (No Limit)" : `£${Number(val).toLocaleString()}`;
+  }
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const targetBtn = e.target.closest(".filter-preset-btn");
+      if (!targetBtn) return;
+      const preset = targetBtn.getAttribute("data-preset");
+      const sortEl = document.getElementById("sortSelect");
+
+      if (activePreset === preset) {
+        // Toggle off preset
+        activePreset = null;
+        if (preset === "under2k") setPriceSliderUI(5000);
+        if (preset === "drops") setActivityUI("all");
+      } else {
+        // Reset previous preset side-effects cleanly
+        if (activePreset === "under2k") setPriceSliderUI(5000);
+        if (activePreset === "drops") setActivityUI("all");
+
+        activePreset = preset;
+        if (preset === "under2k") {
+          setPriceSliderUI(2000);
+          if (sortEl) sortEl.value = "true_cost_asc";
+        } else if (preset === "local") {
+          if (sortEl) sortEl.value = "distance_asc";
+        } else if (preset === "vintage_era") {
+          if (sortEl) sortEl.value = "true_cost_asc";
+        } else if (preset === "save_direct") {
+          if (sortEl) sortEl.value = "true_cost_asc";
+        } else if (preset === "lightweight") {
+          if (sortEl) sortEl.value = "weight_asc";
+        } else if (preset === "drops") {
+          setActivityUI("drops");
+          if (sortEl) sortEl.value = "true_cost_asc";
+        }
+      }
+      syncPresetUI();
+      renderListings();
+    });
+  });
+
+  const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", () => {
+      activePreset = null;
+      selectedBrands.clear();
+      filteredModel = "all";
+      filteredSource = "all";
+      filteredActivity = "all";
+      filteredDexterity = "right";
+      showShortlistOnly = false;
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      setPriceSliderUI(5000);
+      const sortEl = document.getElementById("sortSelect");
+      if (sortEl) sortEl.value = "true_cost_asc";
+
+      syncPresetUI();
+      syncBrandFilterUI();
+      setActivityUI("all");
+      document.querySelectorAll(".filter-source-btn").forEach(b => {
+        const active = b.getAttribute("data-source") === "all";
+        b.className = active
+          ? "filter-source-btn rounded-md px-2.5 py-1 bg-primary text-primary-foreground font-semibold shadow-sm transition-all"
+          : "filter-source-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
+      });
+      document.querySelectorAll(".filter-model-btn").forEach(b => {
+        const active = b.getAttribute("data-model") === "all";
+        b.className = active
+          ? "filter-model-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all"
+          : "filter-model-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
+      });
+      document.querySelectorAll(".filter-dex-btn").forEach(b => {
+        const active = b.getAttribute("data-dex") === "right";
+        b.className = active
+          ? "filter-dex-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 bg-primary text-primary-foreground font-semibold shadow-sm transition-all"
+          : "filter-dex-btn inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground font-medium transition-all";
+      });
+      if (shortlistFilterBtn) {
+        shortlistFilterBtn.className = "inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors";
+      }
+      renderListings();
+      showToast("Filters reset to default");
+    });
+  }
+
+  function restoreFilterState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY) || "null");
+      if (!saved || typeof saved !== "object") return;
+      isRestoringFilters = true;
+
+      if (saved.currentHub === "Somerset" && hubSomersetBtn) {
+        hubSomersetBtn.click();
+      }
+      if (Array.isArray(saved.selectedBrands)) {
+        selectedBrands = new Set(saved.selectedBrands);
+        syncBrandFilterUI();
+      }
+      if (saved.filteredSource) {
+        const srcBtn = document.querySelector(`.filter-source-btn[data-source="${saved.filteredSource}"]`);
+        if (srcBtn) srcBtn.click();
+      }
+      if (saved.filteredModel) {
+        const modBtn = document.querySelector(`.filter-model-btn[data-model="${saved.filteredModel}"]`);
+        if (modBtn) modBtn.click();
+      }
+      if (saved.filteredActivity) {
+        setActivityUI(saved.filteredActivity);
+      }
+      if (saved.filteredDexterity) {
+        const dexBtn = document.querySelector(`.filter-dex-btn[data-dex="${saved.filteredDexterity}"]`);
+        if (dexBtn) dexBtn.click();
+      }
+      if (saved.maxPrice != null) setPriceSliderUI(saved.maxPrice);
+      if (saved.mpg != null && mpgSlider) {
+        mpgSlider.value = String(saved.mpg);
+        document.getElementById("mpgVal").textContent = `${saved.mpg} MPG`;
+      }
+      if (saved.fuel != null && fuelSlider) {
+        fuelSlider.value = String(saved.fuel);
+        document.getElementById("fuelVal").textContent = `£${parseFloat(saved.fuel).toFixed(2)} / L`;
+      }
+      if (saved.drive != null && driveSlider) {
+        driveSlider.value = String(saved.drive);
+        document.getElementById("driveVal").textContent = `${parseFloat(saved.drive).toFixed(1)} Hours (4.5h for A+)`;
+      }
+      if (saved.sort) {
+        const sortEl = document.getElementById("sortSelect");
+        if (sortEl) sortEl.value = saved.sort;
+      }
+      if (saved.viewMode === "table" && viewTableBtn) {
+        viewTableBtn.click();
+      }
+      if (saved.showShortlistOnly && shortlistFilterBtn) {
+        shortlistFilterBtn.click();
+      }
+      if (saved.activePreset) {
+        activePreset = saved.activePreset;
+        syncPresetUI();
+      }
+    } catch {}
+    finally {
+      isRestoringFilters = false;
+      updateResetButtonVisibility();
+    }
+  }
+
   // Initialize
+  restoreFilterState();
   loadDeals();
 });

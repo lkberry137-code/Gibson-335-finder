@@ -321,6 +321,58 @@ def detect_dexterity(title, desc=""):
     combined = f"{title} {desc}".lower()
     return bool(re.search(r'\b(left[\s-]?hand(ed)?|lh|lefty|southpaw)\b', combined))
 
+
+def detect_weight(title, desc=""):
+    """Extracts guitar weight (6.0–11.5 lbs / 2.7–5.2 kg) from title or description.
+    Returns (weight_lbs: float|None, weight_display: str|None)."""
+    text = f"{title or ''} {desc or ''}"
+    if not text.strip():
+        return None, None
+
+    def _fmt(lbs_val):
+        lbs_val = round(float(lbs_val), 2)
+        if lbs_val < 6.0 or lbs_val > 11.5:
+            return None, None
+        whole = int(lbs_val)
+        oz = int(round((lbs_val - whole) * 16))
+        if oz == 16:
+            whole += 1
+            oz = 0
+        return lbs_val, f"{whole}lb {oz}oz"
+
+    # 1. Pounds + Ounces (e.g. "7 lbs 12 oz", "7lb 14oz", "8 lbs, 2.5 oz", "7lbs 11.4oz")
+    m = re.search(r'\b(\d{1,2})\s*(?:lbs?\.?|pounds?)\s*[,/&-]?\s*(\d{1,2}(?:\.\d+)?)\s*(?:ozs?\.?|ounces?)\b', text, re.I)
+    if m:
+        lbs_val = float(m.group(1)) + (float(m.group(2)) / 16.0)
+        res = _fmt(lbs_val)
+        if res[0]:
+            return res
+
+    # 2. Decimal pounds (e.g. "7.8 lbs", "8.15lb", "7.9 pounds")
+    m = re.search(r'\b(\d{1,2}\.\d{1,2})\s*(?:lbs?\.?|pounds?)\b', text, re.I)
+    if m:
+        res = _fmt(float(m.group(1)))
+        if res[0]:
+            return res
+
+    # 3. Kilograms (e.g. "3.52 kg", "3.6kg", "3.78 kgs")
+    m = re.search(r'\b([2-5]\.\d{1,3})\s*kgs?\.?\b', text, re.I)
+    if m:
+        lbs_val = float(m.group(1)) * 2.20462
+        res = _fmt(lbs_val)
+        if res[0]:
+            return res
+
+    # 4. Grams (e.g. "3520g", "3680 grams")
+    m = re.search(r'\b([2-5]\d{3})\s*(?:g|grams?)\b', text, re.I)
+    if m:
+        lbs_val = (float(m.group(1)) / 1000.0) * 2.20462
+        res = _fmt(lbs_val)
+        if res[0]:
+            return res
+
+    return None, None
+
 def detect_shipping_info(source, title, price=0.0):
     """Determines shipping availability, fee, and carrier spec."""
     source_lower = str(source).lower()
@@ -2587,6 +2639,7 @@ def harvest_live_reverb():
                         era = detect_era(title)
                         flags = detect_repair_and_case(title)
                         is_lefty = detect_dexterity(title)
+                        w_lbs, w_disp = detect_weight(title, re.sub(r'<[^>]+>', ' ', it.get("description") or ""))
 
                         # Scrape seller's actual offered delivery / shipping fee directly from the listing
                         shipping_obj = it.get("shipping", {}) or {}
@@ -2642,6 +2695,8 @@ def harvest_live_reverb():
                             "has_case": flags["has_case"],
                             "has_repair": flags["has_repair"],
                             "is_left_handed": is_lefty,
+                            "weight_lbs": w_lbs,
+                            "weight_display": w_disp,
                             "shipping_available": shipping_available,
                             "shipping_cost": shipping_cost,
                             "shipping_carrier": shipping_carrier,
@@ -2990,6 +3045,7 @@ def harvest_live_indie_shops():
                         era = detect_era(f"{title} {desc[:300]}")
                         flags = detect_repair_and_case(title, desc)
                         is_lefty = detect_dexterity(title, desc)
+                        w_lbs, w_disp = detect_weight(title, desc)
                         harvested.append({
                             "id": pid,
                             "title": title,
@@ -3007,6 +3063,8 @@ def harvest_live_indie_shops():
                             "has_case": flags["has_case"],
                             "has_repair": flags["has_repair"],
                             "is_left_handed": is_lefty,
+                            "weight_lbs": w_lbs,
+                            "weight_display": w_disp,
                             "shipping_available": True,
                             "shipping_cost": shop["shipping_cost"],
                             "shipping_carrier": shop["shipping_carrier"]
@@ -3050,6 +3108,7 @@ def harvest_live_indie_shops():
                         era = detect_era(f"{title} {desc[:300]}")
                         flags = detect_repair_and_case(title, desc)
                         is_lefty = detect_dexterity(title, desc)
+                        w_lbs, w_disp = detect_weight(title, desc)
                         harvested.append({
                             "id": pid,
                             "title": title,
@@ -3067,6 +3126,8 @@ def harvest_live_indie_shops():
                             "has_case": flags["has_case"],
                             "has_repair": flags["has_repair"],
                             "is_left_handed": is_lefty,
+                            "weight_lbs": w_lbs,
+                            "weight_display": w_disp,
                             "shipping_available": True,
                             "shipping_cost": shop["shipping_cost"],
                             "shipping_carrier": shop["shipping_carrier"]
@@ -3110,6 +3171,7 @@ def harvest_live_indie_shops():
                         seen_ids.add(pid)
                         full_url = p.get("link") or shop["base"]
                         # Verify live product page stock (Searchanise index can lag behind sold 2nd-hand SEO pages)
+                        page_text = ""
                         try:
                             p_req = urllib.request.Request(full_url, headers=headers)
                             with urllib.request.urlopen(p_req, timeout=8) as p_resp:
@@ -3119,6 +3181,7 @@ def harvest_live_indie_shops():
                             has_in_stock = bool(re.search(r'schema\.org/InStock|form-action-addToCart', p_html, re.I))
                             if not has_in_stock and re.search(r'out of stock|currently unavailable', p_html, re.I):
                                 continue
+                            page_text = re.sub(r'<[^>]+>', ' ', p_html)
                         except urllib.error.HTTPError as he:
                             if he.code in (404, 410):
                                 continue
@@ -3128,6 +3191,7 @@ def harvest_live_indie_shops():
                         era = detect_era(f"{title} {desc[:300]}")
                         flags = detect_repair_and_case(title, desc)
                         is_lefty = detect_dexterity(title, desc)
+                        w_lbs, w_disp = detect_weight(title, f"{desc} {page_text}")
                         col_only = any(c in tlow for c in ["collection only", "pick up only", "pickup only"])
                         harvested.append({
                             "id": pid,
@@ -3146,6 +3210,8 @@ def harvest_live_indie_shops():
                             "has_case": flags["has_case"],
                             "has_repair": flags["has_repair"],
                             "is_left_handed": is_lefty,
+                            "weight_lbs": w_lbs,
+                            "weight_display": w_disp,
                             "shipping_available": not col_only,
                             "shipping_cost": 0.0 if col_only else shop["shipping_cost"],
                             "shipping_carrier": "Collection in Person Only" if col_only else shop["shipping_carrier"]
@@ -3523,6 +3589,9 @@ def deduplicate_cross_platform(listings):
                     "price": round(alt_price, 2),
                     "url": alt.get("url", "")
                 })
+                if not winner.get("weight_lbs") and alt.get("weight_lbs"):
+                    winner["weight_lbs"] = alt.get("weight_lbs")
+                    winner["weight_display"] = alt.get("weight_display")
                 dropped.add(alt_idx)
 
             savings = round(max_alt_price - winner_price, 2)
