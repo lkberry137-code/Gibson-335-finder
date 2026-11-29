@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 import sqlite3
 import urllib.request
 import urllib.parse
+import urllib.error
 import threading
 from http.server import HTTPServer, ThreadingHTTPServer, SimpleHTTPRequestHandler
 
@@ -3110,6 +3111,21 @@ def harvest_live_indie_shops():
                             continue
                         seen_ids.add(pid)
                         full_url = p.get("link") or shop["base"]
+                        # Verify live product page stock (Searchanise index can lag behind sold 2nd-hand SEO pages)
+                        try:
+                            p_req = urllib.request.Request(full_url, headers=headers)
+                            with urllib.request.urlopen(p_req, timeout=8) as p_resp:
+                                p_html = p_resp.read().decode("utf-8", errors="ignore")
+                            if re.search(r'schema\.org/(?:OutOfStock|SoldOut|Discontinued)', p_html, re.I):
+                                continue
+                            has_in_stock = bool(re.search(r'schema\.org/InStock|form-action-addToCart', p_html, re.I))
+                            if not has_in_stock and re.search(r'out of stock|currently unavailable', p_html, re.I):
+                                continue
+                        except urllib.error.HTTPError as he:
+                            if he.code in (404, 410):
+                                continue
+                        except Exception:
+                            pass
                         img_url = p.get("image_link") or ""
                         era = detect_era(f"{title} {desc[:300]}")
                         flags = detect_repair_and_case(title, desc)
