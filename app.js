@@ -4,7 +4,7 @@
 
 let currentHub = "Hull";
 let rawListings = [];
-let filteredBrand = "all";
+let selectedBrands = new Set(); // empty = all brands
 let filteredModel = "all"; // "all" | "ES-335" | "ES-345"
 let filteredSource = "all"; // "all" | "indie" | "ebay" | "reverb" | "gumtree"
 let filteredActivity = "all"; // "all" | "new" | "drops" | "stale"
@@ -597,9 +597,10 @@ function renderListings() {
       }
     }
 
-    // Brand filter
-    if (filteredBrand !== "all" && !item.brand_tier.toLowerCase().includes(filteredBrand.toLowerCase())) {
-      return false;
+    // Brand filter (multi-select; empty set = All)
+    if (selectedBrands.size > 0) {
+      const matchesAnyBrand = [...selectedBrands].some(b => brandLow.includes(b.toLowerCase()));
+      if (!matchesAnyBrand) return false;
     }
 
     // Model Family filter (ES-335 vs ES-345)
@@ -1305,14 +1306,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Brand Filter Buttons
-  document.querySelectorAll(".filter-brand-btn").forEach(btn => {
+  // Brand Filter Buttons (Multi-Select)
+  const brandBtns = Array.from(document.querySelectorAll(".filter-brand-btn"));
+  const specificBrandCount = brandBtns.filter(b => b.getAttribute("data-brand") !== "all").length;
+
+  function syncBrandFilterUI() {
+    const isAll = selectedBrands.size === 0;
+    brandBtns.forEach(b => {
+      const brand = b.getAttribute("data-brand");
+      if (brand === "all") {
+        b.className = isAll
+          ? "filter-brand-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all"
+          : "filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
+        b.setAttribute("aria-pressed", String(isAll));
+      } else {
+        const isActive = selectedBrands.has(brand);
+        b.className = isActive
+          ? "filter-brand-btn rounded-md px-2.5 py-1 bg-primary/15 text-primary font-semibold shadow-sm border border-primary/40 transition-all"
+          : "filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
+        b.setAttribute("aria-pressed", String(isActive));
+      }
+    });
+  }
+
+  brandBtns.forEach(btn => {
     btn.addEventListener("click", (e) => {
-      document.querySelectorAll(".filter-brand-btn").forEach(b => {
-        b.className = "filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all";
-      });
-      e.target.className = "filter-brand-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all";
-      filteredBrand = e.target.getAttribute("data-brand");
+      const targetBtn = e.target.closest(".filter-brand-btn");
+      if (!targetBtn) return;
+      const brand = targetBtn.getAttribute("data-brand");
+      if (brand === "all") {
+        selectedBrands.clear();
+      } else {
+        if (selectedBrands.has(brand)) {
+          selectedBrands.delete(brand);
+        } else {
+          selectedBrands.add(brand);
+        }
+        // Selecting every brand is equivalent to "All"
+        if (selectedBrands.size >= specificBrandCount) {
+          selectedBrands.clear();
+        }
+      }
+      syncBrandFilterUI();
       renderListings();
     });
   });

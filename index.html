@@ -485,15 +485,15 @@
 
       <!-- Bottom Row: Brand Filter + Model Filter + Activity + Dexterity -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-border">
-        <!-- Brand Filter Tabs -->
+        <!-- Brand Filter Tabs (Multi-Select) -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-muted-foreground font-medium mr-1">Brand</span>
-          <div class="inline-flex flex-wrap items-center gap-1 rounded-lg bg-secondary p-1 border border-border">
-            <button class="filter-brand-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all" data-brand="all">All</button>
-            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Gibson USA">Gibson USA</button>
-            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Orville">Orville / ObG</button>
-            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Heritage">Heritage H-535</button>
-            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Tokai">Tokai Japan</button>
+          <span class="text-muted-foreground font-medium mr-1" title="Click multiple brands to compare">Brand</span>
+          <div class="inline-flex flex-wrap items-center gap-1 rounded-lg bg-secondary p-1 border border-border" role="group" aria-label="Brand Filter (multi-select)">
+            <button class="filter-brand-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all" data-brand="all" aria-pressed="true">All</button>
+            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Gibson USA" aria-pressed="false" title="Toggle Gibson USA (multi-select)">Gibson USA</button>
+            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Orville" aria-pressed="false" title="Toggle Orville / ObG (multi-select)">Orville / ObG</button>
+            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Heritage" aria-pressed="false" title="Toggle Heritage H-535 (multi-select)">Heritage H-535</button>
+            <button class="filter-brand-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-brand="Tokai" aria-pressed="false" title="Toggle Tokai Japan (multi-select)">Tokai Japan</button>
           </div>
         </div>
 
@@ -654,7 +654,7 @@
     <span id="toastMsg">Offer message copied to clipboard!</span>
   </div>
 
-  <script src="app.js?v=4.0"></script>
+  <script src="app.js?v=4.1"></script>
   <script>
     if (window.lucide) lucide.createIcons();
   </script>
