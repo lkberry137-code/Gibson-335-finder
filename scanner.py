@@ -2100,7 +2100,9 @@ def parse_reverb_single(url):
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
         'Accept': 'application/json',
         'Accept-Version': '3.0',
-        'X-Display-Currency': 'GBP'
+        'X-Display-Currency': 'GBP',
+        'X-Shipping-Region': 'GB',
+        'Accept-Language': 'en-GB'
     }
     try:
         req = urllib.request.Request(api_url, headers=headers)
@@ -2110,15 +2112,9 @@ def parse_reverb_single(url):
         title = it.get("title", "")
         price_data = it.get("buyer_price") or it.get("price") or {}
         try:
-            raw_price = round(float(price_data.get("amount", 0)), 2)
+            price = round(float(price_data.get("amount", 0)), 2)
         except (ValueError, TypeError):
-            raw_price = 0.0
-
-        vat_price = round(raw_price * 1.2, 2)
-        if abs(vat_price - round(vat_price)) < 0.05 and raw_price != round(raw_price) and raw_price > 1000:
-            price = float(round(vat_price))
-        else:
-            price = raw_price
+            price = 0.0
 
         web_url = it.get("_links", {}).get("web", {}).get("href", "") or url
         photos = it.get("photos", [])
@@ -2532,7 +2528,9 @@ def harvest_live_reverb():
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
         'Accept': 'application/json',
         'Accept-Version': '3.0',
-        'X-Display-Currency': 'GBP'
+        'X-Display-Currency': 'GBP',
+        'X-Shipping-Region': 'GB',
+        'Accept-Language': 'en-GB'
     }
 
     for q in queries:
@@ -2559,20 +2557,12 @@ def harvest_live_reverb():
 
                         price_data = it.get("buyer_price") or it.get("price") or {}
                         try:
-                            raw_price = round(float(price_data.get("amount", 0)), 2)
+                            price = round(float(price_data.get("amount", 0)), 2)
                         except (ValueError, TypeError):
                             continue
 
-                        if raw_price < 650:
+                        if price < 650:
                             continue
-
-                        # UK VAT adjustment for business dealer prices:
-                        # Reverb API returns net ex-VAT prices for UK registered shops (e.g. 1999.17 -> 2399.00 inc 20% VAT)
-                        vat_price = round(raw_price * 1.2, 2)
-                        if abs(vat_price - round(vat_price)) < 0.05 and raw_price != round(raw_price) and raw_price > 1000:
-                            price = float(round(vat_price))
-                        else:
-                            price = raw_price
 
                         web_url = it.get("_links", {}).get("web", {}).get("href", "")
                         photos = it.get("photos", [])
