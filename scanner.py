@@ -9,7 +9,7 @@ import json
 import re
 import math
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import sqlite3
 import urllib.request
 import urllib.parse
@@ -2015,6 +2015,51 @@ def parse_gumtree_single(url, user_location="London"):
             shipping_cost = 0.0
             shipping_carrier = "Collection in Person Only"
 
+        # Extract real Gumtree posted/published date (e.g. "Posted: 108 days ago" / lastPublishedDate / postedDate)
+        published_at = None
+        html_raw = r.text
+        m_pub = re.search(r'\\"lastPublishedDate\\"\s*:\s*\\"([^"\\]+)\\"|"lastPublishedDate"\s*:\s*"([^"]+)"', html_raw)
+        if m_pub:
+            dt = _parse_iso_dt(m_pub.group(1) or m_pub.group(2))
+            if dt:
+                published_at = dt.isoformat()
+        if not published_at:
+            m_ms = re.search(r'(?:"postedDate"|%22postedDate%22)(?::|%3A)\s*(\d{12,14})', html_raw)
+            if m_ms:
+                try:
+                    dt = datetime.fromtimestamp(int(m_ms.group(1)) / 1000.0, tz=timezone.utc)
+                    published_at = dt.isoformat()
+                except Exception:
+                    pass
+        if not published_at:
+            m_iso = re.search(r'(?:"gfjDatePostedInISOFormat"|%22gfjDatePostedInISOFormat%22)(?::|%3A)(?:"|%22)(\d{4}-\d{2}-\d{2})', html_raw)
+            if m_iso:
+                dt = _parse_iso_dt(m_iso.group(1))
+                if dt:
+                    published_at = dt.isoformat()
+        if not published_at:
+            m_rel = re.search(
+                r'Posted:\s*(?:<[^>]+>\s*)*(\d+)\s*(min|minute|hour|day|week|month|year)s?\s+ago',
+                html_raw,
+                re.I,
+            )
+            if m_rel:
+                qty = int(m_rel.group(1))
+                unit = m_rel.group(2).lower()
+                now_utc = datetime.now(timezone.utc)
+                delta_days = 0
+                if unit.startswith("day"):
+                    delta_days = qty
+                elif unit.startswith("week"):
+                    delta_days = qty * 7
+                elif unit.startswith("month"):
+                    delta_days = qty * 30
+                elif unit.startswith("year"):
+                    delta_days = qty * 365
+                published_at = (now_utc - timedelta(days=delta_days)).isoformat()
+            elif re.search(r'Posted:\s*(?:<[^>]+>\s*)*yesterday', html_raw, re.I):
+                published_at = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+
         raw_item = {
             "id": f"gumtree_{item_id}",
             "title": title,
@@ -2033,7 +2078,8 @@ def parse_gumtree_single(url, user_location="London"):
             "is_left_handed": is_lefty,
             "shipping_available": shipping_available,
             "shipping_cost": shipping_cost,
-            "shipping_carrier": shipping_carrier
+            "shipping_carrier": shipping_carrier,
+            "published_at": published_at
         }
 
         enriched = enrich_listings([raw_item])
@@ -3235,6 +3281,8 @@ def _save_combined_deals(enriched, fb_refreshed=False):
                             saved_imports.append(d)
         except Exception:
             pass
+    if saved_imports:
+        track_and_annotate_listings(saved_imports)
     combined_deals = saved_imports + enriched
     export_deals_json(combined_deals)
     return combined_deals

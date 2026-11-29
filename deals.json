@@ -18,6 +18,10 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
+    "published_at": "2026-08-12T21:54:10.286000+00:00",
+    "model_family": "ES-335",
+    "fake_risk": false,
+    "fake_reason": "",
     "coords": [
       51.5014,
       -0.1419
@@ -56,9 +60,9 @@
         }
       }
     },
-    "first_seen": "2026-11-21T14:58:55.165608+00:00",
-    "days_on_market": 0,
-    "is_new_today": true,
+    "first_seen": "2026-08-12T21:54:10.286000+00:00",
+    "days_on_market": 108,
+    "is_new_today": false,
     "initial_price": 1800.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -127,7 +131,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 1850.0,
     "price_drop": 0.0,
@@ -197,7 +201,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
@@ -267,7 +271,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2300.0,
     "price_drop": 0.0,
@@ -337,7 +341,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 3000.0,
     "price_drop": 0.0,
@@ -407,7 +411,7 @@
       }
     },
     "first_seen": "2026-11-25T15:02:40.315388+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
@@ -477,7 +481,7 @@
       }
     },
     "first_seen": "2026-11-25T15:02:40.315388+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2100.0,
     "price_drop": 0.0,
@@ -547,7 +551,7 @@
       }
     },
     "first_seen": "2026-11-25T15:02:40.315388+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2995.0,
     "price_drop": 0.0,
@@ -617,7 +621,7 @@
       }
     },
     "first_seen": "2026-11-25T15:02:40.315388+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2400.0,
     "price_drop": 0.0,
@@ -687,7 +691,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
@@ -757,8 +761,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -827,7 +831,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2100.0,
     "price_drop": 0.0,
@@ -897,7 +901,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 1849.0,
     "price_drop": 0.0,
@@ -967,7 +971,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2295.0,
     "price_drop": 0.0,
@@ -1037,7 +1041,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 2300.0,
     "price_drop": 0.0,
@@ -1107,7 +1111,7 @@
       }
     },
     "first_seen": "2026-11-25T14:31:11.104128+00:00",
-    "days_on_market": 2,
+    "days_on_market": 3,
     "is_new_today": false,
     "initial_price": 1800.0,
     "price_drop": 0.0,
@@ -1177,7 +1181,7 @@
       }
     },
     "first_seen": "2026-11-27T15:26:07.183835+00:00",
-    "days_on_market": 0,
+    "days_on_market": 1,
     "is_new_today": true,
     "initial_price": 2199.0,
     "price_drop": 0.0,
@@ -1247,8 +1251,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 4200.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1317,8 +1321,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 3900.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1387,8 +1391,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 2195.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1457,8 +1461,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 3900.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1527,8 +1531,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 3199.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1597,7 +1601,7 @@
       }
     },
     "first_seen": "2026-06-03T13:21:19+00:00",
-    "days_on_market": 177,
+    "days_on_market": 178,
     "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
@@ -1667,7 +1671,7 @@
       }
     },
     "first_seen": "2026-11-27T15:26:07.183835+00:00",
-    "days_on_market": 0,
+    "days_on_market": 1,
     "is_new_today": true,
     "initial_price": 4000.0,
     "price_drop": 0.0,
@@ -1737,8 +1741,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 2000.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1807,8 +1811,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 3500.0,
     "price_drop": 0.0,
     "previous_price": null
@@ -1877,7 +1881,7 @@
       }
     },
     "first_seen": "2026-11-27T15:26:07.183835+00:00",
-    "days_on_market": 0,
+    "days_on_market": 1,
     "is_new_today": true,
     "initial_price": 2995.0,
     "price_drop": 0.0,
@@ -1947,8 +1951,8 @@
       }
     },
     "first_seen": "2026-11-25T15:59:17.723877+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
+    "days_on_market": 3,
+    "is_new_today": false,
     "initial_price": 4150.0,
     "price_drop": 0.0,
     "previous_price": null
