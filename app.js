@@ -62,9 +62,26 @@ function updateResetButtonVisibility() {
 let ukMapInstance = null;
 let ukMapLayerGroup = null;
 
-// Persisted Shortlist, Hidden & Manual Import Sets (localStorage)
+// Persisted Shortlist, Hidden, Notes & Manual Import Sets (localStorage)
 let shortlistedIds = new Set(JSON.parse(localStorage.getItem("es335_shortlist") || "[]"));
 let hiddenIds = new Set(JSON.parse(localStorage.getItem("es335_hidden") || "[]"));
+let guitarNotes = (() => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("es335_notes_v1") || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+})();
+
+function saveGuitarNote(id, text) {
+  const clean = (text || "").trim();
+  if (clean) guitarNotes[id] = text;
+  else delete guitarNotes[id];
+  try {
+    localStorage.setItem("es335_notes_v1", JSON.stringify(guitarNotes));
+  } catch {}
+}
 
 function getLocalImports() {
   try {
@@ -99,6 +116,13 @@ function saveUserSets() {
 function updateShortlistHiddenUI() {
   const slCount = document.getElementById("shortlistCount");
   if (slCount) slCount.textContent = shortlistedIds.size;
+  const cmpBtn = document.getElementById("openCompareBtn");
+  const cmpCount = document.getElementById("compareCount");
+  if (cmpCount) cmpCount.textContent = shortlistedIds.size;
+  if (cmpBtn) {
+    if (shortlistedIds.size > 0) cmpBtn.classList.remove("hidden");
+    else cmpBtn.classList.add("hidden");
+  }
   const hdBtn = document.getElementById("restoreHiddenBtn");
   const hdCount = document.getElementById("hiddenCount");
   if (hdCount) hdCount.textContent = hiddenIds.size;
@@ -910,6 +934,9 @@ function renderListings() {
     if (m.isLefty) {
       specParts.push(`<span class="font-semibold text-purple-300">Left-Handed</span>`);
     }
+    if (guitarNotes[item.id] && guitarNotes[item.id].trim()) {
+      specParts.push(`<span class="inline-flex items-center gap-1 text-primary/90" title="${escapeQuotes(guitarNotes[item.id].trim())}"><i data-lucide="sticky-note" class="w-3 h-3"></i>Note</span>`);
+    }
     const specStripHtml = specParts.length > 0
       ? `<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground pt-0.5">${specParts.join('<span class="text-border">•</span>')}</div>`
       : "";
@@ -1195,6 +1222,257 @@ function renderUkMap() {
     sub.textContent = `Plotting ${plotted} filtered guitars • ${currentHub} ${maxDriveHours}h drive-time radius ring`;
   }
   setTimeout(() => ukMapInstance.invalidateSize(), 120);
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function removeFromCompare(id) {
+  shortlistedIds.delete(id);
+  saveUserSets();
+  renderListings();
+  renderCompareModal();
+  showToast("Removed from Shortlist");
+}
+
+function onCompareNoteInput(id, el) {
+  saveGuitarNote(id, el.value);
+  const statusEl = el.parentElement?.querySelector(".note-saved-indicator");
+  if (statusEl) {
+    statusEl.textContent = el.value.trim() ? "Saved" : "";
+  }
+}
+
+// Side-by-Side Shortlist Comparison Modal
+function renderCompareModal() {
+  const body = document.getElementById("compareBody");
+  const sub = document.getElementById("compareSubtitle");
+  if (!body) return;
+
+  const mpg = parseFloat(document.getElementById("mpgSlider")?.value || "38");
+  const fuelPrice = parseFloat(document.getElementById("fuelSlider")?.value || "1.42");
+  const maxDriveHours = parseFloat(document.getElementById("driveSlider")?.value || "3");
+
+  const items = rawListings
+    .filter(item => shortlistedIds.has(item.id) && !hiddenIds.has(item.id))
+    .map(item => ({ ...item, metrics: computeListingMetrics(item, mpg, fuelPrice, maxDriveHours) }))
+    .sort((a, b) => a.metrics.trueLandedCost - b.metrics.trueLandedCost);
+
+  if (sub) {
+    sub.textContent = items.length > 0
+      ? `Comparing ${items.length} shortlisted guitar${items.length === 1 ? "" : "s"} from ${currentHub} HQ • Notes auto-save locally`
+      : "Heart guitars in the feed to compare them side-by-side";
+  }
+
+  if (items.length === 0) {
+    body.innerHTML = `
+      <div class="py-16 text-center space-y-2">
+        <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-secondary border border-border text-muted-foreground">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+        </div>
+        <p class="text-sm font-semibold text-foreground">Your Shortlist is empty</p>
+        <p class="text-xs text-muted-foreground max-w-sm mx-auto">
+          Click the heart icon on any 2–4 guitars in the feed, then click Compare to evaluate landed cost, drive vs delivery, weight, and your seller notes side-by-side.
+        </p>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  const minLanded = Math.min(...items.map(i => i.metrics.trueLandedCost));
+  const weightedItems = items.filter(i => typeof i.weight_lbs === "number");
+  const minWeight = weightedItems.length >= 2 ? Math.min(...weightedItems.map(i => i.weight_lbs)) : null;
+
+  const headerCells = items.map(item => `
+    <th class="p-3 align-top min-w-[230px] max-w-[270px] border-l border-border bg-card/80">
+      <div class="relative rounded-lg overflow-hidden border border-border mb-2.5 aspect-[16/10] bg-background">
+        <img src="${item.image_url}" alt="${escapeQuotes(item.title)}" class="w-full h-full object-cover">
+        <button onclick="removeFromCompare('${escapeQuotes(item.id)}')" class="absolute top-2 right-2 h-6 w-6 inline-flex items-center justify-center rounded-md bg-background/85 backdrop-blur-md border border-border text-muted-foreground hover:text-cherry transition-colors" title="Remove from Shortlist">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-foreground hover:text-primary leading-snug line-clamp-2 block transition-colors" title="${escapeQuotes(item.title)}">${escapeHtml(item.title)}</a>
+      <div class="text-[11px] text-muted-foreground mt-1 truncate">${escapeHtml(item.brand_tier)} • ${escapeHtml(item.source)}</div>
+    </th>
+  `).join("");
+
+  const row = (label, cellsHtml) => `
+    <tr class="border-t border-border">
+      <th class="sticky left-0 z-10 bg-secondary/95 backdrop-blur-sm px-3.5 py-2.5 text-left text-[11px] font-semibold text-muted-foreground whitespace-nowrap align-top w-36">${label}</th>
+      ${cellsHtml}
+    </tr>
+  `;
+
+  const gradeCells = items.map(item => `
+    <td class="p-3 border-l border-border align-top">
+      <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] ${item.metrics.gradePillClass}">${escapeHtml(item.metrics.verdict)}</span>
+    </td>
+  `).join("");
+
+  const landedCells = items.map(item => {
+    const m = item.metrics;
+    const isBest = items.length > 1 && m.trueLandedCost === minLanded;
+    return `
+      <td class="p-3 border-l border-border align-top tabular-nums ${isBest ? 'bg-emerald-500/5' : ''}">
+        <div class="flex items-center gap-2">
+          <span class="text-base font-bold ${isBest ? 'text-emerald-400' : 'text-primary'}">£${m.trueLandedCost.toLocaleString()}</span>
+          ${isBest ? '<span class="rounded bg-emerald-500/20 border border-emerald-500/40 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">BEST VALUE</span>' : ''}
+        </div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">via ${escapeHtml(m.cheaperMethodLabel)}</div>
+      </td>
+    `;
+  }).join("");
+
+  const askingCells = items.map(item => {
+    const drop = Number(item.price_drop || 0);
+    const directSav = Number(item.direct_savings || 0);
+    return `
+      <td class="p-3 border-l border-border align-top tabular-nums">
+        <div class="text-xs font-semibold text-foreground">
+          £${item.price.toLocaleString()}
+          ${drop > 0 && item.initial_price ? `<span class="text-[11px] text-muted-foreground line-through ml-1">£${Number(item.initial_price).toLocaleString()}</span>` : ''}
+        </div>
+        ${directSav >= 25 ? `<div class="text-[10px] font-semibold text-emerald-400 mt-0.5">Save £${Math.round(directSav)} direct</div>` : ''}
+        ${drop > 0 ? `<div class="text-[10px] font-semibold text-emerald-400 mt-0.5">↓ −£${Math.round(drop)} drop</div>` : ''}
+      </td>
+    `;
+  }).join("");
+
+  const routeCells = items.map(item => {
+    const m = item.metrics;
+    return `
+      <td class="p-3 border-l border-border align-top text-[11px] space-y-1 tabular-nums">
+        <div class="${m.cheaperMethod === 'drive' ? 'text-primary font-semibold' : 'text-muted-foreground'}">
+          Drive: ${m.hasKnownLocation ? `${m.oneWayMiles} mi (${m.driveHours}h) • +£${m.fuelCost}` : 'Location TBC'}
+        </div>
+        <div class="${m.cheaperMethod === 'ship' ? 'text-emerald-400 font-semibold' : 'text-muted-foreground'}">
+          Delivery: ${m.shippingAvailable ? (m.shippingCost === 0 ? 'FREE' : '+£' + m.shippingCost.toFixed(0)) : 'Collection Only'}
+        </div>
+        <div class="text-[10px] text-muted-foreground/80">${m.hasKnownLocation ? escapeHtml(item.postcode) : 'UK (TBC)'}</div>
+      </td>
+    `;
+  }).join("");
+
+  const eraCells = items.map(item => {
+    const cleanEra = (item.era_badge || "ERA UNKNOWN").replace(/^[^\w\d]+/u, "").trim() || item.era_badge;
+    return `
+      <td class="p-3 border-l border-border align-top text-[11px]">
+        <div class="font-semibold text-primary">${escapeHtml(cleanEra)}</div>
+        <div class="text-muted-foreground mt-0.5 leading-snug">${escapeHtml(item.era_notes || (item.year ? `Year ${item.year}` : 'Spec not stated'))}</div>
+      </td>
+    `;
+  }).join("");
+
+  const weightCells = items.map(item => {
+    const hasW = typeof item.weight_lbs === "number" && item.weight_display;
+    const isLightest = hasW && minWeight !== null && item.weight_lbs === minWeight;
+    const kg = hasW ? (item.weight_lbs / 2.20462).toFixed(2) : null;
+    return `
+      <td class="p-3 border-l border-border align-top text-[11px] tabular-nums">
+        ${hasW ? `
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold ${item.weight_lbs < 8.0 ? 'text-emerald-400' : 'text-foreground'}">${escapeHtml(item.weight_display)}</span>
+            ${isLightest ? '<span class="rounded bg-emerald-500/20 border border-emerald-500/40 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300">LIGHTEST</span>' : ''}
+          </div>
+          <div class="text-[10px] text-muted-foreground">${kg} kg</div>
+        ` : '<span class="text-muted-foreground/70">Not listed</span>'}
+      </td>
+    `;
+  }).join("");
+
+  const conditionCells = items.map(item => `
+    <td class="p-3 border-l border-border align-top text-[11px] space-y-1">
+      <div class="${item.has_case ? 'text-emerald-400' : 'text-cherry font-semibold'}">
+        ${item.has_case ? 'Hard Case Included' : 'No Hard Case (+£150)'}
+      </div>
+      ${item.has_repair ? '<div class="text-amber-300 font-semibold">Headstock / Neck Repair</div>' : '<div class="text-muted-foreground">No repairs noted</div>'}
+      ${item.metrics.is345 ? '<div class="text-primary font-semibold">ES-345 Spec</div>' : ''}
+    </td>
+  `).join("");
+
+  const ageCells = items.map(item => {
+    const days = typeof item.days_on_market === "number" ? item.days_on_market : null;
+    return `
+      <td class="p-3 border-l border-border align-top text-[11px] tabular-nums">
+        ${days !== null ? (days >= 30
+          ? `<span class="text-primary font-semibold">${days} days</span><div class="text-[10px] text-muted-foreground">Strong offer leverage</div>`
+          : `<span class="text-foreground font-medium">${days === 0 ? 'New today' : days + ' days'}</span>`) : '<span class="text-muted-foreground">—</span>'}
+      </td>
+    `;
+  }).join("");
+
+  const offerCells = items.map(item => {
+    const m = item.metrics;
+    return `
+      <td class="p-3 border-l border-border align-top space-y-1.5">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="generateRoadTripOffer('${escapeQuotes(item.title)}', ${item.price}, ${m.suggestedDriveOffer}, ${m.roundTripMiles}, '${currentHub}', ${m.fuelCost})" class="h-7 px-2 inline-flex items-center gap-1 rounded border border-border bg-secondary hover:bg-accent text-[11px] font-medium text-foreground tabular-nums">
+            <i data-lucide="car" class="w-3 h-3 text-primary"></i>
+            <span>£${m.suggestedDriveOffer}</span>
+          </button>
+          ${m.shippingAvailable ? `
+            <button onclick="generateShippedOffer('${escapeQuotes(item.title)}', ${item.price}, ${m.suggestedShipOffer}, '${escapeQuotes(m.shippingCarrier)}')" class="h-7 px-2 inline-flex items-center gap-1 rounded border border-border bg-secondary hover:bg-accent text-[11px] font-medium text-foreground tabular-nums">
+              <i data-lucide="package" class="w-3 h-3 text-emerald-400"></i>
+              <span>£${m.suggestedShipOffer}</span>
+            </button>
+          ` : ''}
+        </div>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full h-7 inline-flex items-center justify-center gap-1 rounded bg-primary hover:bg-primary/90 text-primary-foreground text-[11px] font-semibold transition-colors">
+          <span>Open Listing</span>
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </td>
+    `;
+  }).join("");
+
+  const noteCells = items.map(item => {
+    const existing = guitarNotes[item.id] || "";
+    return `
+      <td class="p-3 border-l border-border align-top">
+        <textarea
+          rows="3"
+          placeholder="Add seller notes (e.g. cash offer, fret wear, COA)..."
+          oninput="onCompareNoteInput('${escapeQuotes(item.id)}', this)"
+          class="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-[11px] text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-y"
+        >${escapeHtml(existing)}</textarea>
+        <div class="note-saved-indicator text-[10px] text-emerald-400/90 mt-0.5 h-3.5">${existing.trim() ? 'Saved' : ''}</div>
+      </td>
+    `;
+  }).join("");
+
+  body.innerHTML = `
+    <div class="rounded-lg border border-border overflow-x-auto custom-scrollbar bg-card">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr>
+            <th class="sticky left-0 z-10 bg-secondary px-3.5 py-3 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider align-bottom w-36">Metric</th>
+            ${headerCells}
+          </tr>
+        </thead>
+        <tbody>
+          ${row("Deal Grade", gradeCells)}
+          ${row("True Landed Cost", landedCells)}
+          ${row("Asking Price", askingCells)}
+          ${row("Route & Location", routeCells)}
+          ${row("Era & Spec", eraCells)}
+          ${row("Weight", weightCells)}
+          ${row("Case & Condition", conditionCells)}
+          ${row("Market Age", ageCells)}
+          ${row("Target Offer", offerCells)}
+          ${row("Your Notes", noteCells)}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  if (window.lucide) lucide.createIcons();
 }
 
 function escapeQuotes(str) {
@@ -1509,6 +1787,35 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Side-by-Side Shortlist Comparison Modal
+  const compareModal = document.getElementById("compareModal");
+  const openCompareBtn = document.getElementById("openCompareBtn");
+  const closeCompareBtn = document.getElementById("closeCompareBtn");
+  const clearShortlistBtn = document.getElementById("clearShortlistBtn");
+  if (compareModal && openCompareBtn && closeCompareBtn) {
+    openCompareBtn.addEventListener("click", () => {
+      compareModal.classList.remove("hidden");
+      renderCompareModal();
+    });
+    const closeCompare = () => {
+      compareModal.classList.add("hidden");
+      renderListings(); // Refresh subtle "Note" indicator on cards
+    };
+    closeCompareBtn.addEventListener("click", closeCompare);
+    compareModal.addEventListener("click", (e) => {
+      if (e.target === compareModal) closeCompare();
+    });
+    if (clearShortlistBtn) {
+      clearShortlistBtn.addEventListener("click", () => {
+        shortlistedIds.clear();
+        saveUserSets();
+        renderCompareModal();
+        renderListings();
+        showToast("Shortlist cleared");
+      });
+    }
+  }
+
   // Checklist Dialog
   const modal = document.getElementById("checklistModal");
   document.getElementById("openChecklistBtn").addEventListener("click", () => modal.classList.remove("hidden"));
@@ -1521,6 +1828,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") {
       if (!modal.classList.contains("hidden")) modal.classList.add("hidden");
       if (mapModal && !mapModal.classList.contains("hidden")) mapModal.classList.add("hidden");
+      if (compareModal && !compareModal.classList.contains("hidden")) {
+        compareModal.classList.add("hidden");
+        renderListings();
+      }
     }
   });
 

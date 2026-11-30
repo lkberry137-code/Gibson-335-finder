@@ -468,6 +468,12 @@
             <span id="shortlistCount" class="rounded bg-card px-1.5 py-0.2 text-[10px] font-semibold tabular-nums border border-border">0</span>
           </button>
 
+          <button id="openCompareBtn" class="hidden inline-flex h-8 items-center gap-1.5 rounded-md border border-primary/40 bg-primary/15 px-2.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors" title="Compare shortlisted guitars side-by-side">
+            <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+            <span>Compare</span>
+            <span id="compareCount" class="rounded bg-background/60 px-1.5 py-0.2 text-[10px] font-bold tabular-nums">0</span>
+          </button>
+
           <button id="restoreHiddenBtn" class="hidden inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors" title="Restore dismissed guitars">
             <i data-lucide="eye" class="w-3.5 h-3.5"></i>
             <span>Restore <span id="hiddenCount">0</span></span>
@@ -669,13 +675,42 @@
     </div>
   </div>
 
+  <!-- Side-by-Side Shortlist Comparison Modal (shadcn Dialog) -->
+  <div id="compareModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 hidden">
+    <div class="bg-card border border-border max-w-6xl w-full max-h-[90vh] rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 bg-card">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 text-primary">
+            <i data-lucide="columns-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold tracking-tight text-foreground">Side-by-Side Shortlist Comparison</h3>
+            <p id="compareSubtitle" class="text-[11px] text-muted-foreground">Comparing True Landed Cost, route, era, weight &amp; your personal notes</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="clearShortlistBtn" class="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 text-[11px] font-medium text-muted-foreground hover:text-cherry hover:border-cherry/40 transition-colors">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Clear Shortlist</span>
+          </button>
+          <button id="closeCompareBtn" class="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors" aria-label="Close Comparison">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="compareBody" class="flex-1 overflow-auto custom-scrollbar p-4 sm:p-5 bg-background/40">
+        <!-- Injected by app.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- Sonner-style Notification Toast -->
   <div id="toast" class="fixed bottom-6 right-6 bg-popover border border-border text-foreground px-4 py-3 rounded-lg shadow-2xl text-xs font-medium flex items-center gap-2.5 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toastMsg">Offer message copied to clipboard!</span>
   </div>
 
-  <script src="app.js?v=4.3"></script>
+  <script src="app.js?v=4.4"></script>
   <script>
     if (window.lucide) lucide.createIcons();
   </script>
