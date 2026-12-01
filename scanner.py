@@ -6,6 +6,7 @@ Base Locations: Hull (HU1 1AA) & Burnham-on-Sea (TA8 1PE)
 import sys
 import os
 import json
+import html as _html
 import re
 import math
 import time
@@ -2071,17 +2072,17 @@ def build_manual_deal_item(url="", title="", price=0, location="", has_case=True
     return enriched[0] if enriched else None
 
 def parse_gumtree_single(url, user_location="London"):
-    """Scrapes a public Gumtree guitar listing and enriches it with travel & deal grading."""
-    import requests
-    from bs4 import BeautifulSoup
+    """Scrapes a public Gumtree guitar listing using pure stdlib and enriches it with travel & deal grading."""
     headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
     }
     try:
-        r = requests.get(url, headers=headers, timeout=12)
-        if r.status_code != 200:
-            return None
-        soup = BeautifulSoup(r.text, 'html.parser')
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return None
+            html_raw = resp.read().decode("utf-8", errors="ignore")
 
         title = "Gibson ES-335"
         price = 1800.0
@@ -2090,17 +2091,19 @@ def parse_gumtree_single(url, user_location="London"):
         desc_text = ""
 
         # 1. Parse JSON-LD Schema (100% structured schema.org/Product)
-        ld_script = soup.find('script', type='application/ld+json')
         ld_data = {}
-        if ld_script:
+        for m_ld in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_raw, re.I | re.S):
             try:
-                ld_data = json.loads(ld_script.string or ld_script.get_text())
+                cand = json.loads(_html.unescape(m_ld.group(1).strip()))
+                if isinstance(cand, dict) and cand.get('@type') == 'Product':
+                    ld_data = cand
+                    break
             except Exception:
-                pass
+                continue
 
         if ld_data and ld_data.get('@type') == 'Product':
-            title = ld_data.get('name') or title
-            desc_text = ld_data.get('description', '')
+            title = _html.unescape(str(ld_data.get('name') or title))
+            desc_text = _html.unescape(str(ld_data.get('description', '')))
             offers = ld_data.get('offers', {})
             if isinstance(offers, dict):
                 p_val = offers.get('price')
@@ -2114,24 +2117,23 @@ def parse_gumtree_single(url, user_location="London"):
             if images and isinstance(images, list):
                 img_url = images[0]
         else:
-            og_title = soup.find('meta', property='og:title')
-            title_raw = og_title.get('content', '') if og_title else ''
+            m_ogt = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', html_raw, re.I)
+            title_raw = _html.unescape(m_ogt.group(1)) if m_ogt else ''
             parts = title_raw.split('|')
             title = parts[0].strip() if parts else "Gibson ES-335"
-            # Strip trailing price text like ", £1,800.00 for Sale"
             title = re.sub(r',\s*£[\d,]+(?:\.\d+)?\s*for\s*sale.*$', '', title, flags=re.I).strip()
 
-            og_img = soup.find('meta', property='og:image')
-            img_url = og_img.get('content', '') if og_img else ''
+            m_ogi = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html_raw, re.I)
+            img_url = _html.unescape(m_ogi.group(1)) if m_ogi else ''
 
-            text = soup.get_text()
-            p_match = re.search(r'£\s*([\d,]+)', text)
+            plain_text = re.sub(r'<[^>]+>', ' ', html_raw)
+            p_match = re.search(r'£\s*([\d,]+)', plain_text)
             if p_match:
                 price = float(p_match.group(1).replace(',', ''))
 
-            og_desc = soup.find('meta', property='og:description')
-            if og_desc and "in " in og_desc.get('content', ''):
-                desc_content = og_desc.get('content', '')
+            m_ogd = re.search(r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']', html_raw, re.I)
+            if m_ogd and "in " in m_ogd.group(1):
+                desc_content = _html.unescape(m_ogd.group(1))
                 loc_match = re.search(r'in\s+([A-Za-z\s,]+?)(?:\.|$)', desc_content)
                 if loc_match:
                     location = loc_match.group(1).strip()
@@ -2174,7 +2176,6 @@ def parse_gumtree_single(url, user_location="London"):
 
         # Extract real Gumtree posted/published date (e.g. "Posted: 108 days ago" / lastPublishedDate / postedDate)
         published_at = None
-        html_raw = r.text
         m_pub = re.search(r'\\"lastPublishedDate\\"\s*:\s*\\"([^"\\]+)\\"|"lastPublishedDate"\s*:\s*"([^"]+)"', html_raw)
         if m_pub:
             dt = _parse_iso_dt(m_pub.group(1) or m_pub.group(2))
@@ -3320,7 +3321,6 @@ def harvest_live_indie_shops():
                         })
                         shop_count += 1
                 elif shop["type"] == "guitarguitar":
-                    from bs4 import BeautifulSoup
                     gg_headers = {
                         "User-Agent": headers["User-Agent"],
                         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -3328,29 +3328,23 @@ def harvest_live_indie_shops():
                     url = f"{shop['base']}/search/?Query={urllib.parse.quote(q)}"
                     req = urllib.request.Request(url, headers=gg_headers)
                     with urllib.request.urlopen(req, timeout=10) as resp:
-                        html = resp.read().decode("utf-8", errors="ignore")
-                    soup = BeautifulSoup(html, "html.parser")
-                    for card in soup.select(".product"):
-                        card_text = card.get_text(" ", strip=True)
+                        html_txt = resp.read().decode("utf-8", errors="ignore")
+                    for m_card in re.finditer(r'<a\b[^>]*class="[^"]*\bproduct\b[^"]*"[^>]*href="(/product/[^"]+)"[^>]*>(.*?)</a>', html_txt, re.I | re.S):
+                        href = m_card.group(1)
+                        card_html = m_card.group(2)
+                        card_text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", card_html))).strip()
                         card_low = card_text.lower()
                         if any(oos in card_low for oos in ["awaiting stock", "out of stock", "pre-order", "sold out", "discontinued"]):
                             continue
                         if "in stock" not in card_low and "get it " not in card_low:
                             continue
-                        href = card.get("href", "") if card.name == "a" else ""
-                        if not href:
-                            link_el = card.find("a", href=re.compile(r"/product/"))
-                            href = link_el.get("href", "") if link_el else ""
-                        if not href or "/product/" not in href:
-                            continue
                         m_pid = re.search(r"/product/([^/-]+)", href)
                         pid = f"indie_{shop['slug']}_{m_pid.group(1) if m_pid else abs(hash(href))}"
                         if pid in seen_ids:
                             continue
-                        title_el = card.select_one("h3, .title, .product-title") or card
-                        title = re.sub(r"\s+", " ", title_el.get_text(" ", strip=True)).strip()
+                        m_t = re.search(r"<h3[^>]*>(.*?)</h3>", card_html, re.I | re.S)
+                        title = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m_t.group(1)))).strip() if m_t else card_text
                         title = re.sub(r"^(?:New Arrival|Pre-Owned|Used|Sale)\s+", "", title, flags=re.I).strip()
-                        # Strip trailing review count / price if fallback link_el was used
                         title = re.sub(r"\s*\(\d+\)\s*£.*$", "", title).strip()
                         title = re.sub(r"\s*£[\d,]+.*$", "", title).strip()
                         tlow = title.lower()
@@ -3372,13 +3366,11 @@ def harvest_live_indie_shops():
                             continue
                         seen_ids.add(pid)
                         full_url = f"{shop['base']}{href}" if href.startswith("/") else href
-                        img_el = card.find("img")
-                        img_url = ""
-                        if img_el:
-                            raw_img = img_el.get("data-src") or img_el.get("src") or ""
-                            if raw_img.startswith("//"):
-                                raw_img = "https:" + raw_img
-                            img_url = raw_img.split("?")[0] if raw_img else ""
+                        m_img = re.search(r'(?:data-src|src)="(https?://images\.guitarguitar\.co\.uk[^"]+|//images\.guitarguitar\.co\.uk[^"]+)"', card_html, re.I)
+                        raw_img = m_img.group(1) if m_img else ""
+                        if raw_img.startswith("//"):
+                            raw_img = "https:" + raw_img
+                        img_url = raw_img.split("?")[0] if raw_img else ""
                         era = detect_era(title)
                         flags = detect_repair_and_case(title, "")
                         is_lefty = detect_dexterity(title, "")
@@ -3405,7 +3397,6 @@ def harvest_live_indie_shops():
                         })
                         shop_count += 1
                 elif shop["type"] == "bigcommerce":
-                    from bs4 import BeautifulSoup
                     bc_headers = {
                         "User-Agent": headers["User-Agent"],
                         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -3413,32 +3404,30 @@ def harvest_live_indie_shops():
                     url = f"{shop['base']}/search.php?search_query={urllib.parse.quote(q)}"
                     req = urllib.request.Request(url, headers=bc_headers)
                     with urllib.request.urlopen(req, timeout=10) as resp:
-                        html = resp.read().decode("utf-8", errors="ignore")
-                    soup = BeautifulSoup(html, "html.parser")
-                    for card in soup.select("article.card"):
-                        card_low = card.get_text(" ", strip=True).lower()
+                        html_txt = resp.read().decode("utf-8", errors="ignore")
+                    for m_card in re.finditer(r'<article\b[^>]*class="[^"]*\bcard\b[^"]*"[^>]*>(.*?)</article>', html_txt, re.I | re.S):
+                        card_html = m_card.group(1)
+                        card_text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", card_html))).strip()
+                        card_low = card_text.lower()
                         if any(oos in card_low for oos in ["out of stock", "sold out", "sold", "pre-order", "discontinued"]):
                             continue
-                        link_el = card.select_one(".card-title a") or card.find("a", href=True)
-                        if not link_el:
+                        m_link = re.search(r'<h[234][^>]*class="[^"]*card-title[^"]*"[^>]*>.*?<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', card_html, re.I | re.S)
+                        if not m_link:
                             continue
-                        raw_href = (link_el.get("href") or "").split("?")[0]
+                        raw_href = _html.unescape(m_link.group(1)).split("?")[0]
                         if not raw_href:
                             continue
                         slug_id = raw_href.rstrip("/").split("/")[-1]
                         pid = f"indie_{shop['slug']}_{slug_id}"
                         if pid in seen_ids:
                             continue
-                        title = link_el.get_text(" ", strip=True)
+                        title = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m_link.group(2)))).strip()
                         tlow = title.lower()
                         if any(b in tlow for b in bad_terms) and "elitist" not in tlow:
                             continue
                         if not any(m in tlow for m in ["335", "345", "535", "es-1", "es-2", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
                             continue
-                        price_el = card.select_one(".price--withTax, .price--withoutTax, .price")
-                        if not price_el:
-                            continue
-                        m_p = re.search(r"£\s*([\d,]+(?:\.\d{2})?)", price_el.get_text(" ", strip=True))
+                        m_p = re.search(r"£\s*([\d,]+(?:\.\d{2})?)", card_text)
                         if not m_p:
                             continue
                         try:
@@ -3452,12 +3441,10 @@ def harvest_live_indie_shops():
                             continue
                         seen_ids.add(pid)
                         full_url = f"{shop['base']}{raw_href}" if raw_href.startswith("/") else raw_href
-                        img_el = card.find("img")
-                        img_url = ""
-                        if img_el:
-                            img_url = img_el.get("data-src") or img_el.get("src") or ""
-                            if img_url.startswith("//"):
-                                img_url = "https:" + img_url
+                        m_img = re.search(r'<img[^>]+(?:data-src|src)="([^"]+)"', card_html, re.I)
+                        img_url = _html.unescape(m_img.group(1)) if m_img else ""
+                        if img_url.startswith("//"):
+                            img_url = "https:" + img_url
                         era = detect_era(title)
                         flags = detect_repair_and_case(title, "")
                         is_lefty = detect_dexterity(title, "")
@@ -3836,8 +3823,7 @@ def _save_combined_deals(enriched, fb_refreshed=False):
 
 
 def harvest_live_gumtree():
-    """Automatically sweeps Gumtree UK guitar classifieds for private ES-335 / ES-345 / H-535 / Tokai ES deals."""
-    from bs4 import BeautifulSoup
+    """Automatically sweeps Gumtree UK guitar classifieds using pure stdlib (no bs4 required)."""
     print("\n🌳 Sweeping Gumtree UK classifieds...")
     queries = ["gibson 335", "gibson es335", "gibson 345", "heritage 535", "tokai es"]
     headers = {
@@ -3853,17 +3839,16 @@ def harvest_live_gumtree():
             url = f"https://www.gumtree.com/search?search_category=guitars&q={urllib.parse.quote(q)}"
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=12) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-            soup = BeautifulSoup(html, "html.parser")
-            for a in soup.find_all("a", href=re.compile(r"/p/[^/]+/[^/]+/\d{7,12}")):
-                href = a.get("href", "").split("?")[0]
+                html_txt = resp.read().decode("utf-8", errors="ignore")
+            for m_a in re.finditer(r'<a\b[^>]*href="(/p/[^"/]+/[^"/]+/\d{7,12})[^"]*"[^>]*>(.*?)</a>', html_txt, re.I | re.S):
+                href = m_a.group(1)
                 m_id = re.search(r"/(\d{7,12})$", href)
                 if not m_id:
                     continue
                 gid = f"gumtree_{m_id.group(1)}"
                 if gid in blocked_ids or gid in candidate_urls:
                     continue
-                txt = a.get_text(" ", strip=True)
+                txt = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m_a.group(2)))).strip()
                 tlow = f"{href} {txt}".lower()
                 if any(sw in tlow for sw in skip_words):
                     continue
@@ -3871,7 +3856,7 @@ def harvest_live_gumtree():
                     continue
                 if not any(b in tlow for b in ["gibson", "orville", "heritage", "tokai"]):
                     continue
-                candidate_urls[gid] = f"https://www.gumtree.com{href}" if href.startswith("/") else href
+                candidate_urls[gid] = f"https://www.gumtree.com{href}"
         except Exception:
             continue
 
