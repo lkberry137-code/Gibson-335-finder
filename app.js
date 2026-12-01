@@ -6,6 +6,8 @@ let currentHub = "Hull";
 let rawListings = [];
 let selectedBrands = new Set(); // empty = all brands
 let filteredModel = "all"; // "all" | "ES-335" | "ES-345"
+let filteredFinish = "all"; // "all" | "Cherry" | "Sunburst" | "Natural" | "Ebony" | "Walnut" | "Custom"
+let filteredSpec = "all"; // "all" | "Dot" | "Block" | "Figured" | "Satin" | "Custom Shop" | "Bigsby"
 let filteredSource = "all"; // "all" | "indie" | "ebay" | "reverb" | "gumtree"
 let filteredActivity = "all"; // "all" | "new" | "drops" | "stale"
 let searchQuery = "";
@@ -14,6 +16,7 @@ let viewMode = "grid"; // "grid" | "table"
 let showShortlistOnly = false;
 let activePreset = null; // "under2k" | "local" | "vintage_era" | "save_direct" | "lightweight" | "drops" | null
 let isRestoringFilters = false;
+let lastScanTimestamp = null;
 let lastRenderedListings = [];
 
 const FILTER_STORAGE_KEY = "es335_filters_v1";
@@ -24,6 +27,8 @@ function saveFilterState() {
       currentHub,
       selectedBrands: [...selectedBrands],
       filteredModel,
+      filteredFinish,
+      filteredSpec,
       filteredSource,
       filteredActivity,
       filteredDexterity,
@@ -48,6 +53,8 @@ function updateResetButtonVisibility() {
   const isDirty = (
     selectedBrands.size > 0 ||
     filteredModel !== "all" ||
+    filteredFinish !== "all" ||
+    filteredSpec !== "all" ||
     filteredSource !== "all" ||
     filteredActivity !== "all" ||
     filteredDexterity !== "right" ||
@@ -58,6 +65,76 @@ function updateResetButtonVisibility() {
   );
   if (isDirty) btn.classList.remove("hidden");
   else btn.classList.add("hidden");
+}
+
+function formatRelativeScanTime(dateObj) {
+  if (!dateObj || isNaN(dateObj.getTime())) return "Live UK feed active";
+  const diffSec = Math.max(0, Math.floor((Date.now() - dateObj.getTime()) / 1000));
+  if (diffSec < 60) return "Updated just now";
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return `Updated ${mins} min${mins === 1 ? "" : "s"} ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `Updated ${hrs}h ${mins % 60}m ago`;
+  const days = Math.floor(hrs / 24);
+  return `Updated ${days}d ago`;
+}
+
+function updateMarketPulse(enriched) {
+  const scanEl = document.getElementById("pulseLastScan");
+  const medEl = document.getElementById("pulseMedian");
+  const cheapEl = document.getElementById("pulseCheapestGibson");
+  const dropsEl = document.getElementById("pulseDrops");
+
+  if (scanEl) {
+    scanEl.textContent = formatRelativeScanTime(lastScanTimestamp);
+    if (lastScanTimestamp && !isNaN(lastScanTimestamp.getTime())) {
+      scanEl.title = `Last refreshed: ${lastScanTimestamp.toLocaleString()}`;
+    }
+  }
+
+  const prices = enriched.map(i => Number(i.price || 0)).filter(p => p > 0).sort((a, b) => a - b);
+  if (medEl) {
+    if (prices.length === 0) {
+      medEl.textContent = "—";
+    } else {
+      const mid = Math.floor(prices.length / 2);
+      const med = prices.length % 2 === 0 ? (prices[mid - 1] + prices[mid]) / 2 : prices[mid];
+      medEl.textContent = `£${Math.round(med).toLocaleString()}`;
+    }
+  }
+
+  if (cheapEl) {
+    const gibsons = enriched.filter(i =>
+      (i.brand_tier || "").toLowerCase().includes("gibson usa") &&
+      !i.fake_risk &&
+      !i.is_auction &&
+      Number(i.price || 0) > 0
+    );
+    if (gibsons.length > 0) {
+      const best = gibsons.reduce((a, b) => (a.price < b.price ? a : b));
+      cheapEl.textContent = `£${Math.round(best.price).toLocaleString()}`;
+      cheapEl.title = `${best.title} (${best.source})`;
+    } else {
+      cheapEl.textContent = "—";
+      cheapEl.title = "";
+    }
+  }
+
+  if (dropsEl) {
+    const dropCount = enriched.filter(i => Number(i.price_drop || 0) > 0).length;
+    dropsEl.textContent = String(dropCount);
+  }
+}
+
+function renderPriceHistoryHtml(item) {
+  const hist = Array.isArray(item.price_history) ? item.price_history : [];
+  if (hist.length < 2) return "";
+  const trail = hist.map((pt, idx) => {
+    const isLast = idx === hist.length - 1;
+    const cls = isLast ? "text-emerald-400 font-semibold" : "text-muted-foreground";
+    return `<span class="${cls}" title="${escapeQuotes(pt.date || '')}">£${Math.round(Number(pt.price)).toLocaleString()}</span>`;
+  }).join('<span class="text-border mx-1">→</span>');
+  return `<div class="text-[10px] text-muted-foreground flex flex-wrap items-center gap-y-0.5 tabular-nums"><span class="mr-1.5 text-muted-foreground/80">Price trail:</span>${trail}</div>`;
 }
 let ukMapInstance = null;
 let ukMapLayerGroup = null;
@@ -679,6 +756,34 @@ function renderListings() {
     if (filteredModel === "ES-345" && !is345Item) return false;
     if (filteredModel === "ES-335" && is345Item) return false;
 
+    // Finish filter
+    if (filteredFinish !== "all") {
+      let fin = item.finish || "";
+      if (!fin) {
+        if (/\b(cherry|wine red|antique red|watermelon)\b/i.test(titleLow)) fin = "Cherry";
+        else if (/\b(sunburst|burst|iced tea|ice tea|tobacco)\b/i.test(titleLow)) fin = "Sunburst";
+        else if (/\b(natural|blonde|blond)\b/i.test(titleLow)) fin = "Natural";
+        else if (/\b(ebony|black)\b/i.test(titleLow)) fin = "Ebony";
+        else if (/\b(walnut|brown)\b/i.test(titleLow)) fin = "Walnut";
+        else if (/\b(pelham|blue|green|olive|gold|silver|white|cream|ivory|burgundy)\b/i.test(titleLow)) fin = "Custom";
+      }
+      if (fin !== filteredFinish) return false;
+    }
+
+    // Spec filter (Dot / Block / Figured / Satin / Custom Shop / Bigsby)
+    if (filteredSpec !== "all") {
+      const tags = Array.isArray(item.spec_tags) ? item.spec_tags : [];
+      const hasTag = tags.includes(filteredSpec) || (
+        (filteredSpec === "Dot" && /\bdot\b/i.test(titleLow)) ||
+        (filteredSpec === "Block" && /\bblock\b/i.test(titleLow)) ||
+        (filteredSpec === "Figured" && /\b(figured|flame|flamed|aaa|quilt)\b/i.test(titleLow)) ||
+        (filteredSpec === "Satin" && /\bsatin\b/i.test(titleLow)) ||
+        (filteredSpec === "Custom Shop" && /\b(custom shop|historic|reissue|murphy|vos)\b/i.test(titleLow)) ||
+        (filteredSpec === "Bigsby" && /\bbigsby\b/i.test(titleLow))
+      );
+      if (!hasTag) return false;
+    }
+
     // Source filter (Indie Shops / eBay UK / Reverb / Gumtree / Facebook)
     if (filteredSource !== "all") {
       const idStr = (item.id || "").toLowerCase();
@@ -756,8 +861,9 @@ function renderListings() {
     return 0;
   });
 
-  // Save for Interactive UK Map Modal
+  // Save for Interactive UK Map Modal & refresh Market Pulse bar
   lastRenderedListings = enriched;
+  updateMarketPulse(enriched);
 
   // Update live results counter badge
   const countBadge = document.getElementById("resultsCountBadge");
@@ -1015,6 +1121,7 @@ function renderListings() {
                 <span class="text-foreground font-semibold text-sm">£${item.price.toLocaleString()}</span>
               </div>
             </div>
+            ${renderPriceHistoryHtml(item)}
 
             <!-- Route Comparison Split -->
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border text-[11px]">
@@ -1341,6 +1448,7 @@ function renderCompareModal() {
         </div>
         ${directSav >= 25 ? `<div class="text-[10px] font-semibold text-emerald-400 mt-0.5">Save £${Math.round(directSav)} direct</div>` : ''}
         ${drop > 0 ? `<div class="text-[10px] font-semibold text-emerald-400 mt-0.5">↓ −£${Math.round(drop)} drop</div>` : ''}
+        ${renderPriceHistoryHtml(item)}
       </td>
     `;
   }).join("");
@@ -1516,6 +1624,18 @@ function showToast(text) {
 // Fetch deals from server or fallback
 async function loadDeals() {
   try {
+    // Try scan_meta.json quietly for exact last scan timestamp
+    try {
+      const mRes = await fetch("scan_meta.json?_t=" + Date.now());
+      if (mRes.ok) {
+        const mJson = await mRes.json();
+        if (mJson && mJson.last_scan_utc) {
+          const parsedMeta = new Date(mJson.last_scan_utc);
+          if (!isNaN(parsedMeta.getTime())) lastScanTimestamp = parsedMeta;
+        }
+      }
+    } catch {}
+
     // 1. Try /api/deals with timestamp cache buster
     let res = await fetch("/api/deals?_t=" + Date.now());
     let text = "";
@@ -1526,6 +1646,13 @@ async function loadDeals() {
     if (!text || !text.trim().startsWith("[")) {
       res = await fetch("deals.json?_t=" + Date.now());
       if (res.ok) {
+        const lm = res.headers.get("Last-Modified");
+        if (lm) {
+          const parsedLm = new Date(lm);
+          if (!isNaN(parsedLm.getTime()) && (!lastScanTimestamp || parsedLm > lastScanTimestamp)) {
+            lastScanTimestamp = parsedLm;
+          }
+        }
         text = await res.text();
       }
     }
@@ -1734,6 +1861,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Sort Dropdown
   document.getElementById("sortSelect").addEventListener("change", renderListings);
+
+  // Finish & Spec Dropdowns
+  const finishSelect = document.getElementById("finishSelect");
+  const specSelect = document.getElementById("specSelect");
+  if (finishSelect) {
+    finishSelect.addEventListener("change", (e) => {
+      filteredFinish = e.target.value;
+      renderListings();
+    });
+  }
+  if (specSelect) {
+    specSelect.addEventListener("change", (e) => {
+      filteredSpec = e.target.value;
+      renderListings();
+    });
+  }
 
   // Shortlist Filter Toggle
   const shortlistFilterBtn = document.getElementById("shortlistFilterBtn");
@@ -2315,12 +2458,16 @@ function buildClientManualDeal({ url, title, price, geo, hasCase, hasRepair }) {
       activePreset = null;
       selectedBrands.clear();
       filteredModel = "all";
+      filteredFinish = "all";
+      filteredSpec = "all";
       filteredSource = "all";
       filteredActivity = "all";
       filteredDexterity = "right";
       showShortlistOnly = false;
       searchQuery = "";
       if (searchInput) searchInput.value = "";
+      if (finishSelect) finishSelect.value = "all";
+      if (specSelect) specSelect.value = "all";
       setPriceSliderUI(5000);
       const sortEl = document.getElementById("sortSelect");
       if (sortEl) sortEl.value = "true_cost_asc";
@@ -2374,6 +2521,14 @@ function buildClientManualDeal({ url, title, price, geo, hasCase, hasRepair }) {
       if (saved.filteredModel) {
         const modBtn = document.querySelector(`.filter-model-btn[data-model="${saved.filteredModel}"]`);
         if (modBtn) modBtn.click();
+      }
+      if (saved.filteredFinish && finishSelect) {
+        filteredFinish = saved.filteredFinish;
+        finishSelect.value = saved.filteredFinish;
+      }
+      if (saved.filteredSpec && specSelect) {
+        filteredSpec = saved.filteredSpec;
+        specSelect.value = saved.filteredSpec;
       }
       if (saved.filteredActivity) {
         setActivityUI(saved.filteredActivity);

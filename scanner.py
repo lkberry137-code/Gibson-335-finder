@@ -373,6 +373,41 @@ def detect_weight(title, desc=""):
 
     return None, None
 
+
+def detect_finish_and_spec(title, desc=""):
+    """Extracts canonical finish colour and key spec tags (Dot, Block, Figured, Satin, Custom Shop, Bigsby)."""
+    t = f"{title or ''} {desc or ''}".lower()
+
+    finish = None
+    if re.search(r'\b(sixties cherry|cherry|wine red|antique red|watermelon|faded cherry|dark red|cardinal red|crimson)\b', t):
+        finish = "Cherry"
+    elif re.search(r'\b(sunburst|vintage burst|iced tea|ice tea|tobacco|sunset burst|tea burst|bourbon burst|dark burst|honey burst|triburst|tri-burst|carlton burst|historic burst|lightburst|burst)\b', t):
+        finish = "Sunburst"
+    elif re.search(r'\b(natural|blonde|blond|antique natural)\b', t):
+        finish = "Natural"
+    elif re.search(r'\b(ebony|black)\b', t):
+        finish = "Ebony"
+    elif re.search(r'\b(walnut|brown)\b', t):
+        finish = "Walnut"
+    elif re.search(r'\b(pelham|blue|green|olive|gold|silver|white|cream|ivory|burgundy|copper|orange|yellow|purple|pink|graphite|metallic|inverness|candy apple|ocean|heather|zenith|beale street)\b', t):
+        finish = "Custom"
+
+    specs = []
+    if re.search(r'\bdot\b', t):
+        specs.append("Dot")
+    if re.search(r'\bblock\b', t):
+        specs.append("Block")
+    if re.search(r'\b(figured|flame|flamed|aaa|quilt|tiger)\b', t):
+        specs.append("Figured")
+    if re.search(r'\bsatin\b', t):
+        specs.append("Satin")
+    if re.search(r'\b(custom shop|historic|reissue|murphy|vos|m2m|made to measure)\b', t):
+        specs.append("Custom Shop")
+    if re.search(r'\bbigsby\b', t):
+        specs.append("Bigsby")
+
+    return finish, specs
+
 def detect_shipping_info(source, title, price=0.0):
     """Determines shipping availability, fee, and carrier spec."""
     source_lower = str(source).lower()
@@ -698,6 +733,14 @@ def init_db():
             updated_at TEXT
         )
     """)
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS price_history (
+            id TEXT NOT NULL,
+            price REAL NOT NULL,
+            recorded_at TEXT NOT NULL
+        )
+    """)
+    c.execute("CREATE INDEX IF NOT EXISTS idx_price_history_id ON price_history (id, recorded_at)")
     conn.commit()
     conn.close()
 
@@ -877,6 +920,11 @@ def track_and_annotate_listings(enriched_items):
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (lid, item.get("title", ""), first_iso, now_iso, initial_price, price, lowest_price, previous_price, dropped_at)
             )
+            if price > 0:
+                c.execute(
+                    "INSERT INTO price_history (id, price, recorded_at) VALUES (?, ?, ?)",
+                    (lid, round(price, 2), first_iso)
+                )
         else:
             first_iso, initial_price, last_price, lowest_price, previous_price, dropped_at = row
             first_dt = _parse_iso_dt(first_iso) or now
@@ -885,6 +933,7 @@ def track_and_annotate_listings(enriched_items):
                 first_dt = published_dt
                 first_iso = first_dt.isoformat()
 
+            price_changed = (last_price is not None and abs(price - float(last_price)) >= 1.0)
             if price < (last_price or price):
                 previous_price = last_price
                 dropped_at = now_iso
@@ -899,6 +948,41 @@ def track_and_annotate_listings(enriched_items):
                    WHERE id = ?""",
                 (item.get("title", ""), first_iso, now_iso, initial_price, price, lowest_price, previous_price, dropped_at, lid)
             )
+            # Backfill initial price_history entry for pre-existing listings & log any new price change
+            c.execute("SELECT COUNT(*) FROM price_history WHERE id = ?", (lid,))
+            ph_count = c.fetchone()[0]
+            if ph_count == 0 and initial_price:
+                c.execute(
+                    "INSERT INTO price_history (id, price, recorded_at) VALUES (?, ?, ?)",
+                    (lid, round(float(initial_price), 2), first_iso)
+                )
+                if abs(price - float(initial_price)) >= 1.0:
+                    c.execute(
+                        "INSERT INTO price_history (id, price, recorded_at) VALUES (?, ?, ?)",
+                        (lid, round(price, 2), dropped_at or now_iso)
+                    )
+            elif price_changed and price > 0:
+                c.execute(
+                    "INSERT INTO price_history (id, price, recorded_at) VALUES (?, ?, ?)",
+                    (lid, round(price, 2), now_iso)
+                )
+
+        # Build compact deduplicated price timeline (only attached if >= 2 distinct points)
+        c.execute(
+            "SELECT price, recorded_at FROM price_history WHERE id = ? ORDER BY recorded_at ASC",
+            (lid,)
+        )
+        ph_rows = c.fetchall()
+        timeline = []
+        for p_val, ts in ph_rows:
+            p_rnd = round(float(p_val), 2)
+            date_str = str(ts or "")[:10]
+            if not timeline or abs(timeline[-1]["price"] - p_rnd) >= 1.0:
+                timeline.append({"price": p_rnd, "date": date_str})
+        if len(timeline) >= 2:
+            item["price_history"] = timeline[-6:]
+        else:
+            item.pop("price_history", None)
 
         days_on_market = max(0, (now - first_dt).days)
         price_drop = round(initial_price - price, 2) if (initial_price and price < initial_price - 0.5) else 0.0
@@ -1362,6 +1446,12 @@ def enrich_listings(listings, car_mpg=38.0, fuel_price=1.42, skip_model_filter=F
         model_family = detect_model_family(item.get("title", ""))
         item["model_family"] = model_family
 
+        finish, spec_tags = detect_finish_and_spec(item.get("title", ""), item.get("era_notes", ""))
+        if not item.get("finish") and finish:
+            item["finish"] = finish
+        if not item.get("spec_tags") and spec_tags:
+            item["spec_tags"] = spec_tags
+
         fake_risk, fake_reason = detect_fake_risk(
             title=item.get("title", ""),
             desc=item.get("era_notes", ""),
@@ -1427,9 +1517,20 @@ def enrich_listings(listings, car_mpg=38.0, fuel_price=1.42, skip_model_filter=F
 # 8. LOCAL WEB SERVER & RUNNER
 # ---------------------------------------------------------
 def export_deals_json(data, filename="deals.json"):
-    filepath = os.path.join(os.path.dirname(__file__), filename)
+    base_dir = os.path.dirname(__file__)
+    filepath = os.path.join(base_dir, filename)
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+    meta_path = os.path.join(base_dir, "scan_meta.json")
+    try:
+        meta = {
+            "last_scan_utc": datetime.now(timezone.utc).isoformat(),
+            "total_deals": len(data),
+        }
+        with open(meta_path, "w", encoding="utf-8") as mf:
+            json.dump(meta, mf, indent=2)
+    except Exception:
+        pass
     print(f"📁 Exported {len(data)} deals to {filename}")
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -3638,6 +3739,13 @@ def _save_combined_deals(enriched, fb_refreshed=False):
         except Exception:
             pass
     if saved_imports:
+        for d in saved_imports:
+            if not d.get("finish") or not d.get("spec_tags"):
+                fin, sp = detect_finish_and_spec(d.get("title", ""), d.get("era_notes", ""))
+                if fin and not d.get("finish"):
+                    d["finish"] = fin
+                if sp and not d.get("spec_tags"):
+                    d["spec_tags"] = sp
         track_and_annotate_listings(saved_imports)
     combined_deals = deduplicate_cross_platform(saved_imports + enriched)
     export_deals_json(combined_deals)

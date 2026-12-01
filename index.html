@@ -412,6 +412,24 @@
       </section>
     </div>
 
+    <!-- Live Market Pulse & Last Scan Strip -->
+    <section id="marketPulseBar" class="rounded-xl border border-border bg-card/90 px-4 py-2.5 text-xs shadow-sm flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+      <div class="inline-flex items-center gap-2 text-muted-foreground">
+        <span class="relative flex h-2 w-2 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span id="pulseLastScan" class="font-medium text-foreground/90 tabular-nums">Checking last scan...</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tabular-nums">
+        <span class="text-muted-foreground">Median: <strong id="pulseMedian" class="text-foreground font-semibold">—</strong></span>
+        <span class="text-border hidden sm:inline">•</span>
+        <span class="text-muted-foreground">Cheapest Gibson USA: <strong id="pulseCheapestGibson" class="text-primary font-semibold">—</strong></span>
+        <span class="text-border hidden sm:inline">•</span>
+        <span class="text-muted-foreground">Price Drops: <strong id="pulseDrops" class="text-emerald-400 font-semibold">0</strong></span>
+      </div>
+    </section>
+
     <!-- Filter & Sort Bar (shadcn Toolbar) -->
     <div class="rounded-xl border border-border bg-card px-4 py-3 text-xs shadow-sm space-y-3">
       <!-- Quick Filter Presets Row -->
@@ -530,6 +548,28 @@
           <button class="filter-model-btn rounded-md px-2.5 py-1 bg-card text-foreground font-semibold shadow-sm border border-border transition-all" data-model="all">All</button>
           <button class="filter-model-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-model="ES-335">ES-335</button>
           <button class="filter-model-btn rounded-md px-2.5 py-1 text-muted-foreground hover:text-foreground transition-all" data-model="ES-345">ES-345</button>
+        </div>
+
+        <!-- Finish & Spec Selectors -->
+        <div class="inline-flex flex-wrap items-center gap-2">
+          <select id="finishSelect" aria-label="Finish Filter" class="h-8 rounded-md border border-input bg-background px-2.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring transition-colors">
+            <option value="all">All Finishes</option>
+            <option value="Cherry">Cherry / Wine Red</option>
+            <option value="Sunburst">Sunburst / Iced Tea</option>
+            <option value="Natural">Natural / Blonde</option>
+            <option value="Ebony">Ebony / Black</option>
+            <option value="Walnut">Walnut</option>
+            <option value="Custom">Custom Colours</option>
+          </select>
+          <select id="specSelect" aria-label="Spec Filter" class="h-8 rounded-md border border-input bg-background px-2.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring transition-colors">
+            <option value="all">All Specs</option>
+            <option value="Dot">Dot Inlay</option>
+            <option value="Block">Block Inlay</option>
+            <option value="Figured">Figured / Flame</option>
+            <option value="Satin">Satin</option>
+            <option value="Custom Shop">Custom Shop / Reissue</option>
+            <option value="Bigsby">Bigsby</option>
+          </select>
         </div>
 
         <!-- Market Activity Filter (New / Price Drops / 30+ Days) -->
@@ -710,7 +750,7 @@
     <span id="toastMsg">Offer message copied to clipboard!</span>
   </div>
 
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
   <script>
     if (window.lucide) lucide.createIcons();
   </script>
