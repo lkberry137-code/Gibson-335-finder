@@ -3840,19 +3840,17 @@ def harvest_live_gumtree():
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=12) as resp:
                 html_txt = resp.read().decode("utf-8", errors="ignore")
-            for m_a in re.finditer(r'<a\b[^>]*href="(/p/[^"/]+/[^"/]+/\d{7,12})[^"]*"[^>]*>(.*?)</a>', html_txt, re.I | re.S):
-                href = m_a.group(1)
+            for href in re.findall(r'href=["\'](/p/[^"\'/]+/[^"\'/]+/\d{7,12})', html_txt, re.I):
                 m_id = re.search(r"/(\d{7,12})$", href)
                 if not m_id:
                     continue
                 gid = f"gumtree_{m_id.group(1)}"
                 if gid in blocked_ids or gid in candidate_urls:
                     continue
-                txt = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m_a.group(2)))).strip()
-                tlow = f"{href} {txt}".lower()
+                tlow = href.lower().replace("-", " ")
                 if any(sw in tlow for sw in skip_words):
                     continue
-                if not any(m in tlow for m in ["335", "345", "535", "es-1", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
+                if not any(m in tlow for m in ["335", "345", "535", "es 1", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
                     continue
                 if not any(b in tlow for b in ["gibson", "orville", "heritage", "tokai"]):
                     continue
