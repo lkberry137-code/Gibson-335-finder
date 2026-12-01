@@ -3004,8 +3004,8 @@ def harvest_live_ebay(client_id, client_secret):
 
     print("\n🔍 Harvesting live UK items from official eBay Browse API...")
     queries = [
-        "gibson es-335", "gibson 335",
-        "gibson es-345", "gibson 345",
+        "gibson es-335", "gibson 335", "gibson es335", "gibson dot", "gibson semi hollow",
+        "gibson es-345", "gibson 345", "gibson es345",
         "orville 335",
         "heritage h-535", "heritage 535",
         "tokai 335", "tokai es"
@@ -3084,6 +3084,7 @@ INDIE_UK_SHOPS = [
     {"slug": "rollys", "name": "Rolly's Guitars", "base": "https://rollysguitars.co.uk", "type": "woo", "postcode": "CV47 0AA", "city": "Southam", "shipping_cost": 25.0, "shipping_carrier": "Dealer UK Courier: £25.00"},
     {"slug": "astrings", "name": "A Strings", "base": "https://www.astrings.co.uk", "type": "shopify", "postcode": "CF37 5UR", "city": "Pontypridd", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
     {"slug": "mansons", "name": "Manson Guitar Works", "base": "https://www.mansonguitarworks.com", "type": "shopify", "postcode": "EX1 1JR", "city": "Exeter", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery"},
+    {"slug": "wildwire", "name": "Wildwire Guitars", "base": "https://wildwireguitars.com", "type": "bigcommerce", "postcode": "YO8 8LZ", "city": "Selby", "shipping_cost": 0.0, "shipping_carrier": "Free UK Delivery / Local Selby Pickup"},
 ]
 
 def harvest_live_indie_shops():
@@ -3398,6 +3399,88 @@ def harvest_live_indie_shops():
                             "has_case": flags["has_case"],
                             "has_repair": flags["has_repair"],
                             "is_left_handed": is_lefty,
+                            "shipping_available": True,
+                            "shipping_cost": shop["shipping_cost"],
+                            "shipping_carrier": shop["shipping_carrier"]
+                        })
+                        shop_count += 1
+                elif shop["type"] == "bigcommerce":
+                    from bs4 import BeautifulSoup
+                    bc_headers = {
+                        "User-Agent": headers["User-Agent"],
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    }
+                    url = f"{shop['base']}/search.php?search_query={urllib.parse.quote(q)}"
+                    req = urllib.request.Request(url, headers=bc_headers)
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        html = resp.read().decode("utf-8", errors="ignore")
+                    soup = BeautifulSoup(html, "html.parser")
+                    for card in soup.select("article.card"):
+                        card_low = card.get_text(" ", strip=True).lower()
+                        if any(oos in card_low for oos in ["out of stock", "sold out", "sold", "pre-order", "discontinued"]):
+                            continue
+                        link_el = card.select_one(".card-title a") or card.find("a", href=True)
+                        if not link_el:
+                            continue
+                        raw_href = (link_el.get("href") or "").split("?")[0]
+                        if not raw_href:
+                            continue
+                        slug_id = raw_href.rstrip("/").split("/")[-1]
+                        pid = f"indie_{shop['slug']}_{slug_id}"
+                        if pid in seen_ids:
+                            continue
+                        title = link_el.get_text(" ", strip=True)
+                        tlow = title.lower()
+                        if any(b in tlow for b in bad_terms) and "elitist" not in tlow:
+                            continue
+                        if not any(m in tlow for m in ["335", "345", "535", "es-1", "es-2", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
+                            continue
+                        price_el = card.select_one(".price--withTax, .price--withoutTax, .price")
+                        if not price_el:
+                            continue
+                        m_p = re.search(r"£\s*([\d,]+(?:\.\d{2})?)", price_el.get_text(" ", strip=True))
+                        if not m_p:
+                            continue
+                        try:
+                            price = round(float(m_p.group(1).replace(",", "")), 2)
+                        except (ValueError, TypeError):
+                            continue
+                        if price < 600:
+                            continue
+                        brand = detect_brand_tier(title, "")
+                        if brand == "Epiphone (Exclude)" or not is_valid_335_model(title, brand):
+                            continue
+                        seen_ids.add(pid)
+                        full_url = f"{shop['base']}{raw_href}" if raw_href.startswith("/") else raw_href
+                        img_el = card.find("img")
+                        img_url = ""
+                        if img_el:
+                            img_url = img_el.get("data-src") or img_el.get("src") or ""
+                            if img_url.startswith("//"):
+                                img_url = "https:" + img_url
+                        era = detect_era(title)
+                        flags = detect_repair_and_case(title, "")
+                        is_lefty = detect_dexterity(title, "")
+                        w_lbs, w_disp = detect_weight(title, "")
+                        harvested.append({
+                            "id": pid,
+                            "title": title,
+                            "price": price,
+                            "source": f"{shop['name']} ({shop['city']})",
+                            "source_type": "indie",
+                            "url": full_url,
+                            "image_url": img_url,
+                            "postcode": shop["postcode"],
+                            "brand_tier": brand,
+                            "year": era["year"],
+                            "era_badge": era["badge"],
+                            "era_boost": era.get("boost", 0.0),
+                            "era_notes": era.get("notes", ""),
+                            "has_case": flags["has_case"],
+                            "has_repair": flags["has_repair"],
+                            "is_left_handed": is_lefty,
+                            "weight_lbs": w_lbs,
+                            "weight_display": w_disp,
                             "shipping_available": True,
                             "shipping_cost": shop["shipping_cost"],
                             "shipping_carrier": shop["shipping_carrier"]
@@ -3752,8 +3835,144 @@ def _save_combined_deals(enriched, fb_refreshed=False):
     return combined_deals
 
 
+def harvest_live_gumtree():
+    """Automatically sweeps Gumtree UK guitar classifieds for private ES-335 / ES-345 / H-535 / Tokai ES deals."""
+    from bs4 import BeautifulSoup
+    print("\n🌳 Sweeping Gumtree UK classifieds...")
+    queries = ["gibson 335", "gibson es335", "gibson 345", "heritage 535", "tokai es"]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    blocked_ids = load_blocklist()
+    candidate_urls = {}
+    skip_words = ["copy", "replica", "epiphone", "eastman", "harley benton", "squier", "case only", "clear out", "wanted", "swap only"]
+
+    for q in queries:
+        try:
+            url = f"https://www.gumtree.com/search?search_category=guitars&q={urllib.parse.quote(q)}"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
+            soup = BeautifulSoup(html, "html.parser")
+            for a in soup.find_all("a", href=re.compile(r"/p/[^/]+/[^/]+/\d{7,12}")):
+                href = a.get("href", "").split("?")[0]
+                m_id = re.search(r"/(\d{7,12})$", href)
+                if not m_id:
+                    continue
+                gid = f"gumtree_{m_id.group(1)}"
+                if gid in blocked_ids or gid in candidate_urls:
+                    continue
+                txt = a.get_text(" ", strip=True)
+                tlow = f"{href} {txt}".lower()
+                if any(sw in tlow for sw in skip_words):
+                    continue
+                if not any(m in tlow for m in ["335", "345", "535", "es-1", "es1", "es60", "es70", "es80", "es90", "es120", "es135", "es156", "es160", "es166"]):
+                    continue
+                if not any(b in tlow for b in ["gibson", "orville", "heritage", "tokai"]):
+                    continue
+                candidate_urls[gid] = f"https://www.gumtree.com{href}" if href.startswith("/") else href
+        except Exception:
+            continue
+
+    harvested = []
+    for gid, full_url in list(candidate_urls.items())[:15]:
+        try:
+            item = parse_gumtree_single(full_url, "London")
+            if item and float(item.get("price") or 0) >= 600:
+                if is_valid_335_model(item.get("title", ""), item.get("brand_tier", "")):
+                    harvested.append(item)
+                    print(f"  ✓ Live [Gumtree UK]: {item['title']} (£{item['price']}) - {item['source']}")
+        except Exception:
+            continue
+
+    print(f"Found {len(harvested)} live guitars on Gumtree UK!")
+    return harvested
+
+
+def harvest_live_cashconverters():
+    """Monitors Cash Converters UK JSON API for underpriced Gibson ES-335 / ES-345 / Heritage / Tokai guitars."""
+    print("\n💰 Checking Cash Converters UK live stock...")
+    queries = ["gibson 335", "gibson 345", "heritage 535", "tokai es"]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+    }
+    harvested = []
+    seen_ids = set()
+
+    for q in queries:
+        try:
+            url = f"https://www.cashconverters.co.uk/c3api/search/results?Sort=default&page=1&query={urllib.parse.quote(q)}"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            items = ((data.get("Value") or {}).get("ProductList") or {}).get("ProductListItems") or []
+            for p in items:
+                code = str(p.get("Code") or "").strip()
+                if not code:
+                    continue
+                pid = f"indie_cashconv_{code}"
+                if pid in seen_ids:
+                    continue
+                title = (p.get("Title") or "").strip()
+                try:
+                    price = round(float(str(p.get("Sp") or "0").replace("£", "").replace(",", "")), 2)
+                except (ValueError, TypeError):
+                    continue
+                if price < 600:
+                    continue
+                brand = detect_brand_tier(title, "")
+                if brand == "Epiphone (Exclude)" or not is_valid_335_model(title, brand):
+                    continue
+                seen_ids.add(pid)
+                branch = (p.get("StoreNameWithState") or "UK").split(",")[0].strip()
+                pc, coords, _ = _resolve_uk_location_smart(branch)
+                rel_url = p.get("Url") or ""
+                full_url = f"https://www.cashconverters.co.uk{rel_url}" if rel_url.startswith("/") else rel_url
+                img_url = p.get("AbsoluteImageUrl") or (f"https://www.cashconverters.co.uk{p.get('ImageUrl')}" if p.get("ImageUrl") else "")
+                era = detect_era(title)
+                flags = detect_repair_and_case(title, "")
+                is_lefty = detect_dexterity(title, "")
+                w_lbs, w_disp = detect_weight(title, "")
+                try:
+                    ship_cost = round(float(p.get("ShippingCost") or 0), 2)
+                except (ValueError, TypeError):
+                    ship_cost = 0.0
+                harvested.append({
+                    "id": pid,
+                    "title": title,
+                    "price": price,
+                    "source": f"Cash Converters ({branch})",
+                    "source_type": "indie",
+                    "url": full_url,
+                    "image_url": img_url,
+                    "postcode": pc,
+                    "coords": coords,
+                    "brand_tier": brand,
+                    "year": era["year"],
+                    "era_badge": era["badge"],
+                    "era_boost": era.get("boost", 0.0),
+                    "era_notes": era.get("notes", ""),
+                    "has_case": flags["has_case"],
+                    "has_repair": flags["has_repair"],
+                    "is_left_handed": is_lefty,
+                    "weight_lbs": w_lbs,
+                    "weight_display": w_disp,
+                    "shipping_available": True,
+                    "shipping_cost": ship_cost,
+                    "shipping_carrier": "Free UK Delivery" if ship_cost == 0 else f"Cash Converters Delivery: £{ship_cost:.2f}"
+                })
+                print(f"  ✓ Live [Cash Converters]: {title} (£{price}) - {branch}")
+        except Exception:
+            continue
+
+    print(f"Found {len(harvested)} live guitars on Cash Converters UK!")
+    return harvested
+
+
 def harvest_all_sources(force_fb=False, return_meta=False):
-    """Harvests live listings from Independent UK Shops + Reverb UK + eBay UK + throttled daily Facebook UK."""
+    """Harvests live listings from Independent UK Shops + Reverb UK + eBay UK + Gumtree UK + Cash Converters + throttled FB UK."""
     deals = harvest_live_indie_shops()
     deals.extend(harvest_live_reverb())
     cfg = load_config()
@@ -3761,6 +3980,8 @@ def harvest_all_sources(force_fb=False, return_meta=False):
     if ebay_cfg.get("enabled") and ebay_cfg.get("client_id") and "YOUR_EBAY" not in ebay_cfg.get("client_id"):
         ebay_deals = harvest_live_ebay(ebay_cfg["client_id"], ebay_cfg.get("client_secret", ""))
         deals.extend(ebay_deals)
+    deals.extend(harvest_live_gumtree())
+    deals.extend(harvest_live_cashconverters())
 
     fb_refreshed = False
     apify_cfg = cfg.get("apify") or {}
