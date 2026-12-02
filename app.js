@@ -560,8 +560,9 @@ function computeListingMetrics(listing, mpg, fuelPrice, maxDriveHours) {
     ? Boolean(listing.is_left_handed)
     : /\b(left[\s-]?hand(ed)?|lh|lefty|southpaw)\b/i.test(`${listing.title} ${listing.era_notes || ''}`);
 
-  // Model Family Detection (ES-345 vs ES-335)
+  // Model Family & Satin Finish Detection (ES-345 vs ES-335, Satin entry-tier vs Standard Gloss)
   const is345 = (listing.model_family === "ES-345") || /\b(es[\s-]?345|345)\b/i.test(listing.title || "");
+  const isSatin = Boolean(listing.is_satin) || (Array.isArray(listing.spec_tags) && listing.spec_tags.includes("Satin")) || /\bsatin\b/i.test(listing.title || "");
   const isGibsonStandardOrCS = listing.brand_tier.includes("Gibson USA") || listing.brand_tier.includes("Gibson Custom");
 
   // Grade Evaluation (shadcn Vintage Sunburst Badges)
@@ -573,7 +574,9 @@ function computeListingMetrics(listing, mpg, fuelPrice, maxDriveHours) {
   // Exceeds travel cap check (allow up to 4.5h for Holy Grail steals)
   const isGrailCandidate = is345
     ? (isGibsonStandardOrCS && (trueLandedCost <= 2300 || (trueLandedCost <= 2350 && (listing.era_boost || 0) >= 1.0)))
-    : (listing.brand_tier.includes("Gibson USA") && (trueLandedCost <= 2000 || (trueLandedCost <= 2050 && (listing.era_boost || 0) >= 1.0)));
+    : (isSatin
+        ? (listing.brand_tier.includes("Gibson USA") && trueLandedCost <= 1600)
+        : (listing.brand_tier.includes("Gibson USA") && (trueLandedCost <= 2000 || (trueLandedCost <= 2050 && (listing.era_boost || 0) >= 1.0))));
   const effectiveMaxHours = isGrailCandidate ? 4.5 : maxDriveHours;
 
   if (driveHours > effectiveMaxHours && !shippingAvailable) {
@@ -614,6 +617,33 @@ function computeListingMetrics(listing, mpg, fuelPrice, maxDriveHours) {
       gradePillClass = "bg-background/90 text-muted-foreground border border-border font-medium";
       verdict = "Grade B • Make Offer";
       notes = "Slightly high for travel pickup. Negotiate a travel discount.";
+    }
+  } else if (listing.brand_tier.includes("Gibson USA") && isSatin) {
+    if (trueLandedCost <= 1600) {
+      grade = "A+";
+      gradePillClass = "bg-emerald-500 text-background font-bold shadow-sm";
+      verdict = "Grade A+ • Satin Steal";
+      notes = `Satin finish landed at £${trueLandedCost}. Right in the £1,500–£1,600 steal zone!`;
+    } else if (trueLandedCost <= 1750) {
+      grade = "A";
+      gradePillClass = "bg-primary text-primary-foreground font-bold shadow-sm";
+      verdict = "Grade A • Good Satin";
+      notes = `Satin finish landed at £${trueLandedCost}. Strong value if you're happy with Satin over Gloss.`;
+    } else if (trueLandedCost <= 1950) {
+      grade = "B+";
+      gradePillClass = "bg-card/95 text-foreground border border-primary/40 font-semibold";
+      verdict = "Grade B+ • Fair Satin";
+      notes = "Typical used Satin price — Standard Gloss ES-335s start around £2,000.";
+    } else if (trueLandedCost <= 2150) {
+      grade = "B";
+      gradePillClass = "bg-background/90 text-muted-foreground border border-border font-medium";
+      verdict = "Grade B • High for Satin";
+      notes = "Priced close to Standard Gloss territory — aim to negotiate down toward £1,600–£1,700.";
+    } else {
+      grade = "C";
+      gradePillClass = "bg-background/90 text-muted-foreground border border-border font-medium";
+      verdict = "Grade C • Overpriced Satin";
+      notes = `Satin finish landed at £${trueLandedCost} — you can buy a Standard Gloss ES-335 for this price.`;
     }
   } else if (listing.brand_tier.includes("Gibson USA")) {
     if (trueLandedCost < 2000 || (trueLandedCost <= 2050 && (listing.era_boost || 0) >= 1.0)) {
@@ -706,6 +736,7 @@ function computeListingMetrics(listing, mpg, fuelPrice, maxDriveHours) {
     trueLandedCost,
     isLefty,
     is345,
+    isSatin,
     grade,
     gradePillClass,
     verdict,
@@ -770,18 +801,23 @@ function renderListings() {
       if (fin !== filteredFinish) return false;
     }
 
-    // Spec filter (Dot / Block / Figured / Satin / Custom Shop / Bigsby)
+    // Spec filter (Gloss Only / Satin / Dot / Block / Figured / Custom Shop / Bigsby)
     if (filteredSpec !== "all") {
       const tags = Array.isArray(item.spec_tags) ? item.spec_tags : [];
-      const hasTag = tags.includes(filteredSpec) || (
-        (filteredSpec === "Dot" && /\bdot\b/i.test(titleLow)) ||
-        (filteredSpec === "Block" && /\bblock\b/i.test(titleLow)) ||
-        (filteredSpec === "Figured" && /\b(figured|flame|flamed|aaa|quilt)\b/i.test(titleLow)) ||
-        (filteredSpec === "Satin" && /\bsatin\b/i.test(titleLow)) ||
-        (filteredSpec === "Custom Shop" && /\b(custom shop|historic|reissue|murphy|vos)\b/i.test(titleLow)) ||
-        (filteredSpec === "Bigsby" && /\bbigsby\b/i.test(titleLow))
-      );
-      if (!hasTag) return false;
+      const itemIsSatin = Boolean(item.is_satin) || tags.includes("Satin") || /\bsatin\b/i.test(titleLow);
+      if (filteredSpec === "Gloss") {
+        if (itemIsSatin) return false;
+      } else {
+        const hasTag = tags.includes(filteredSpec) || (
+          (filteredSpec === "Dot" && /\bdot\b/i.test(titleLow)) ||
+          (filteredSpec === "Block" && /\bblock\b/i.test(titleLow)) ||
+          (filteredSpec === "Figured" && /\b(figured|flame|flamed|aaa|quilt)\b/i.test(titleLow)) ||
+          (filteredSpec === "Satin" && itemIsSatin) ||
+          (filteredSpec === "Custom Shop" && /\b(custom shop|historic|reissue|murphy|vos)\b/i.test(titleLow)) ||
+          (filteredSpec === "Bigsby" && /\bbigsby\b/i.test(titleLow))
+        );
+        if (!hasTag) return false;
+      }
     }
 
     // Source filter (Indie Shops / eBay UK / Reverb / Gumtree / Facebook)
@@ -909,7 +945,7 @@ function renderListings() {
               <div class="min-w-0">
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground hover:text-primary transition-colors block truncate" title="${escapeQuotes(item.title)}">${item.title}</a>
                 <div class="text-[11px] text-muted-foreground truncate">
-                  ${m.is345 ? '<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 mr-1">ES-345</span>' : ''}${item.brand_tier} • ${item.source}${item.weight_display ? ` • <span class="${Number(item.weight_lbs) < 8 ? 'text-emerald-400 font-medium' : ''}">${item.weight_display}</span>` : ''}
+                  ${m.is345 ? '<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 mr-1">ES-345</span>' : ''}${m.isSatin ? '<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 mr-1" title="Satin finish (entry tier vs Standard Gloss)">SATIN</span>' : ''}${item.brand_tier} • ${item.source}${item.weight_display ? ` • <span class="${Number(item.weight_lbs) < 8 ? 'text-emerald-400 font-medium' : ''}">${item.weight_display}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -1031,6 +1067,9 @@ function renderListings() {
     const specParts = [];
     if (m.is345) {
       specParts.push(`<span class="font-semibold text-primary">ES-345</span>`);
+    }
+    if (m.isSatin) {
+      specParts.push(`<span class="inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35" title="Satin finish (entry-level vs Standard Gloss — graded with £1,600 A+ steal threshold)">SATIN FINISH</span>`);
     }
     if (item.weight_display && typeof item.weight_lbs === "number") {
       const kg = (item.weight_lbs / 2.20462).toFixed(2);
@@ -1501,6 +1540,7 @@ function renderCompareModal() {
         ${item.has_case ? 'Hard Case Included' : 'No Hard Case (+£150)'}
       </div>
       ${item.has_repair ? '<div class="text-amber-300 font-semibold">Headstock / Neck Repair</div>' : '<div class="text-muted-foreground">No repairs noted</div>'}
+      ${item.metrics.isSatin ? '<div class="text-amber-300 font-semibold">Satin Finish (Entry Tier)</div>' : '<div class="text-muted-foreground">Gloss Finish</div>'}
       ${item.metrics.is345 ? '<div class="text-primary font-semibold">ES-345 Spec</div>' : ''}
     </td>
   `).join("");

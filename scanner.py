@@ -455,7 +455,7 @@ def detect_shipping_info(source, title, price=0.0):
         "shipping_carrier": "Tracked & Insured Courier (£30)"
     }
 
-def evaluate_deal(price, brand_tier, era_boost, has_repair, has_case, drive_hours, max_hours=3.0, fuel_cost=0.0, model_family="ES-335"):
+def evaluate_deal(price, brand_tier, era_boost, has_repair, has_case, drive_hours, max_hours=3.0, fuel_cost=0.0, model_family="ES-335", is_satin=False):
     """
     Core Deal Grading:
     Computes True Landed Cost = Price + Fuel Cost + Case Penalty (£150 if no case)
@@ -544,7 +544,55 @@ def evaluate_deal(price, brand_tier, era_boost, has_repair, has_case, drive_hour
                     "case_penalty": case_penalty
                 }
 
-        # Standard ES-335 thresholds
+        # Gibson ES-335 Satin (entry-level finish vs Standard Gloss — £1,500–£1,600 steal threshold)
+        if is_satin:
+            if true_landed_cost <= 1600:
+                return {
+                    "grade": "A+",
+                    "badge_class": "bg-emerald-500 text-stone-950 font-black",
+                    "verdict": "Grade A+ (Satin Steal)",
+                    "reason": f"Landed at £{true_landed_cost:.0f}. Genuine £1,500–£1,600 steal for a Gibson ES-335 Satin!",
+                    "true_landed_cost": true_landed_cost,
+                    "case_penalty": case_penalty
+                }
+            elif true_landed_cost <= 1750:
+                return {
+                    "grade": "A",
+                    "badge_class": "bg-teal-500 text-stone-950 font-bold",
+                    "verdict": "Grade A (Good Satin Deal)",
+                    "reason": f"Landed at £{true_landed_cost:.0f}. Strong price for a Satin ES-335.",
+                    "true_landed_cost": true_landed_cost,
+                    "case_penalty": case_penalty
+                }
+            elif true_landed_cost <= 1950:
+                return {
+                    "grade": "B+",
+                    "badge_class": "bg-blue-600 text-white",
+                    "verdict": "Grade B+ (Fair Satin)",
+                    "reason": f"Landed at £{true_landed_cost:.0f}. Typical used Satin price (Standard Gloss starts ~£2k).",
+                    "true_landed_cost": true_landed_cost,
+                    "case_penalty": case_penalty
+                }
+            elif true_landed_cost <= 2150:
+                return {
+                    "grade": "B",
+                    "badge_class": "bg-stone-600 text-stone-200",
+                    "verdict": "Grade B (High for Satin)",
+                    "reason": f"Satin finish landed at £{true_landed_cost:.0f} — approaching Standard Gloss territory.",
+                    "true_landed_cost": true_landed_cost,
+                    "case_penalty": case_penalty
+                }
+            else:
+                return {
+                    "grade": "C",
+                    "badge_class": "bg-stone-800 text-stone-400",
+                    "verdict": "Grade C (Overpriced Satin)",
+                    "reason": f"Satin finish landed at £{true_landed_cost:.0f} — you can buy a Standard Gloss ES-335 for this price.",
+                    "true_landed_cost": true_landed_cost,
+                    "case_penalty": case_penalty
+                }
+
+        # Standard Gloss ES-335 thresholds
         # Sub-£2,000 True Landed Cost is an instant Holy Grail Steal
         if true_landed_cost < 2000 or (true_landed_cost <= 2050 and era_boost >= 1.0):
             return {
@@ -1452,6 +1500,8 @@ def enrich_listings(listings, car_mpg=38.0, fuel_price=1.42, skip_model_filter=F
             item["finish"] = finish
         if not item.get("spec_tags") and spec_tags:
             item["spec_tags"] = spec_tags
+        is_satin = ("Satin" in (item.get("spec_tags") or [])) or bool(re.search(r'\bsatin\b', item.get("title", ""), re.I))
+        item["is_satin"] = is_satin
 
         fake_risk, fake_reason = detect_fake_risk(
             title=item.get("title", ""),
@@ -1479,7 +1529,8 @@ def enrich_listings(listings, car_mpg=38.0, fuel_price=1.42, skip_model_filter=F
             drive_hours=hull_travel["drive_hours"],
             max_hours=3.0,
             fuel_cost=hull_travel["fuel_cost"],
-            model_family=model_family
+            model_family=model_family,
+            is_satin=is_satin
         )
         
         # Somerset Hub Metrics
@@ -1493,7 +1544,8 @@ def enrich_listings(listings, car_mpg=38.0, fuel_price=1.42, skip_model_filter=F
             drive_hours=somerset_travel["drive_hours"],
             max_hours=1.5,
             fuel_cost=somerset_travel["fuel_cost"],
-            model_family=model_family
+            model_family=model_family,
+            is_satin=is_satin
         )
         
         full_item = {
