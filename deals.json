@@ -8389,6 +8389,82 @@
     "previous_price": null
   },
   {
+    "id": "reverb_104337729",
+    "title": "Gibson ES-335 Block 2018 - Satin Cherry Repaired Neck",
+    "price": 2000.0,
+    "source": "Cain's Gear (Liverpool)",
+    "url": "https://reverb.com/item/104337729-gibson-es-335-block-2018-satin-cherry-repaired-neck",
+    "image_url": "https://rvb-img.reverb.com/i/s--GGCM7cVN--/quality=medium-low,height=800,width=800,fit=contain/063e3141-5398-4457-8479-26ec5c26ef47.jpeg",
+    "postcode": "L1 8JQ",
+    "coords": [
+      53.4046,
+      -2.9872
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2018,
+    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
+    "era_boost": 0.5,
+    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "has_case": true,
+    "has_repair": true,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 30.0,
+    "shipping_carrier": "Seller Postage: \u00a330.00",
+    "published_at": "2026-11-18T07:44:05-06:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Block",
+      "Satin"
+    ],
+    "is_satin": true,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 139.1,
+          "round_trip_miles": 278.2,
+          "drive_hours": 2.8,
+          "fuel_cost": 47.26
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-red-800 text-red-200",
+          "verdict": "Caution (Overpriced Repair)",
+          "reason": "Repaired guitar landed at \u00a32047; above \u00a31,450 safe threshold.",
+          "true_landed_cost": 2047.26,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 187.1,
+          "round_trip_miles": 374.2,
+          "drive_hours": 3.7,
+          "fuel_cost": 63.57
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-red-800 text-red-200",
+          "verdict": "Caution (Overpriced Repair)",
+          "reason": "Repaired guitar landed at \u00a32064; above \u00a31,450 safe threshold.",
+          "true_landed_cost": 2063.57,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-11-18T13:44:05+00:00",
+    "days_on_market": 19,
+    "is_new_today": false,
+    "initial_price": 2000.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_102078918",
     "title": "Gibson ES-335 Natural 2018",
     "price": 3779.0,
@@ -8469,35 +8545,34 @@
     ]
   },
   {
-    "id": "reverb_104337729",
-    "title": "Gibson ES-335 Block 2018 - Satin Cherry Repaired Neck",
-    "price": 2000.0,
-    "source": "Cain's Gear (Liverpool)",
-    "url": "https://reverb.com/item/104337729-gibson-es-335-block-2018-satin-cherry-repaired-neck",
-    "image_url": "https://rvb-img.reverb.com/i/s--GGCM7cVN--/quality=medium-low,height=800,width=800,fit=contain/063e3141-5398-4457-8479-26ec5c26ef47.jpeg",
-    "postcode": "L1 8JQ",
+    "id": "reverb_100720059",
+    "title": "2021 Gibson ES-335 - Satin Cherry",
+    "price": 2149.0,
+    "source": "Guitars In The Attic (Mansfield)",
+    "url": "https://reverb.com/item/100720059-2021-gibson-es-335-satin-cherry",
+    "image_url": "https://rvb-img.reverb.com/i/s--nB_8KhTY--/quality=medium-low,height=800,width=800,fit=contain/908ad63e-af47-4ec2-aa27-5c401147870d.jpg",
+    "postcode": "NG18 1AA",
     "coords": [
-      53.4046,
-      -2.9872
+      53.1436,
+      -1.1983
     ],
     "brand_tier": "Gibson USA Standard",
-    "year": 2018,
-    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
-    "era_boost": 0.5,
-    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "year": 2021,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
     "has_case": true,
-    "has_repair": true,
+    "has_repair": false,
     "is_left_handed": false,
     "weight_lbs": null,
     "weight_display": null,
     "shipping_available": true,
-    "shipping_cost": 30.0,
-    "shipping_carrier": "Seller Postage: \u00a330.00",
-    "published_at": "2026-11-18T07:44:05-06:00",
+    "shipping_cost": 49.0,
+    "shipping_carrier": "Seller Postage: \u00a349.00",
+    "published_at": "2026-08-19T11:32:59-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
-      "Block",
       "Satin"
     ],
     "is_satin": true,
@@ -8506,41 +8581,41 @@
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 139.1,
-          "round_trip_miles": 278.2,
-          "drive_hours": 2.8,
-          "fuel_cost": 47.26
+          "one_way_miles": 68.3,
+          "round_trip_miles": 136.6,
+          "drive_hours": 1.4,
+          "fuel_cost": 23.21
         },
         "evaluation": {
           "grade": "C",
-          "badge_class": "bg-red-800 text-red-200",
-          "verdict": "Caution (Overpriced Repair)",
-          "reason": "Repaired guitar landed at \u00a32047; above \u00a31,450 safe threshold.",
-          "true_landed_cost": 2047.26,
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a32172 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 2172.21,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 187.1,
-          "round_trip_miles": 374.2,
-          "drive_hours": 3.7,
-          "fuel_cost": 63.57
+          "one_way_miles": 190.1,
+          "round_trip_miles": 380.2,
+          "drive_hours": 3.8,
+          "fuel_cost": 64.59
         },
         "evaluation": {
           "grade": "C",
-          "badge_class": "bg-red-800 text-red-200",
-          "verdict": "Caution (Overpriced Repair)",
-          "reason": "Repaired guitar landed at \u00a32064; above \u00a31,450 safe threshold.",
-          "true_landed_cost": 2063.57,
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a32214 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 2213.59,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-11-18T13:44:05+00:00",
-    "days_on_market": 19,
+    "first_seen": "2026-08-19T16:32:59+00:00",
+    "days_on_market": 110,
     "is_new_today": false,
-    "initial_price": 2000.0,
+    "initial_price": 2149.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -8617,81 +8692,6 @@
     "days_on_market": 1207,
     "is_new_today": false,
     "initial_price": 3300.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "reverb_100720059",
-    "title": "2021 Gibson ES-335 - Satin Cherry",
-    "price": 2149.0,
-    "source": "Guitars In The Attic (Mansfield)",
-    "url": "https://reverb.com/item/100720059-2021-gibson-es-335-satin-cherry",
-    "image_url": "https://rvb-img.reverb.com/i/s--nB_8KhTY--/quality=medium-low,height=800,width=800,fit=contain/908ad63e-af47-4ec2-aa27-5c401147870d.jpg",
-    "postcode": "NG18 1AA",
-    "coords": [
-      53.1436,
-      -1.1983
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2021,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 49.0,
-    "shipping_carrier": "Seller Postage: \u00a349.00",
-    "published_at": "2026-08-19T11:32:59-05:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Satin"
-    ],
-    "is_satin": true,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 68.3,
-          "round_trip_miles": 136.6,
-          "drive_hours": 1.4,
-          "fuel_cost": 23.21
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a32172 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 2172.21,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 190.1,
-          "round_trip_miles": 380.2,
-          "drive_hours": 3.8,
-          "fuel_cost": 64.59
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a32214 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 2213.59,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-08-19T16:32:59+00:00",
-    "days_on_market": 110,
-    "is_new_today": false,
-    "initial_price": 2149.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -10195,6 +10195,81 @@
     "previous_price": null
   },
   {
+    "id": "reverb_85235805",
+    "title": "Gibson ES-335 Dot 2013 Vintage Sunburst",
+    "price": 2699.0,
+    "source": "The 58 Sound (St Albans)",
+    "url": "https://reverb.com/item/85235805-gibson-es-335-dot-2013-vintage-sunburst",
+    "image_url": "https://rvb-img.reverb.com/i/s--tJ_ymplA--/quality=medium-low,height=800,width=800,fit=contain/gduk6k2bvlk1i2qaiz6h.jpg",
+    "postcode": "AL1 1NG",
+    "coords": [
+      51.752,
+      -0.336
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2013,
+    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
+    "era_boost": 0.5,
+    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": 8.12,
+    "weight_display": "8lb 2oz",
+    "shipping_available": true,
+    "shipping_cost": 30.0,
+    "shipping_carrier": "Seller Postage: \u00a330.00",
+    "published_at": "2024-10-16T12:45:17-05:00",
+    "model_family": "ES-335",
+    "finish": "Sunburst",
+    "spec_tags": [
+      "Dot"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 172.2,
+          "round_trip_miles": 344.4,
+          "drive_hours": 3.4,
+          "fuel_cost": 58.51
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a32758. Higher than competitive private/used rates.",
+          "true_landed_cost": 2757.51,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 149.8,
+          "round_trip_miles": 299.6,
+          "drive_hours": 3.0,
+          "fuel_cost": 50.9
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a32750. Higher than competitive private/used rates.",
+          "true_landed_cost": 2749.9,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2024-10-16T17:45:17+00:00",
+    "days_on_market": 782,
+    "is_new_today": false,
+    "initial_price": 2699.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_98317549",
     "title": "Gibson ES-335 Dot 2002 Figured Antique Natural",
     "price": 2649.0,
@@ -10271,35 +10346,36 @@
     "previous_price": null
   },
   {
-    "id": "reverb_85235805",
-    "title": "Gibson ES-335 Dot 2013 Vintage Sunburst",
-    "price": 2699.0,
-    "source": "The 58 Sound (St Albans)",
-    "url": "https://reverb.com/item/85235805-gibson-es-335-dot-2013-vintage-sunburst",
-    "image_url": "https://rvb-img.reverb.com/i/s--tJ_ymplA--/quality=medium-low,height=800,width=800,fit=contain/gduk6k2bvlk1i2qaiz6h.jpg",
-    "postcode": "AL1 1NG",
+    "id": "reverb_103200242",
+    "title": "Gibson Memphis ES-335 Dot Figured Cherry 2012 w/ OHSC & Docs",
+    "price": 2295.0,
+    "source": "GAS STATION GUITARS (Somerset)",
+    "url": "https://reverb.com/item/103200242-gibson-memphis-es-335-dot-figured-cherry-2012-w-ohsc-docs",
+    "image_url": "https://rvb-img.reverb.com/i/s--_mvOLYwe--/quality=medium-low,height=800,width=800,fit=contain/23c4d3e3-cf8b-4c79-bd32-26d172b2335f.jpg",
+    "postcode": "TA1 5LU",
     "coords": [
-      51.752,
-      -0.336
+      51.015,
+      -3.103
     ],
     "brand_tier": "Gibson USA Standard",
-    "year": 2013,
-    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
-    "era_boost": 0.5,
-    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "year": 2012,
+    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
+    "era_boost": -0.5,
+    "era_notes": "Check for baked maple / laminated rosewood board",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
-    "weight_lbs": 8.12,
-    "weight_display": "8lb 2oz",
+    "weight_lbs": 8.38,
+    "weight_display": "8lb 6oz",
     "shipping_available": true,
-    "shipping_cost": 30.0,
-    "shipping_carrier": "Seller Postage: \u00a330.00",
-    "published_at": "2024-10-16T12:45:17-05:00",
+    "shipping_cost": 49.0,
+    "shipping_carrier": "Seller Postage: \u00a349.00",
+    "published_at": "2026-10-22T10:52:50-05:00",
     "model_family": "ES-335",
-    "finish": "Sunburst",
+    "finish": "Cherry",
     "spec_tags": [
-      "Dot"
+      "Dot",
+      "Figured"
     ],
     "is_satin": false,
     "fake_risk": false,
@@ -10307,41 +10383,41 @@
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 172.2,
-          "round_trip_miles": 344.4,
-          "drive_hours": 3.4,
-          "fuel_cost": 58.51
+          "one_way_miles": 277.2,
+          "round_trip_miles": 554.4,
+          "drive_hours": 5.5,
+          "fuel_cost": 94.18
         },
         "evaluation": {
           "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32758. Higher than competitive private/used rates.",
-          "true_landed_cost": 2757.51,
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2389.18,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 149.8,
-          "round_trip_miles": 299.6,
-          "drive_hours": 3.0,
-          "fuel_cost": 50.9
+          "one_way_miles": 20.1,
+          "round_trip_miles": 40.2,
+          "drive_hours": 0.4,
+          "fuel_cost": 6.83
         },
         "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32750. Higher than competitive private/used rates.",
-          "true_landed_cost": 2749.9,
+          "grade": "B+",
+          "badge_class": "bg-blue-600 text-white",
+          "verdict": "Grade B+ (Fair Market)",
+          "reason": "Landed at \u00a32302. Solid market price; worth an offer.",
+          "true_landed_cost": 2301.83,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2024-10-16T17:45:17+00:00",
-    "days_on_market": 782,
+    "first_seen": "2026-10-22T15:52:50+00:00",
+    "days_on_market": 46,
     "is_new_today": false,
-    "initial_price": 2699.0,
+    "initial_price": 2295.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -10433,82 +10509,6 @@
         "url": "https://www.ebay.co.uk/itm/227579135672?_skw=gibson+es-335&hash=item34fcc606b8:g:SM8AAeSwYJhq2oBF"
       }
     ]
-  },
-  {
-    "id": "reverb_103200242",
-    "title": "Gibson Memphis ES-335 Dot Figured Cherry 2012 w/ OHSC & Docs",
-    "price": 2295.0,
-    "source": "GAS STATION GUITARS (Somerset)",
-    "url": "https://reverb.com/item/103200242-gibson-memphis-es-335-dot-figured-cherry-2012-w-ohsc-docs",
-    "image_url": "https://rvb-img.reverb.com/i/s--_mvOLYwe--/quality=medium-low,height=800,width=800,fit=contain/23c4d3e3-cf8b-4c79-bd32-26d172b2335f.jpg",
-    "postcode": "TA1 5LU",
-    "coords": [
-      51.015,
-      -3.103
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2012,
-    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
-    "era_boost": -0.5,
-    "era_notes": "Check for baked maple / laminated rosewood board",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": 8.38,
-    "weight_display": "8lb 6oz",
-    "shipping_available": true,
-    "shipping_cost": 49.0,
-    "shipping_carrier": "Seller Postage: \u00a349.00",
-    "published_at": "2026-10-22T10:52:50-05:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Dot",
-      "Figured"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 277.2,
-          "round_trip_miles": 554.4,
-          "drive_hours": 5.5,
-          "fuel_cost": 94.18
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2389.18,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 20.1,
-          "round_trip_miles": 40.2,
-          "drive_hours": 0.4,
-          "fuel_cost": 6.83
-        },
-        "evaluation": {
-          "grade": "B+",
-          "badge_class": "bg-blue-600 text-white",
-          "verdict": "Grade B+ (Fair Market)",
-          "reason": "Landed at \u00a32302. Solid market price; worth an offer.",
-          "true_landed_cost": 2301.83,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-10-22T15:52:50+00:00",
-    "days_on_market": 46,
-    "is_new_today": false,
-    "initial_price": 2295.0,
-    "price_drop": 0.0,
-    "previous_price": null
   },
   {
     "id": "reverb_102703219",
@@ -10661,6 +10661,81 @@
     "previous_price": null
   },
   {
+    "id": "reverb_93437127",
+    "title": "Gibson ES-335 Dot 2010 - Cherry Red Memphis Factory PAF's",
+    "price": 2499.0,
+    "source": "MotoMusic (Cardiff)",
+    "url": "https://reverb.com/item/93437127-gibson-es-335-dot-2010-cherry-red-memphis-factory-paf-s",
+    "image_url": "https://rvb-img.reverb.com/i/s--1O6RP0-v--/quality=medium-low,height=800,width=800,fit=contain/e1a9e8b4-0ed5-48fa-bd06-c56ca75d08e2.jpg",
+    "postcode": "CF10 1AA",
+    "coords": [
+      51.4816,
+      -3.1791
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2010,
+    "era_badge": "\ud83d\udcc5 2010",
+    "era_boost": 0.0,
+    "era_notes": "Production year 2010",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 35.0,
+    "shipping_carrier": "Seller Postage: \u00a335.00",
+    "published_at": "2025-12-05T09:26:08-06:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Dot"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 245.8,
+          "round_trip_miles": 491.6,
+          "drive_hours": 4.9,
+          "fuel_cost": 83.51
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (4.9h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2582.51,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 23.2,
+          "round_trip_miles": 46.4,
+          "drive_hours": 0.5,
+          "fuel_cost": 7.88
+        },
+        "evaluation": {
+          "grade": "B",
+          "badge_class": "bg-stone-600 text-stone-200",
+          "verdict": "Grade B (Negotiate Down)",
+          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
+          "true_landed_cost": 2506.88,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2025-12-05T15:26:08+00:00",
+    "days_on_market": 367,
+    "is_new_today": false,
+    "initial_price": 2499.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_94151929",
     "title": "Gibson ES-335 Satin 2022",
     "price": 2729.0,
@@ -10739,6 +10814,86 @@
         "platform": "eBay UK",
         "price": 2899.0,
         "url": "https://www.ebay.co.uk/itm/257320975827?_skw=gibson+es-335&hash=item3be9867dd3:g:l0QAAeSwOslpcPbf"
+      }
+    ]
+  },
+  {
+    "id": "reverb_97343821",
+    "title": "Gibson ES-335 Cherry Red 2021",
+    "price": 3149.0,
+    "source": "DENMARK STREET GUITARS , LONDON ENGLAND  (London)",
+    "url": "https://reverb.com/item/97343821-gibson-es-335-cherry-red-2021",
+    "image_url": "https://rvb-img.reverb.com/i/s--Y5K3depo--/quality=medium-low,height=800,width=800,fit=contain/bee0cd1a-51bb-434a-8f50-b8d716baed15.jpeg",
+    "postcode": "SW1A 1AA",
+    "coords": [
+      51.5014,
+      -0.1419
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2021,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 60.0,
+    "shipping_carrier": "Seller Postage: \u00a360.00",
+    "published_at": "2026-05-21T10:21:54-05:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 194.1,
+          "round_trip_miles": 388.2,
+          "drive_hours": 3.9,
+          "fuel_cost": 65.95
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33215. Higher than competitive private/used rates.",
+          "true_landed_cost": 3214.95,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 155.6,
+          "round_trip_miles": 311.2,
+          "drive_hours": 3.1,
+          "fuel_cost": 52.87
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33202. Higher than competitive private/used rates.",
+          "true_landed_cost": 3201.87,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-05-21T15:21:54+00:00",
+    "days_on_market": 200,
+    "is_new_today": false,
+    "initial_price": 3149.0,
+    "price_drop": 0.0,
+    "previous_price": null,
+    "direct_savings": 150.0,
+    "also_on": [
+      {
+        "platform": "eBay UK",
+        "price": 3299.0,
+        "url": "https://www.ebay.co.uk/itm/257518032175?_skw=gibson+es-335&hash=item3bf545552f:g:B1sAAeSwauxqDyQV"
       }
     ]
   },
@@ -10831,233 +10986,6 @@
     ]
   },
   {
-    "id": "reverb_93437127",
-    "title": "Gibson ES-335 Dot 2010 - Cherry Red Memphis Factory PAF's",
-    "price": 2499.0,
-    "source": "MotoMusic (Cardiff)",
-    "url": "https://reverb.com/item/93437127-gibson-es-335-dot-2010-cherry-red-memphis-factory-paf-s",
-    "image_url": "https://rvb-img.reverb.com/i/s--1O6RP0-v--/quality=medium-low,height=800,width=800,fit=contain/e1a9e8b4-0ed5-48fa-bd06-c56ca75d08e2.jpg",
-    "postcode": "CF10 1AA",
-    "coords": [
-      51.4816,
-      -3.1791
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2010,
-    "era_badge": "\ud83d\udcc5 2010",
-    "era_boost": 0.0,
-    "era_notes": "Production year 2010",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 35.0,
-    "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2025-12-05T09:26:08-06:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Dot"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 245.8,
-          "round_trip_miles": 491.6,
-          "drive_hours": 4.9,
-          "fuel_cost": 83.51
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (4.9h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2582.51,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 23.2,
-          "round_trip_miles": 46.4,
-          "drive_hours": 0.5,
-          "fuel_cost": 7.88
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-600 text-stone-200",
-          "verdict": "Grade B (Negotiate Down)",
-          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
-          "true_landed_cost": 2506.88,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2025-12-05T15:26:08+00:00",
-    "days_on_market": 367,
-    "is_new_today": false,
-    "initial_price": 2499.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "reverb_97343821",
-    "title": "Gibson ES-335 Cherry Red 2021",
-    "price": 3149.0,
-    "source": "DENMARK STREET GUITARS , LONDON ENGLAND  (London)",
-    "url": "https://reverb.com/item/97343821-gibson-es-335-cherry-red-2021",
-    "image_url": "https://rvb-img.reverb.com/i/s--Y5K3depo--/quality=medium-low,height=800,width=800,fit=contain/bee0cd1a-51bb-434a-8f50-b8d716baed15.jpeg",
-    "postcode": "SW1A 1AA",
-    "coords": [
-      51.5014,
-      -0.1419
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2021,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 60.0,
-    "shipping_carrier": "Seller Postage: \u00a360.00",
-    "published_at": "2026-05-21T10:21:54-05:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 194.1,
-          "round_trip_miles": 388.2,
-          "drive_hours": 3.9,
-          "fuel_cost": 65.95
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33215. Higher than competitive private/used rates.",
-          "true_landed_cost": 3214.95,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 155.6,
-          "round_trip_miles": 311.2,
-          "drive_hours": 3.1,
-          "fuel_cost": 52.87
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33202. Higher than competitive private/used rates.",
-          "true_landed_cost": 3201.87,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-05-21T15:21:54+00:00",
-    "days_on_market": 200,
-    "is_new_today": false,
-    "initial_price": 3149.0,
-    "price_drop": 0.0,
-    "previous_price": null,
-    "direct_savings": 150.0,
-    "also_on": [
-      {
-        "platform": "eBay UK",
-        "price": 3299.0,
-        "url": "https://www.ebay.co.uk/itm/257518032175?_skw=gibson+es-335&hash=item3bf545552f:g:B1sAAeSwauxqDyQV"
-      }
-    ]
-  },
-  {
-    "id": "reverb_103969353",
-    "title": "1989 Gibson ES-335 Studio - Cherry Red",
-    "price": 2625.0,
-    "source": "The Woodshed Guitars Ltd (Coventry)",
-    "url": "https://reverb.com/item/103969353-1989-gibson-es-335-studio-cherry-red",
-    "image_url": "https://rvb-img.reverb.com/i/s--TZx8Y9mX--/quality=medium-low,height=800,width=800,fit=contain/357e94b7-6f5e-486f-93cd-db6cc3b8d40c.webp",
-    "postcode": "CV1",
-    "coords": [
-      52.40770706485726,
-      -1.5068569124762743
-    ],
-    "brand_tier": "Gibson USA Studio",
-    "year": 1989,
-    "era_badge": "\ud83d\udcc5 1989",
-    "era_boost": 0.0,
-    "era_notes": "Production year 1989",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": 9.31,
-    "weight_display": "9lb 5oz",
-    "shipping_available": true,
-    "shipping_cost": 29.0,
-    "shipping_carrier": "Seller Postage: \u00a329.00",
-    "published_at": "2026-11-10T11:31:13-05:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 130.5,
-          "round_trip_miles": 261.0,
-          "drive_hours": 2.6,
-          "fuel_cost": 44.34
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Grade B (General ES)",
-          "reason": "Landed at \u00a32669.",
-          "true_landed_cost": 2669.34,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 128.6,
-          "round_trip_miles": 257.2,
-          "drive_hours": 2.6,
-          "fuel_cost": 43.69
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Grade B (General ES)",
-          "reason": "Landed at \u00a32669.",
-          "true_landed_cost": 2668.69,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-11-10T16:31:13+00:00",
-    "days_on_market": 27,
-    "is_new_today": false,
-    "initial_price": 2625.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_104777182",
     "title": "Gibson ES-335 Dot 1997 (Vintage Sunburst) + Gibson Hard Case",
     "price": 2999.0,
@@ -11082,7 +11010,7 @@
     "shipping_available": true,
     "shipping_cost": 20.0,
     "shipping_carrier": "Seller Postage: \u00a320.00",
-    "published_at": "2026-11-26T11:28:16-05:00",
+    "published_at": "2026-11-26T10:28:16-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -11133,98 +11061,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_104593612",
-    "title": "GIBSON USA Custom Shop '64 ES-335 Reissue \"Vintage Burst + Rosewood\" (2023)",
-    "price": 4099.99,
-    "source": "Squealing Pig Guitars (Nottingham)",
-    "url": "https://reverb.com/item/104593612-gibson-usa-custom-shop-64-es-335-reissue-vintage-burst-rosewood-2023",
-    "image_url": "https://rvb-img.reverb.com/i/s--rHMlSCW4--/quality=medium-low,height=800,width=800,fit=contain/fd6cdaf6-8d79-4d4c-a132-ea42bb064fe4.jpg",
-    "postcode": "NG1 1AA",
-    "coords": [
-      52.9536,
-      -1.1505
-    ],
-    "brand_tier": "Gibson Custom Shop",
-    "year": 2023,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": 7.72,
-    "weight_display": "7lb 12oz",
-    "shipping_available": true,
-    "shipping_cost": 29.95,
-    "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-11-23T09:23:11-05:00",
-    "model_family": "ES-335",
-    "finish": "Sunburst",
-    "spec_tags": [
-      "Custom Shop"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 80.3,
-          "round_trip_miles": 160.6,
-          "drive_hours": 1.6,
-          "fuel_cost": 27.28
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a34127. Higher than competitive private/used rates.",
-          "true_landed_cost": 4127.27,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 177.6,
-          "round_trip_miles": 355.2,
-          "drive_hours": 3.6,
-          "fuel_cost": 60.34
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a34160. Higher than competitive private/used rates.",
-          "true_landed_cost": 4160.33,
-          "case_penalty": 0
-        }
-      }
-    },
-    "price_history": [
-      {
-        "price": 4920.0,
-        "date": "2026-11-23"
-      },
-      {
-        "price": 4099.99,
-        "date": "2026-11-29"
-      }
-    ],
-    "first_seen": "2026-11-23T14:23:11+00:00",
-    "days_on_market": 14,
-    "is_new_today": false,
-    "initial_price": 4920.0,
-    "price_drop": 820.01,
-    "previous_price": 4920.0,
-    "also_on": [
-      {
-        "platform": "eBay UK",
-        "price": 4099.99,
-        "url": "https://www.ebay.co.uk/itm/227627858481?_skw=gibson+es-335&hash=item34ffad7a31:g:j8YAAeSwxVVrBFHs"
-      }
-    ]
-  },
-  {
     "id": "reverb_85628773",
     "title": "Gibson ES-335 with OHSC",
     "price": 2375.0,
@@ -11246,7 +11082,7 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-11-24T20:05:17-05:00",
+    "published_at": "2026-11-24T19:05:17-06:00",
     "model_family": "ES-335",
     "is_satin": false,
     "fake_risk": false,
@@ -11327,7 +11163,7 @@
     "shipping_available": true,
     "shipping_cost": 60.0,
     "shipping_carrier": "Seller Postage: \u00a360.00",
-    "published_at": "2026-10-18T14:02:15-04:00",
+    "published_at": "2026-10-18T13:02:15-05:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Dot",
@@ -11402,7 +11238,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-08-01T01:51:58-04:00",
+    "published_at": "2026-08-01T00:51:58-05:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Dot",
@@ -11495,7 +11331,7 @@
     "shipping_available": true,
     "shipping_cost": 29.0,
     "shipping_carrier": "Seller Postage: \u00a329.00",
-    "published_at": "2026-11-24T10:46:34-05:00",
+    "published_at": "2026-11-24T09:46:34-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -11546,6 +11382,170 @@
     "previous_price": null
   },
   {
+    "id": "reverb_104593612",
+    "title": "GIBSON USA Custom Shop '64 ES-335 Reissue \"Vintage Burst + Rosewood\" (2023)",
+    "price": 4099.99,
+    "source": "Squealing Pig Guitars (Nottingham)",
+    "url": "https://reverb.com/item/104593612-gibson-usa-custom-shop-64-es-335-reissue-vintage-burst-rosewood-2023",
+    "image_url": "https://rvb-img.reverb.com/i/s--rHMlSCW4--/quality=medium-low,height=800,width=800,fit=contain/fd6cdaf6-8d79-4d4c-a132-ea42bb064fe4.jpg",
+    "postcode": "NG1 1AA",
+    "coords": [
+      52.9536,
+      -1.1505
+    ],
+    "brand_tier": "Gibson Custom Shop",
+    "year": 2023,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": 7.72,
+    "weight_display": "7lb 12oz",
+    "shipping_available": true,
+    "shipping_cost": 29.95,
+    "shipping_carrier": "Seller Postage: \u00a329.95",
+    "published_at": "2026-11-23T08:23:11-06:00",
+    "model_family": "ES-335",
+    "finish": "Sunburst",
+    "spec_tags": [
+      "Custom Shop"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 80.3,
+          "round_trip_miles": 160.6,
+          "drive_hours": 1.6,
+          "fuel_cost": 27.28
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a34127. Higher than competitive private/used rates.",
+          "true_landed_cost": 4127.27,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 177.6,
+          "round_trip_miles": 355.2,
+          "drive_hours": 3.6,
+          "fuel_cost": 60.34
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a34160. Higher than competitive private/used rates.",
+          "true_landed_cost": 4160.33,
+          "case_penalty": 0
+        }
+      }
+    },
+    "price_history": [
+      {
+        "price": 4920.0,
+        "date": "2026-11-23"
+      },
+      {
+        "price": 4099.99,
+        "date": "2026-11-29"
+      }
+    ],
+    "first_seen": "2026-11-23T14:23:11+00:00",
+    "days_on_market": 14,
+    "is_new_today": false,
+    "initial_price": 4920.0,
+    "price_drop": 820.01,
+    "previous_price": 4920.0,
+    "also_on": [
+      {
+        "platform": "eBay UK",
+        "price": 4099.99,
+        "url": "https://www.ebay.co.uk/itm/227627858481?_skw=gibson+es-335&hash=item34ffad7a31:g:j8YAAeSwxVVrBFHs"
+      }
+    ]
+  },
+  {
+    "id": "reverb_99257126",
+    "title": "Gibson ES-335 2024  - Vintage Cherry",
+    "price": 2100.0,
+    "source": "Andy\u2019s Guitar Gear (York)",
+    "url": "https://reverb.com/item/99257126-gibson-es-335-2024-vintage-cherry",
+    "image_url": "https://rvb-img.reverb.com/i/s--tp5hMWNm--/quality=medium-low,height=800,width=800,fit=contain/4891b18d-485b-49e7-934d-d888c8075435.jpeg",
+    "postcode": "YO1 7HH",
+    "coords": [
+      53.9599,
+      -1.0873
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2024,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 30.0,
+    "shipping_carrier": "Seller Postage: \u00a330.00",
+    "published_at": "2026-09-26T05:57:44-05:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 42.5,
+          "round_trip_miles": 85.0,
+          "drive_hours": 0.8,
+          "fuel_cost": 14.44
+        },
+        "evaluation": {
+          "grade": "A",
+          "badge_class": "bg-teal-500 text-stone-950 font-bold",
+          "verdict": "Grade A (Prime Target)",
+          "reason": "Landed at \u00a32114. Well under \u00a32,200 average market floor.",
+          "true_landed_cost": 2114.44,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 255.5,
+          "round_trip_miles": 511.0,
+          "drive_hours": 5.1,
+          "fuel_cost": 86.81
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2186.81,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-09-26T10:57:44+00:00",
+    "days_on_market": 72,
+    "is_new_today": false,
+    "initial_price": 2100.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_94603347",
     "title": "Gibson ES-335 Dot Vintage Burst 2023",
     "price": 2399.0,
@@ -11570,7 +11570,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-03-01T10:58:07-05:00",
+    "published_at": "2026-03-01T09:58:07-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -11621,78 +11621,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_99257126",
-    "title": "Gibson ES-335 2024  - Vintage Cherry",
-    "price": 2100.0,
-    "source": "Andy\u2019s Guitar Gear (York)",
-    "url": "https://reverb.com/item/99257126-gibson-es-335-2024-vintage-cherry",
-    "image_url": "https://rvb-img.reverb.com/i/s--tp5hMWNm--/quality=medium-low,height=800,width=800,fit=contain/4891b18d-485b-49e7-934d-d888c8075435.jpeg",
-    "postcode": "YO1 7HH",
-    "coords": [
-      53.9599,
-      -1.0873
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2024,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 30.0,
-    "shipping_carrier": "Seller Postage: \u00a330.00",
-    "published_at": "2026-09-26T06:57:44-04:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 42.5,
-          "round_trip_miles": 85.0,
-          "drive_hours": 0.8,
-          "fuel_cost": 14.44
-        },
-        "evaluation": {
-          "grade": "A",
-          "badge_class": "bg-teal-500 text-stone-950 font-bold",
-          "verdict": "Grade A (Prime Target)",
-          "reason": "Landed at \u00a32114. Well under \u00a32,200 average market floor.",
-          "true_landed_cost": 2114.44,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 255.5,
-          "round_trip_miles": 511.0,
-          "drive_hours": 5.1,
-          "fuel_cost": 86.81
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2186.81,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-09-26T10:57:44+00:00",
-    "days_on_market": 72,
-    "is_new_today": false,
-    "initial_price": 2100.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_73520108",
     "title": "Gibson ES-335 Figured Ice Tea Electric Guitar",
     "price": 3599.0,
@@ -11717,7 +11645,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2023-09-16T10:58:06-04:00",
+    "published_at": "2023-09-16T09:58:06-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -11792,7 +11720,7 @@
     "shipping_available": true,
     "shipping_cost": 54.99,
     "shipping_carrier": "Seller Postage: \u00a354.99",
-    "published_at": "2026-12-03T14:29:38-05:00",
+    "published_at": "2026-12-03T13:29:38-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -11867,7 +11795,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-10-24T11:13:25-04:00",
+    "published_at": "2026-10-24T10:13:25-05:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "spec_tags": [
@@ -11955,7 +11883,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-08-22T08:03:13-04:00",
+    "published_at": "2026-08-22T07:03:13-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -12030,7 +11958,7 @@
     "shipping_available": true,
     "shipping_cost": 100.0,
     "shipping_carrier": "Seller Postage: \u00a3100.00",
-    "published_at": "2026-09-27T12:34:51-04:00",
+    "published_at": "2026-09-27T11:34:51-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -12105,7 +12033,7 @@
     "shipping_available": true,
     "shipping_cost": 54.99,
     "shipping_carrier": "Seller Postage: \u00a354.99",
-    "published_at": "2026-09-19T10:07:27-04:00",
+    "published_at": "2026-09-19T09:07:27-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -12166,33 +12094,33 @@
     "previous_price": 2880.0
   },
   {
-    "id": "reverb_98146595",
-    "title": "Gibson ES-335 Dot Semi-Hollow Electric Guitar, Sunburst with Hard Case",
-    "price": 2599.0,
-    "source": "Absolute Music UK (Bournemouth)",
-    "url": "https://reverb.com/item/98146595-gibson-es-335-dot-semi-hollow-electric-guitar-sunburst-with-hard-case",
-    "image_url": "https://rvb-img.reverb.com/i/s--cd40qAa7--/quality=medium-low,height=800,width=800,fit=contain/3e06c3b3-17ae-4425-900a-a5573ec1a944.jpg",
-    "postcode": "BH1 1AA",
+    "id": "reverb_100131701",
+    "title": "Gibson ES-335 Dot 1986 Natural",
+    "price": 3095.0,
+    "source": "Ians Music (Bristol)",
+    "url": "https://reverb.com/item/100131701-gibson-es-335-dot-1986-natural",
+    "image_url": "https://rvb-img.reverb.com/i/s--DwfXi1Ed--/quality=medium-low,height=800,width=800,fit=contain/f2d09fdb-102b-4eba-892c-5216b9785e0e.heic",
+    "postcode": "BS1 1AA",
     "coords": [
-      50.727898,
-      -1.863614
+      51.4545,
+      -2.5879
     ],
     "brand_tier": "Gibson USA Standard",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
+    "year": 1986,
+    "era_badge": "\ud83d\udcc5 1986",
     "era_boost": 0.0,
-    "era_notes": "Year not specified",
+    "era_notes": "Production year 1986",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
-    "weight_lbs": 8.91,
-    "weight_display": "8lb 15oz",
-    "shipping_available": true,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": false,
     "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-08-12T05:40:36-04:00",
+    "shipping_carrier": "Collection in Person Only",
+    "published_at": "2026-08-05T06:20:47-05:00",
     "model_family": "ES-335",
-    "finish": "Sunburst",
+    "finish": "Natural",
     "spec_tags": [
       "Dot"
     ],
@@ -12202,41 +12130,41 @@
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 272.8,
-          "round_trip_miles": 545.6,
-          "drive_hours": 5.5,
-          "fuel_cost": 92.69
+          "one_way_miles": 230.4,
+          "round_trip_miles": 460.8,
+          "drive_hours": 4.6,
+          "fuel_cost": 78.28
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-700 text-stone-300",
           "verdict": "Too Far",
-          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2691.69,
+          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 3173.28,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 75.8,
-          "round_trip_miles": 151.6,
-          "drive_hours": 1.5,
-          "fuel_cost": 25.75
+          "one_way_miles": 28.9,
+          "round_trip_miles": 57.8,
+          "drive_hours": 0.6,
+          "fuel_cost": 9.82
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-800 text-stone-400",
           "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32625. Higher than competitive private/used rates.",
-          "true_landed_cost": 2624.75,
+          "reason": "Landed at \u00a33105. Higher than competitive private/used rates.",
+          "true_landed_cost": 3104.82,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-08-12T09:40:36+00:00",
-    "days_on_market": 117,
+    "first_seen": "2026-08-05T11:20:47+00:00",
+    "days_on_market": 124,
     "is_new_today": false,
-    "initial_price": 2599.0,
+    "initial_price": 3095.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -12265,7 +12193,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-09-30T10:07:35-04:00",
+    "published_at": "2026-09-30T09:07:35-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -12350,7 +12278,7 @@
     "shipping_available": true,
     "shipping_cost": 46.0,
     "shipping_carrier": "Seller Postage: \u00a346.00",
-    "published_at": "2026-11-11T13:35:08-05:00",
+    "published_at": "2026-11-11T12:35:08-06:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -12415,81 +12343,6 @@
     "previous_price": 2455.0
   },
   {
-    "id": "reverb_100131701",
-    "title": "Gibson ES-335 Dot 1986 Natural",
-    "price": 3095.0,
-    "source": "Ians Music (Bristol)",
-    "url": "https://reverb.com/item/100131701-gibson-es-335-dot-1986-natural",
-    "image_url": "https://rvb-img.reverb.com/i/s--DwfXi1Ed--/quality=medium-low,height=800,width=800,fit=contain/f2d09fdb-102b-4eba-892c-5216b9785e0e.heic",
-    "postcode": "BS1 1AA",
-    "coords": [
-      51.4545,
-      -2.5879
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 1986,
-    "era_badge": "\ud83d\udcc5 1986",
-    "era_boost": 0.0,
-    "era_notes": "Production year 1986",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": false,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-08-05T07:20:47-04:00",
-    "model_family": "ES-335",
-    "finish": "Natural",
-    "spec_tags": [
-      "Dot"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 230.4,
-          "round_trip_miles": 460.8,
-          "drive_hours": 4.6,
-          "fuel_cost": 78.28
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 3173.28,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 28.9,
-          "round_trip_miles": 57.8,
-          "drive_hours": 0.6,
-          "fuel_cost": 9.82
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33105. Higher than competitive private/used rates.",
-          "true_landed_cost": 3104.82,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-08-05T11:20:47+00:00",
-    "days_on_market": 124,
-    "is_new_today": false,
-    "initial_price": 3095.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_103605498",
     "title": "Open to trade Gibson ES-335 Dot Left-Handed 1992- Vintage Sunburst Promotional/Not for sale RARE",
     "price": 3000.0,
@@ -12514,7 +12367,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-10-31T15:37:57-04:00",
+    "published_at": "2026-10-31T14:37:57-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -12575,35 +12428,35 @@
     "previous_price": null
   },
   {
-    "id": "reverb_85061165",
-    "title": "\u265aAS NEW\u265a2005 Gibson ES-335 'AAA' FIGURED\u265aCherry Red Flame\u265aDots\u265a50's Neck\u265aINCREDIBLE",
-    "price": 2849.0,
-    "source": "The Guitar Dept. (Bognor Regis)",
-    "url": "https://reverb.com/item/85061165-as-new-2005-gibson-es-335-aaa-figured-cherry-red-flame-dots-50-s-neck-incredible",
-    "image_url": "https://rvb-img.reverb.com/i/s--oPkKkRik--/quality=medium-low,height=800,width=800,fit=contain/ovbttatmvfohfmoxacna.jpg",
-    "postcode": "PO21",
+    "id": "reverb_98146595",
+    "title": "Gibson ES-335 Dot Semi-Hollow Electric Guitar, Sunburst with Hard Case",
+    "price": 2599.0,
+    "source": "Absolute Music UK (Bournemouth)",
+    "url": "https://reverb.com/item/98146595-gibson-es-335-dot-semi-hollow-electric-guitar-sunburst-with-hard-case",
+    "image_url": "https://rvb-img.reverb.com/i/s--cd40qAa7--/quality=medium-low,height=800,width=800,fit=contain/3e06c3b3-17ae-4425-900a-a5573ec1a944.jpg",
+    "postcode": "BH1 1AA",
     "coords": [
-      50.784399569040616,
-      -0.6706924663286244
+      50.727898,
+      -1.863614
     ],
     "brand_tier": "Gibson USA Standard",
-    "year": 2005,
-    "era_badge": "\ud83d\udcc5 2005",
+    "year": null,
+    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
     "era_boost": 0.0,
-    "era_notes": "Production year 2005",
+    "era_notes": "Year not specified",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
+    "weight_lbs": 8.91,
+    "weight_display": "8lb 15oz",
     "shipping_available": true,
-    "shipping_cost": 49.99,
-    "shipping_carrier": "Seller Postage: \u00a349.99",
-    "published_at": "2026-11-17T14:12:50-05:00",
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-08-12T04:40:36-05:00",
     "model_family": "ES-335",
-    "finish": "Cherry",
+    "finish": "Sunburst",
     "spec_tags": [
-      "Figured"
+      "Dot"
     ],
     "is_satin": false,
     "fake_risk": false,
@@ -12611,41 +12464,41 @@
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 256.4,
-          "round_trip_miles": 512.8,
-          "drive_hours": 5.1,
-          "fuel_cost": 87.11
+          "one_way_miles": 272.8,
+          "round_trip_miles": 545.6,
+          "drive_hours": 5.5,
+          "fuel_cost": 92.69
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-700 text-stone-300",
           "verdict": "Too Far",
-          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2936.11,
+          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2691.69,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 132.4,
-          "round_trip_miles": 264.8,
-          "drive_hours": 2.6,
-          "fuel_cost": 44.98
+          "one_way_miles": 75.8,
+          "round_trip_miles": 151.6,
+          "drive_hours": 1.5,
+          "fuel_cost": 25.75
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-800 text-stone-400",
           "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32894. Higher than competitive private/used rates.",
-          "true_landed_cost": 2893.98,
+          "reason": "Landed at \u00a32625. Higher than competitive private/used rates.",
+          "true_landed_cost": 2624.75,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-11-17T19:12:50+00:00",
-    "days_on_market": 20,
+    "first_seen": "2026-08-12T09:40:36+00:00",
+    "days_on_market": 117,
     "is_new_today": false,
-    "initial_price": 2849.0,
+    "initial_price": 2599.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -12674,7 +12527,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2025-11-01T18:30:29-04:00",
+    "published_at": "2025-11-01T17:30:29-05:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "is_satin": false,
@@ -12735,6 +12588,81 @@
     ]
   },
   {
+    "id": "reverb_85061165",
+    "title": "\u265aAS NEW\u265a2005 Gibson ES-335 'AAA' FIGURED\u265aCherry Red Flame\u265aDots\u265a50's Neck\u265aINCREDIBLE",
+    "price": 2849.0,
+    "source": "The Guitar Dept. (Bognor Regis)",
+    "url": "https://reverb.com/item/85061165-as-new-2005-gibson-es-335-aaa-figured-cherry-red-flame-dots-50-s-neck-incredible",
+    "image_url": "https://rvb-img.reverb.com/i/s--oPkKkRik--/quality=medium-low,height=800,width=800,fit=contain/ovbttatmvfohfmoxacna.jpg",
+    "postcode": "PO21",
+    "coords": [
+      50.784399569040616,
+      -0.6706924663286244
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2005,
+    "era_badge": "\ud83d\udcc5 2005",
+    "era_boost": 0.0,
+    "era_notes": "Production year 2005",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 49.99,
+    "shipping_carrier": "Seller Postage: \u00a349.99",
+    "published_at": "2026-11-17T13:12:50-06:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Figured"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 256.4,
+          "round_trip_miles": 512.8,
+          "drive_hours": 5.1,
+          "fuel_cost": 87.11
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2936.11,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 132.4,
+          "round_trip_miles": 264.8,
+          "drive_hours": 2.6,
+          "fuel_cost": 44.98
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a32894. Higher than competitive private/used rates.",
+          "true_landed_cost": 2893.98,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-11-17T19:12:50+00:00",
+    "days_on_market": 20,
+    "is_new_today": false,
+    "initial_price": 2849.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_94459709",
     "title": "Gibson ES-335 Dot, 2001",
     "price": 2246.99,
@@ -12759,7 +12687,7 @@
     "shipping_available": true,
     "shipping_cost": 50.0,
     "shipping_carrier": "Seller Postage: \u00a350.00",
-    "published_at": "2026-11-17T02:18:35-05:00",
+    "published_at": "2026-11-17T01:18:35-06:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Dot"
@@ -12833,7 +12761,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-03-22T15:34:37-04:00",
+    "published_at": "2026-03-22T14:34:37-05:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Custom Shop"
@@ -12917,7 +12845,7 @@
     "shipping_available": true,
     "shipping_cost": 15.0,
     "shipping_carrier": "Seller Postage: \u00a315.00",
-    "published_at": "2025-06-15T06:12:11-04:00",
+    "published_at": "2025-06-15T05:12:11-05:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -12993,7 +12921,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-06-26T14:37:56-04:00",
+    "published_at": "2026-06-26T13:37:56-05:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Custom Shop"
@@ -13067,7 +12995,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-06-05T04:18:30-04:00",
+    "published_at": "2026-06-05T03:18:30-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -13152,7 +13080,7 @@
     "shipping_available": true,
     "shipping_cost": 30.0,
     "shipping_carrier": "Seller Postage: \u00a330.00",
-    "published_at": "2026-05-31T15:20:29-04:00",
+    "published_at": "2026-05-31T14:20:29-05:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "spec_tags": [
@@ -13227,7 +13155,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-11-20T07:15:57-05:00",
+    "published_at": "2026-11-20T06:15:57-06:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -13319,7 +13247,7 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-10-26T10:01:11-04:00",
+    "published_at": "2026-10-26T09:01:11-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -13394,7 +13322,7 @@
     "shipping_available": true,
     "shipping_cost": 40.0,
     "shipping_carrier": "Seller Postage: \u00a340.00",
-    "published_at": "2026-10-29T10:50:53-04:00",
+    "published_at": "2026-10-29T09:50:53-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -13469,7 +13397,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-03-29T14:06:59-04:00",
+    "published_at": "2026-03-29T13:06:59-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -13545,7 +13473,7 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-07-22T11:03:58-04:00",
+    "published_at": "2026-07-22T10:03:58-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -13596,6 +13524,171 @@
     "previous_price": null
   },
   {
+    "id": "reverb_91791363",
+    "title": "Pre Owned Gibson 2012 Memphis Custom Shop LTD ES-335 P90 - Satin Cherry, Gloss Top Inc. Case",
+    "price": 2995.0,
+    "source": "Express Music (Royal Leamington Spa)",
+    "url": "https://reverb.com/item/91791363-pre-owned-gibson-2012-memphis-custom-shop-ltd-es-335-p90-satin-cherry-gloss-top-inc-case",
+    "image_url": "https://rvb-img.reverb.com/i/s--KKft06-q--/quality=medium-low,height=800,width=800,fit=contain/satgwsvk7iw3rwkgcebf.jpg",
+    "postcode": "CV32",
+    "coords": [
+      52.29195811104551,
+      -1.5358094560746682
+    ],
+    "brand_tier": "Gibson Custom Shop",
+    "year": 2012,
+    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
+    "era_boost": -0.5,
+    "era_notes": "Check for baked maple / laminated rosewood board",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": 7.8,
+    "weight_display": "7lb 13oz",
+    "shipping_available": true,
+    "shipping_cost": 10.0,
+    "shipping_carrier": "Seller Postage: \u00a310.00",
+    "published_at": "2026-11-11T10:01:09-06:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Satin",
+      "Custom Shop"
+    ],
+    "is_satin": true,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 140.2,
+          "round_trip_miles": 280.4,
+          "drive_hours": 2.8,
+          "fuel_cost": 47.63
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a33043 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 3042.63,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 119.9,
+          "round_trip_miles": 239.8,
+          "drive_hours": 2.4,
+          "fuel_cost": 40.74
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a33036 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 3035.74,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-11-11T16:01:09+00:00",
+    "days_on_market": 26,
+    "is_new_today": false,
+    "initial_price": 2995.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
+    "id": "reverb_102163316",
+    "title": "GIBSON USA ES-345 Semi Hollow \"Vintage Sunburst + Rosewood\" (2023)",
+    "price": 2699.99,
+    "source": "Squealing Pig Guitars (Nottingham)",
+    "url": "https://reverb.com/item/102163316-gibson-usa-es-345-semi-hollow-vintage-sunburst-rosewood-2023",
+    "image_url": "https://rvb-img.reverb.com/i/s--SCLRrV7O--/quality=medium-low,height=800,width=800,fit=contain/95ffa611-6147-48c8-aa50-9fd1437db621.jpg",
+    "postcode": "NG1 1AA",
+    "coords": [
+      52.9536,
+      -1.1505
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2023,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 29.95,
+    "shipping_carrier": "Seller Postage: \u00a329.95",
+    "published_at": "2026-09-25T09:17:58-05:00",
+    "model_family": "ES-345",
+    "finish": "Sunburst",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 80.3,
+          "round_trip_miles": 160.6,
+          "drive_hours": 1.6,
+          "fuel_cost": 27.28
+        },
+        "evaluation": {
+          "grade": "B+",
+          "badge_class": "bg-blue-600 text-white",
+          "verdict": "Grade B+ (Fair Market)",
+          "reason": "Landed at \u00a32727. Solid ES-345 market price; worth an offer.",
+          "true_landed_cost": 2727.27,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 177.6,
+          "round_trip_miles": 355.2,
+          "drive_hours": 3.6,
+          "fuel_cost": 60.34
+        },
+        "evaluation": {
+          "grade": "B",
+          "badge_class": "bg-stone-600 text-stone-200",
+          "verdict": "Grade B (Negotiate Down)",
+          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
+          "true_landed_cost": 2760.33,
+          "case_penalty": 0
+        }
+      }
+    },
+    "price_history": [
+      {
+        "price": 3240.0,
+        "date": "2026-09-25"
+      },
+      {
+        "price": 2699.99,
+        "date": "2026-11-29"
+      }
+    ],
+    "first_seen": "2026-09-25T14:17:58+00:00",
+    "days_on_market": 73,
+    "is_new_today": false,
+    "initial_price": 3240.0,
+    "price_drop": 540.01,
+    "previous_price": 3240.0,
+    "also_on": [
+      {
+        "platform": "eBay UK",
+        "price": 2699.99,
+        "url": "https://www.ebay.co.uk/itm/227579111963?_skw=gibson+semi+hollow&hash=item34fcc5aa1b:g:kZwAAeSwTY1q2ntM"
+      }
+    ]
+  },
+  {
     "id": "reverb_102728015",
     "title": "GIBSON USA Custom Shop Murphy Lab '64 ES-335 Reissue Ultra Light Aged \"Cherry Red + Rosewood\" (2025) (Reserved)",
     "price": 4899.99,
@@ -13620,7 +13713,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-10-10T10:25:51-04:00",
+    "published_at": "2026-10-10T09:25:51-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -13709,7 +13802,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-10-31T05:43:51-04:00",
+    "published_at": "2026-10-31T04:43:51-05:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "spec_tags": [
@@ -13784,7 +13877,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-07-29T02:04:38-04:00",
+    "published_at": "2026-07-29T01:04:38-05:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "spec_tags": [
@@ -13869,7 +13962,7 @@
     "shipping_available": true,
     "shipping_cost": 49.0,
     "shipping_carrier": "Seller Postage: \u00a349.00",
-    "published_at": "2026-10-05T05:31:30-04:00",
+    "published_at": "2026-10-05T04:31:30-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -13944,7 +14037,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-11-11T12:18:20-05:00",
+    "published_at": "2026-11-11T11:18:20-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -14012,6 +14105,80 @@
     ]
   },
   {
+    "id": "reverb_100911105",
+    "title": "Gibson Memphis ES-335 Dot  2013 - 2016",
+    "price": 2600.0,
+    "source": "Long-Forgotten Man (Birchington)",
+    "url": "https://reverb.com/item/100911105-gibson-memphis-es-335-dot-2013-2016",
+    "image_url": "https://rvb-img.reverb.com/i/s---6ykUaV6--/quality=medium-low,height=800,width=800,fit=contain/1ccd3be2-2a45-48db-bc15-c28383d21d71.jpg",
+    "postcode": "CT7",
+    "coords": [
+      51.37171709663986,
+      1.3007341407593345
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 2013,
+    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
+    "era_boost": 0.5,
+    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 50.0,
+    "shipping_carrier": "Seller Postage: \u00a350.00",
+    "published_at": "2026-08-23T13:46:05-05:00",
+    "model_family": "ES-335",
+    "spec_tags": [
+      "Dot"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 222.3,
+          "round_trip_miles": 444.6,
+          "drive_hours": 4.4,
+          "fuel_cost": 75.53
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a32676. Higher than competitive private/used rates.",
+          "true_landed_cost": 2675.53,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 232.3,
+          "round_trip_miles": 464.6,
+          "drive_hours": 4.6,
+          "fuel_cost": 78.93
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2678.93,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-08-23T18:46:05+00:00",
+    "days_on_market": 106,
+    "is_new_today": false,
+    "initial_price": 2600.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_104500485",
     "title": "Gibson Memphis '58 ES-335 Dot 2016 Natural Blonde",
     "price": 3999.0,
@@ -14036,7 +14203,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-11-28T05:41:05-05:00",
+    "published_at": "2026-11-28T04:41:05-06:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "spec_tags": [
@@ -14111,7 +14278,7 @@
     "shipping_available": true,
     "shipping_cost": 70.0,
     "shipping_carrier": "Seller Postage: \u00a370.00",
-    "published_at": "2026-11-30T10:08:35-05:00",
+    "published_at": "2026-11-30T09:08:35-06:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -14172,156 +14339,6 @@
     "previous_price": 4799.0
   },
   {
-    "id": "reverb_100911105",
-    "title": "Gibson Memphis ES-335 Dot  2013 - 2016",
-    "price": 2600.0,
-    "source": "Long-Forgotten Man (Birchington)",
-    "url": "https://reverb.com/item/100911105-gibson-memphis-es-335-dot-2013-2016",
-    "image_url": "https://rvb-img.reverb.com/i/s---6ykUaV6--/quality=medium-low,height=800,width=800,fit=contain/1ccd3be2-2a45-48db-bc15-c28383d21d71.jpg",
-    "postcode": "CT7",
-    "coords": [
-      51.37171709663986,
-      1.3007341407593345
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2013,
-    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
-    "era_boost": 0.5,
-    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 50.0,
-    "shipping_carrier": "Seller Postage: \u00a350.00",
-    "published_at": "2026-08-23T14:46:05-04:00",
-    "model_family": "ES-335",
-    "spec_tags": [
-      "Dot"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 222.3,
-          "round_trip_miles": 444.6,
-          "drive_hours": 4.4,
-          "fuel_cost": 75.53
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32676. Higher than competitive private/used rates.",
-          "true_landed_cost": 2675.53,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 232.3,
-          "round_trip_miles": 464.6,
-          "drive_hours": 4.6,
-          "fuel_cost": 78.93
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2678.93,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-08-23T18:46:05+00:00",
-    "days_on_market": 106,
-    "is_new_today": false,
-    "initial_price": 2600.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "reverb_91791363",
-    "title": "Pre Owned Gibson 2012 Memphis Custom Shop LTD ES-335 P90 - Satin Cherry, Gloss Top Inc. Case",
-    "price": 2995.0,
-    "source": "Express Music (Royal Leamington Spa)",
-    "url": "https://reverb.com/item/91791363-pre-owned-gibson-2012-memphis-custom-shop-ltd-es-335-p90-satin-cherry-gloss-top-inc-case",
-    "image_url": "https://rvb-img.reverb.com/i/s--KKft06-q--/quality=medium-low,height=800,width=800,fit=contain/satgwsvk7iw3rwkgcebf.jpg",
-    "postcode": "CV32",
-    "coords": [
-      52.29195811104551,
-      -1.5358094560746682
-    ],
-    "brand_tier": "Gibson Custom Shop",
-    "year": 2012,
-    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
-    "era_boost": -0.5,
-    "era_notes": "Check for baked maple / laminated rosewood board",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": 7.8,
-    "weight_display": "7lb 13oz",
-    "shipping_available": true,
-    "shipping_cost": 10.0,
-    "shipping_carrier": "Seller Postage: \u00a310.00",
-    "published_at": "2026-11-11T11:01:09-05:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Satin",
-      "Custom Shop"
-    ],
-    "is_satin": true,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 140.2,
-          "round_trip_miles": 280.4,
-          "drive_hours": 2.8,
-          "fuel_cost": 47.63
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a33043 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 3042.63,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 119.9,
-          "round_trip_miles": 239.8,
-          "drive_hours": 2.4,
-          "fuel_cost": 40.74
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a33036 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 3035.74,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-11-11T16:01:09+00:00",
-    "days_on_market": 26,
-    "is_new_today": false,
-    "initial_price": 2995.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_104275242",
     "title": "Gibson ES-335 Satin Vintage Burst with Bigsby (2022)",
     "price": 1899.0,
@@ -14346,7 +14363,7 @@
     "shipping_available": true,
     "shipping_cost": 50.0,
     "shipping_carrier": "Seller Postage: \u00a350.00",
-    "published_at": "2026-11-17T04:45:15-05:00",
+    "published_at": "2026-11-17T03:45:15-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -14398,95 +14415,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_102163316",
-    "title": "GIBSON USA ES-345 Semi Hollow \"Vintage Sunburst + Rosewood\" (2023)",
-    "price": 2699.99,
-    "source": "Squealing Pig Guitars (Nottingham)",
-    "url": "https://reverb.com/item/102163316-gibson-usa-es-345-semi-hollow-vintage-sunburst-rosewood-2023",
-    "image_url": "https://rvb-img.reverb.com/i/s--SCLRrV7O--/quality=medium-low,height=800,width=800,fit=contain/95ffa611-6147-48c8-aa50-9fd1437db621.jpg",
-    "postcode": "NG1 1AA",
-    "coords": [
-      52.9536,
-      -1.1505
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 2023,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 29.95,
-    "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-09-25T10:17:58-04:00",
-    "model_family": "ES-345",
-    "finish": "Sunburst",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 80.3,
-          "round_trip_miles": 160.6,
-          "drive_hours": 1.6,
-          "fuel_cost": 27.28
-        },
-        "evaluation": {
-          "grade": "B+",
-          "badge_class": "bg-blue-600 text-white",
-          "verdict": "Grade B+ (Fair Market)",
-          "reason": "Landed at \u00a32727. Solid ES-345 market price; worth an offer.",
-          "true_landed_cost": 2727.27,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 177.6,
-          "round_trip_miles": 355.2,
-          "drive_hours": 3.6,
-          "fuel_cost": 60.34
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-600 text-stone-200",
-          "verdict": "Grade B (Negotiate Down)",
-          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
-          "true_landed_cost": 2760.33,
-          "case_penalty": 0
-        }
-      }
-    },
-    "price_history": [
-      {
-        "price": 3240.0,
-        "date": "2026-09-25"
-      },
-      {
-        "price": 2699.99,
-        "date": "2026-11-29"
-      }
-    ],
-    "first_seen": "2026-09-25T14:17:58+00:00",
-    "days_on_market": 73,
-    "is_new_today": false,
-    "initial_price": 3240.0,
-    "price_drop": 540.01,
-    "previous_price": 3240.0,
-    "also_on": [
-      {
-        "platform": "eBay UK",
-        "price": 2699.99,
-        "url": "https://www.ebay.co.uk/itm/227579111963?_skw=gibson+semi+hollow&hash=item34fcc5aa1b:g:kZwAAeSwTY1q2ntM"
-      }
-    ]
-  },
-  {
     "id": "reverb_71337089",
     "title": "1984 Gibson Custom Shop ES-335 DOT neck 1984 in Pearl White & case",
     "price": 5450.0,
@@ -14511,7 +14439,7 @@
     "shipping_available": true,
     "shipping_cost": 40.0,
     "shipping_carrier": "Seller Postage: \u00a340.00",
-    "published_at": "2023-07-18T06:53:17-04:00",
+    "published_at": "2023-07-18T05:53:17-05:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -14584,7 +14512,7 @@
     "shipping_available": true,
     "shipping_cost": 25.0,
     "shipping_carrier": "Seller Postage: \u00a325.00",
-    "published_at": "2026-11-24T05:49:26-05:00",
+    "published_at": "2026-11-24T04:49:26-06:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Custom Shop"
@@ -14658,7 +14586,7 @@
     "shipping_available": true,
     "shipping_cost": 35.0,
     "shipping_carrier": "Seller Postage: \u00a335.00",
-    "published_at": "2026-11-05T04:06:25-05:00",
+    "published_at": "2026-11-05T03:06:25-06:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Block",
@@ -14743,7 +14671,7 @@
     "shipping_available": true,
     "shipping_cost": 25.0,
     "shipping_carrier": "Seller Postage: \u00a325.00",
-    "published_at": "2026-11-03T09:26:40-05:00",
+    "published_at": "2026-11-03T08:26:40-06:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -14819,7 +14747,7 @@
     "shipping_available": true,
     "shipping_cost": 50.0,
     "shipping_carrier": "Seller Postage: \u00a350.00",
-    "published_at": "2026-09-22T02:49:47-04:00",
+    "published_at": "2026-09-22T01:49:47-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -14894,7 +14822,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-11-18T16:52:12-05:00",
+    "published_at": "2026-11-18T15:52:12-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -14969,7 +14897,7 @@
     "shipping_available": true,
     "shipping_cost": 49.0,
     "shipping_carrier": "Seller Postage: \u00a349.00",
-    "published_at": "2026-11-01T14:13:32-05:00",
+    "published_at": "2026-11-01T13:13:32-06:00",
     "model_family": "ES-335",
     "finish": "Ebony",
     "is_satin": false,
@@ -15041,7 +14969,7 @@
     "shipping_available": true,
     "shipping_cost": 45.0,
     "shipping_carrier": "Seller Postage: \u00a345.00",
-    "published_at": "2026-01-17T08:44:53-05:00",
+    "published_at": "2026-01-17T07:44:53-06:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Dot",
@@ -15117,7 +15045,7 @@
     "shipping_available": true,
     "shipping_cost": 30.0,
     "shipping_carrier": "Seller Postage: \u00a330.00",
-    "published_at": "2025-01-06T13:12:10-05:00",
+    "published_at": "2025-01-06T12:12:10-06:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -15192,7 +15120,7 @@
     "shipping_available": true,
     "shipping_cost": 46.0,
     "shipping_carrier": "Seller Postage: \u00a346.00",
-    "published_at": "2026-10-03T11:37:54-04:00",
+    "published_at": "2026-10-03T10:37:54-05:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -15281,7 +15209,7 @@
     "shipping_available": true,
     "shipping_cost": 15.0,
     "shipping_carrier": "Seller Postage: \u00a315.00",
-    "published_at": "2024-09-02T07:15:22-04:00",
+    "published_at": "2024-09-02T06:15:22-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -15356,7 +15284,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-05-21T21:52:43-04:00",
+    "published_at": "2026-05-21T20:52:43-05:00",
     "model_family": "ES-335",
     "finish": "Custom",
     "spec_tags": [
@@ -15441,7 +15369,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-05-08T04:02:57-04:00",
+    "published_at": "2026-05-08T03:02:57-05:00",
     "model_family": "ES-345",
     "finish": "Custom",
     "spec_tags": [
@@ -15533,7 +15461,7 @@
     "shipping_available": true,
     "shipping_cost": 40.0,
     "shipping_carrier": "Seller Postage: \u00a340.00",
-    "published_at": "2025-12-13T10:35:31-05:00",
+    "published_at": "2025-12-13T09:35:31-06:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -15605,7 +15533,7 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-11-09T16:13:56-05:00",
+    "published_at": "2026-11-09T15:13:56-06:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
@@ -15680,7 +15608,7 @@
     "shipping_available": true,
     "shipping_cost": 20.0,
     "shipping_carrier": "Seller Postage: \u00a320.00",
-    "published_at": "2026-11-20T10:46:26-05:00",
+    "published_at": "2026-11-20T09:46:26-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -15755,7 +15683,7 @@
     "shipping_available": true,
     "shipping_cost": 26.99,
     "shipping_carrier": "Seller Postage: \u00a326.99",
-    "published_at": "2026-11-23T04:07:37-05:00",
+    "published_at": "2026-11-23T03:07:37-06:00",
     "model_family": "ES-335",
     "spec_tags": [
       "Figured"
@@ -15829,7 +15757,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-07-28T08:42:15-04:00",
+    "published_at": "2026-07-28T07:42:15-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -15880,6 +15808,87 @@
     "previous_price": null
   },
   {
+    "id": "reverb_102322337",
+    "title": "1967 Gibson ES-335 TDC + OHSC STUNNING",
+    "price": 8999.0,
+    "source": "MEZZO FURIOSO  (Liverpool)",
+    "url": "https://reverb.com/item/102322337-1967-gibson-es-335-tdc-ohsc-stunning",
+    "image_url": "https://rvb-img.reverb.com/i/s--YVLvv9gi--/quality=medium-low,height=800,width=800,fit=contain/9f2feb77-c92d-467b-a827-7f205be20687.jpeg",
+    "postcode": "L1 8JQ",
+    "coords": [
+      53.4046,
+      -2.9872
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 1967,
+    "era_badge": "\ud83d\udcc5 1967",
+    "era_boost": 0.0,
+    "era_notes": "Production year 1967",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 50.0,
+    "shipping_carrier": "Seller Postage: \u00a350.00",
+    "published_at": "2026-11-30T10:10:36-06:00",
+    "model_family": "ES-335",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 139.1,
+          "round_trip_miles": 278.2,
+          "drive_hours": 2.8,
+          "fuel_cost": 47.26
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a39046. Higher than competitive private/used rates.",
+          "true_landed_cost": 9046.26,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 187.1,
+          "round_trip_miles": 374.2,
+          "drive_hours": 3.7,
+          "fuel_cost": 63.57
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a39063. Higher than competitive private/used rates.",
+          "true_landed_cost": 9062.57,
+          "case_penalty": 0
+        }
+      }
+    },
+    "price_history": [
+      {
+        "price": 9199.0,
+        "date": "2026-09-30"
+      },
+      {
+        "price": 8999.0,
+        "date": "2026-11-30"
+      }
+    ],
+    "first_seen": "2026-09-30T09:14:04+00:00",
+    "days_on_market": 68,
+    "is_new_today": false,
+    "initial_price": 9199.0,
+    "price_drop": 200.0,
+    "previous_price": 9199.0
+  },
+  {
     "id": "reverb_102385106",
     "title": "Gibson ES-335 TDC Cherry (Pre-Owned, 1969, VG+) #916512",
     "price": 7999.0,
@@ -15904,7 +15913,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-09-30T10:09:29-04:00",
+    "published_at": "2026-09-30T09:09:29-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -15986,7 +15995,7 @@
     "shipping_available": true,
     "shipping_cost": 14.99,
     "shipping_carrier": "Seller Postage: \u00a314.99",
-    "published_at": "2026-04-27T09:35:48-04:00",
+    "published_at": "2026-04-27T08:35:48-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -16034,87 +16043,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_102322337",
-    "title": "1967 Gibson ES-335 TDC + OHSC STUNNING",
-    "price": 8999.0,
-    "source": "MEZZO FURIOSO  (Liverpool)",
-    "url": "https://reverb.com/item/102322337-1967-gibson-es-335-tdc-ohsc-stunning",
-    "image_url": "https://rvb-img.reverb.com/i/s--YVLvv9gi--/quality=medium-low,height=800,width=800,fit=contain/9f2feb77-c92d-467b-a827-7f205be20687.jpeg",
-    "postcode": "L1 8JQ",
-    "coords": [
-      53.4046,
-      -2.9872
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 1967,
-    "era_badge": "\ud83d\udcc5 1967",
-    "era_boost": 0.0,
-    "era_notes": "Production year 1967",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 50.0,
-    "shipping_carrier": "Seller Postage: \u00a350.00",
-    "published_at": "2026-11-30T11:10:36-05:00",
-    "model_family": "ES-335",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 139.1,
-          "round_trip_miles": 278.2,
-          "drive_hours": 2.8,
-          "fuel_cost": 47.26
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a39046. Higher than competitive private/used rates.",
-          "true_landed_cost": 9046.26,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 187.1,
-          "round_trip_miles": 374.2,
-          "drive_hours": 3.7,
-          "fuel_cost": 63.57
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a39063. Higher than competitive private/used rates.",
-          "true_landed_cost": 9062.57,
-          "case_penalty": 0
-        }
-      }
-    },
-    "price_history": [
-      {
-        "price": 9199.0,
-        "date": "2026-09-30"
-      },
-      {
-        "price": 8999.0,
-        "date": "2026-11-30"
-      }
-    ],
-    "first_seen": "2026-09-30T09:14:04+00:00",
-    "days_on_market": 68,
-    "is_new_today": false,
-    "initial_price": 9199.0,
-    "price_drop": 200.0,
-    "previous_price": 9199.0
-  },
-  {
     "id": "reverb_99943740",
     "title": "1995 Orville by Gibson ES-335 reissue Sunburst. Fujigen, rare. 3.675kg.",
     "price": 1775.0,
@@ -16139,7 +16067,7 @@
     "shipping_available": false,
     "shipping_cost": 0.0,
     "shipping_carrier": "Collection in Person Only",
-    "published_at": "2026-09-01T11:20:20-04:00",
+    "published_at": "2026-09-01T10:20:20-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -16200,78 +16128,6 @@
     "previous_price": 1875.0
   },
   {
-    "id": "reverb_98838265",
-    "title": "1969 Gibson ES 335 TDC in Cherry with original Tolex hard shell case",
-    "price": 8250.0,
-    "source": "New Kings Road Vintage Guitar Emporium (London)",
-    "url": "https://reverb.com/item/98838265-1969-gibson-es-335-tdc-in-cherry-with-original-tolex-hard-shell-case",
-    "image_url": "https://rvb-img.reverb.com/i/s--wzdTaOOt--/quality=medium-low,height=800,width=800,fit=contain/282b3d11-79f2-4707-927a-8317e8ce1c71.jpg",
-    "postcode": "SW1A 1AA",
-    "coords": [
-      51.5014,
-      -0.1419
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": 1969,
-    "era_badge": "\ud83c\udfb8 NORLIN ERA",
-    "era_boost": 0.0,
-    "era_notes": "Check weight, 3-piece neck, volute",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": 7.62,
-    "weight_display": "7lb 10oz",
-    "shipping_available": true,
-    "shipping_cost": 40.0,
-    "shipping_carrier": "Seller Postage: \u00a340.00",
-    "published_at": "2026-06-27T06:51:45-04:00",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 194.1,
-          "round_trip_miles": 388.2,
-          "drive_hours": 3.9,
-          "fuel_cost": 65.95
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a38316. Higher than competitive private/used rates.",
-          "true_landed_cost": 8315.95,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 155.6,
-          "round_trip_miles": 311.2,
-          "drive_hours": 3.1,
-          "fuel_cost": 52.87
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a38303. Higher than competitive private/used rates.",
-          "true_landed_cost": 8302.87,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-06-27T10:51:45+00:00",
-    "days_on_market": 163,
-    "is_new_today": false,
-    "initial_price": 8250.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_38715467",
     "title": "Gibson ES 335 1968 Sunburst",
     "price": 7950.0,
@@ -16296,7 +16152,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-10-18T11:26:50-04:00",
+    "published_at": "2026-10-18T10:26:50-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "is_satin": false,
@@ -16344,6 +16200,78 @@
     "previous_price": null
   },
   {
+    "id": "reverb_98838265",
+    "title": "1969 Gibson ES 335 TDC in Cherry with original Tolex hard shell case",
+    "price": 8250.0,
+    "source": "New Kings Road Vintage Guitar Emporium (London)",
+    "url": "https://reverb.com/item/98838265-1969-gibson-es-335-tdc-in-cherry-with-original-tolex-hard-shell-case",
+    "image_url": "https://rvb-img.reverb.com/i/s--wzdTaOOt--/quality=medium-low,height=800,width=800,fit=contain/282b3d11-79f2-4707-927a-8317e8ce1c71.jpg",
+    "postcode": "SW1A 1AA",
+    "coords": [
+      51.5014,
+      -0.1419
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": 1969,
+    "era_badge": "\ud83c\udfb8 NORLIN ERA",
+    "era_boost": 0.0,
+    "era_notes": "Check weight, 3-piece neck, volute",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": 7.62,
+    "weight_display": "7lb 10oz",
+    "shipping_available": true,
+    "shipping_cost": 40.0,
+    "shipping_carrier": "Seller Postage: \u00a340.00",
+    "published_at": "2026-06-27T05:51:45-05:00",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 194.1,
+          "round_trip_miles": 388.2,
+          "drive_hours": 3.9,
+          "fuel_cost": 65.95
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a38316. Higher than competitive private/used rates.",
+          "true_landed_cost": 8315.95,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 155.6,
+          "round_trip_miles": 311.2,
+          "drive_hours": 3.1,
+          "fuel_cost": 52.87
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a38303. Higher than competitive private/used rates.",
+          "true_landed_cost": 8302.87,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-06-27T10:51:45+00:00",
+    "days_on_market": 163,
+    "is_new_today": false,
+    "initial_price": 8250.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "reverb_102036996",
     "title": "Gibson ES-335 TD Semi-Hollow, Wine Red (1981)",
     "price": 3119.0,
@@ -16368,7 +16296,7 @@
     "shipping_available": true,
     "shipping_cost": 29.99,
     "shipping_carrier": "Seller Postage: \u00a329.99",
-    "published_at": "2026-09-19T10:35:28-04:00",
+    "published_at": "2026-09-19T09:35:28-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -16440,7 +16368,7 @@
     "shipping_available": true,
     "shipping_cost": 199.0,
     "shipping_carrier": "Seller Postage: \u00a3199.00",
-    "published_at": "2026-05-05T08:40:53-04:00",
+    "published_at": "2026-05-05T07:40:53-05:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -16512,7 +16440,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-06-05T11:44:34-04:00",
+    "published_at": "2026-06-05T10:44:34-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -16587,7 +16515,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-03-26T08:18:14-04:00",
+    "published_at": "2026-03-26T07:18:14-05:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -16662,7 +16590,7 @@
     "shipping_available": true,
     "shipping_cost": 0.0,
     "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-12-07T11:33:30-05:00",
+    "published_at": "2026-12-07T10:33:30-06:00",
     "model_family": "ES-335",
     "finish": "Sunburst",
     "spec_tags": [
@@ -17234,80 +17162,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_92744786",
-    "title": "Gibson Custom Shop Back to the Future ES-345 - Murphy Lab - Mint with Full Case Candy - OFFERS WELCOME!",
-    "price": 32000.0,
-    "source": "Proper British 17 (Ferryhill)",
-    "url": "https://reverb.com/item/92744786-gibson-custom-shop-back-to-the-future-es-345-murphy-lab-mint-with-full-case-candy-offers-welcome",
-    "image_url": "https://rvb-img.reverb.com/i/s--9WJYhOhm--/quality=medium-low,height=800,width=800,fit=contain/d932c7a9-9bb6-4bfe-a71c-a4c6f0ed4fa5.jpg",
-    "postcode": "DL17",
-    "coords": [
-      54.68904763499304,
-      -1.556867782729448
-    ],
-    "brand_tier": "Gibson Custom Shop",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
-    "era_boost": 0.0,
-    "era_notes": "Year not specified",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-11-14T09:33:00-06:00",
-    "model_family": "ES-345",
-    "spec_tags": [
-      "Custom Shop"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 102.1,
-          "round_trip_miles": 204.2,
-          "drive_hours": 2.0,
-          "fuel_cost": 34.69
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a332035. Higher than competitive private/used rates.",
-          "true_landed_cost": 32034.69,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 307.3,
-          "round_trip_miles": 614.6,
-          "drive_hours": 6.1,
-          "fuel_cost": 104.41
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (6.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 32104.41,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-11-14T15:33:00+00:00",
-    "days_on_market": 23,
-    "is_new_today": false,
-    "initial_price": 32000.0,
-    "price_drop": 0.0,
-    "previous_price": 32000.0
-  },
-  {
     "id": "reverb_100949478",
     "title": "GIBSON USA ES-345 Semi Hollow \"Vintage Sunburst + Rosewood\" (2022)",
     "price": 2699.99,
@@ -17395,6 +17249,80 @@
         "url": "https://www.ebay.co.uk/itm/227579074724?_skw=gibson+semi+hollow&hash=item34fcc518a4:g:pBQAAeSwYWFq2nB3"
       }
     ]
+  },
+  {
+    "id": "reverb_92744786",
+    "title": "Gibson Custom Shop Back to the Future ES-345 - Murphy Lab - Mint with Full Case Candy - OFFERS WELCOME!",
+    "price": 32000.0,
+    "source": "Proper British 17 (Ferryhill)",
+    "url": "https://reverb.com/item/92744786-gibson-custom-shop-back-to-the-future-es-345-murphy-lab-mint-with-full-case-candy-offers-welcome",
+    "image_url": "https://rvb-img.reverb.com/i/s--9WJYhOhm--/quality=medium-low,height=800,width=800,fit=contain/d932c7a9-9bb6-4bfe-a71c-a4c6f0ed4fa5.jpg",
+    "postcode": "DL17",
+    "coords": [
+      54.68904763499304,
+      -1.556867782729448
+    ],
+    "brand_tier": "Gibson Custom Shop",
+    "year": null,
+    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
+    "era_boost": 0.0,
+    "era_notes": "Year not specified",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-11-14T09:33:00-06:00",
+    "model_family": "ES-345",
+    "spec_tags": [
+      "Custom Shop"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 102.1,
+          "round_trip_miles": 204.2,
+          "drive_hours": 2.0,
+          "fuel_cost": 34.69
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a332035. Higher than competitive private/used rates.",
+          "true_landed_cost": 32034.69,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 307.3,
+          "round_trip_miles": 614.6,
+          "drive_hours": 6.1,
+          "fuel_cost": 104.41
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (6.1h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 32104.41,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-11-14T15:33:00+00:00",
+    "days_on_market": 23,
+    "is_new_today": false,
+    "initial_price": 32000.0,
+    "price_drop": 0.0,
+    "previous_price": 32000.0
   },
   {
     "id": "reverb_95405765",
@@ -17633,78 +17561,6 @@
     "previous_price": null
   },
   {
-    "id": "reverb_102874239",
-    "title": "Gibson Marcus King ES-345 | Sixties Cherry",
-    "price": 3299.0,
-    "source": "Peach Guitars (Colchester)",
-    "url": "https://reverb.com/item/102874239-gibson-marcus-king-es-345-sixties-cherry",
-    "image_url": "https://rvb-img.reverb.com/i/s--ojs4MmBW--/quality=medium-low,height=800,width=800,fit=contain/4d22179a-90ce-4479-8dbf-00647c5d3216.jpg",
-    "postcode": "CO4 9QP",
-    "coords": [
-      51.9056,
-      0.9419
-    ],
-    "brand_tier": "Gibson USA Standard",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
-    "era_boost": 0.0,
-    "era_notes": "Year not specified",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "weight_lbs": null,
-    "weight_display": null,
-    "shipping_available": true,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-10-17T09:15:52-05:00",
-    "model_family": "ES-345",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 172.4,
-          "round_trip_miles": 344.8,
-          "drive_hours": 3.4,
-          "fuel_cost": 58.57
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33358. Higher than competitive private/used rates.",
-          "true_landed_cost": 3357.57,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 219.1,
-          "round_trip_miles": 438.2,
-          "drive_hours": 4.4,
-          "fuel_cost": 74.44
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33373. Higher than competitive private/used rates.",
-          "true_landed_cost": 3373.44,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-10-17T14:15:52+00:00",
-    "days_on_market": 51,
-    "is_new_today": false,
-    "initial_price": 3299.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "reverb_90776795",
     "title": "Gibson Custom Made to Measure 59 ES-345 Vintage White, Bigsby A950144",
     "price": 6799.0,
@@ -17777,6 +17633,78 @@
     "days_on_market": 540,
     "is_new_today": false,
     "initial_price": 6799.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
+    "id": "reverb_102874239",
+    "title": "Gibson Marcus King ES-345 | Sixties Cherry",
+    "price": 3299.0,
+    "source": "Peach Guitars (Colchester)",
+    "url": "https://reverb.com/item/102874239-gibson-marcus-king-es-345-sixties-cherry",
+    "image_url": "https://rvb-img.reverb.com/i/s--ojs4MmBW--/quality=medium-low,height=800,width=800,fit=contain/4d22179a-90ce-4479-8dbf-00647c5d3216.jpg",
+    "postcode": "CO4 9QP",
+    "coords": [
+      51.9056,
+      0.9419
+    ],
+    "brand_tier": "Gibson USA Standard",
+    "year": null,
+    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
+    "era_boost": 0.0,
+    "era_notes": "Year not specified",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "weight_lbs": null,
+    "weight_display": null,
+    "shipping_available": true,
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-10-17T09:15:52-05:00",
+    "model_family": "ES-345",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 172.4,
+          "round_trip_miles": 344.8,
+          "drive_hours": 3.4,
+          "fuel_cost": 58.57
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33358. Higher than competitive private/used rates.",
+          "true_landed_cost": 3357.57,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 219.1,
+          "round_trip_miles": 438.2,
+          "drive_hours": 4.4,
+          "fuel_cost": 74.44
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33373. Higher than competitive private/used rates.",
+          "true_landed_cost": 3373.44,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-10-17T14:15:52+00:00",
+    "days_on_market": 51,
+    "is_new_today": false,
+    "initial_price": 3299.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -18840,7 +18768,7 @@
     "shipping_available": true,
     "shipping_cost": 29.95,
     "shipping_carrier": "Seller Postage: \u00a329.95",
-    "published_at": "2026-11-04T07:57:59-05:00",
+    "published_at": "2026-11-04T04:57:59-08:00",
     "model_family": "ES-335",
     "finish": "Cherry",
     "is_satin": false,
@@ -18922,7 +18850,7 @@
     "shipping_available": true,
     "shipping_cost": 15.0,
     "shipping_carrier": "Seller Postage: \u00a315.00",
-    "published_at": "2025-12-23T11:22:09-05:00",
+    "published_at": "2025-12-23T08:22:09-08:00",
     "model_family": "ES-335",
     "finish": "Natural",
     "is_satin": false,
@@ -19004,7 +18932,7 @@
     "shipping_available": true,
     "shipping_cost": 25.0,
     "shipping_carrier": "Seller Postage: \u00a325.00",
-    "published_at": "2026-11-02T13:42:31-05:00",
+    "published_at": "2026-11-02T10:42:31-08:00",
     "model_family": "ES-335",
     "is_satin": false,
     "fake_risk": false,
@@ -19085,7 +19013,7 @@
     "shipping_available": true,
     "shipping_cost": 9.5,
     "shipping_carrier": "Seller Postage: \u00a39.50",
-    "published_at": "2021-10-14T10:30:19-04:00",
+    "published_at": "2021-10-14T09:30:19-05:00",
     "model_family": "ES-335",
     "is_satin": false,
     "fake_risk": false,
@@ -19286,6 +19214,80 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|128019460362|0",
+    "title": "1973 Gibson ES-335 Cherry Vintage Semi-Hollow, Hard Case Very Good Condition",
+    "price": 6299.0,
+    "source": "eBay UK (fair_deal_music_holdings)",
+    "url": "https://www.ebay.co.uk/itm/128019460362?_skw=gibson+es-335&hash=item1dce8df10a:g:oqcAAeSwdh5qefG8",
+    "image_url": "https://i.ebayimg.com/images/g/oqcAAeSwdh5qefG8/s-l225.jpg",
+    "postcode": "B18",
+    "brand_tier": "Gibson USA Standard",
+    "year": 1973,
+    "era_badge": "\ud83c\udfb8 NORLIN ERA",
+    "era_boost": 0.0,
+    "era_notes": "Check weight, 3-piece neck, volute",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-08-10T15:44:01.000Z",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      52.49116970652167,
+      -1.9255205369565231
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 136.1,
+          "round_trip_miles": 272.2,
+          "drive_hours": 2.7,
+          "fuel_cost": 46.24
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a36345. Higher than competitive private/used rates.",
+          "true_landed_cost": 6345.24,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 122.4,
+          "round_trip_miles": 244.8,
+          "drive_hours": 2.4,
+          "fuel_cost": 41.59
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a36341. Higher than competitive private/used rates.",
+          "true_landed_cost": 6340.59,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-08-10T15:44:01+00:00",
+    "days_on_market": 119,
+    "is_new_today": false,
+    "initial_price": 6299.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|227641292439|0",
     "title": "Gibson Custom Shop 1959 reissue ES-355 VOS Light Ageing \u2013 Ebony \u2013 Excellent",
     "price": 4986.7,
@@ -19360,80 +19362,6 @@
     "days_on_market": 6,
     "is_new_today": false,
     "initial_price": 4986.7,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|128019460362|0",
-    "title": "1973 Gibson ES-335 Cherry Vintage Semi-Hollow, Hard Case Very Good Condition",
-    "price": 6299.0,
-    "source": "eBay UK (fair_deal_music_holdings)",
-    "url": "https://www.ebay.co.uk/itm/128019460362?_skw=gibson+es-335&hash=item1dce8df10a:g:oqcAAeSwdh5qefG8",
-    "image_url": "https://i.ebayimg.com/images/g/oqcAAeSwdh5qefG8/s-l225.jpg",
-    "postcode": "B18",
-    "brand_tier": "Gibson USA Standard",
-    "year": 1973,
-    "era_badge": "\ud83c\udfb8 NORLIN ERA",
-    "era_boost": 0.0,
-    "era_notes": "Check weight, 3-piece neck, volute",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-08-10T15:44:01.000Z",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      52.49116970652167,
-      -1.9255205369565231
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 136.1,
-          "round_trip_miles": 272.2,
-          "drive_hours": 2.7,
-          "fuel_cost": 46.24
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a36345. Higher than competitive private/used rates.",
-          "true_landed_cost": 6345.24,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 122.4,
-          "round_trip_miles": 244.8,
-          "drive_hours": 2.4,
-          "fuel_cost": 41.59
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a36341. Higher than competitive private/used rates.",
-          "true_landed_cost": 6340.59,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-08-10T15:44:01+00:00",
-    "days_on_market": 119,
-    "is_new_today": false,
-    "initial_price": 6299.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -20054,83 +19982,6 @@
     "previous_price": null
   },
   {
-    "id": "ebay_v1|237060122592|0",
-    "title": "gibson es335 figured Block Usa Electric Acoustic Guitar 335 (part Ex Welcome)",
-    "price": 2995.0,
-    "source": "eBay UK (undertakerpt)",
-    "url": "https://www.ebay.co.uk/itm/237060122592?_skw=gibson+es-335&hash=item3731e267e0:g:hY4AAeSwqhpqod7D",
-    "image_url": "https://i.ebayimg.com/images/g/hY4AAeSwqhpqod7D/s-l225.jpg",
-    "postcode": "SA13",
-    "brand_tier": "Gibson USA Standard",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
-    "era_boost": 0.0,
-    "era_notes": "Year not specified",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 100.0,
-    "shipping_carrier": "Seller Postage: \u00a3100.00",
-    "published_at": "2026-09-09T22:34:57.000Z",
-    "model_family": "ES-335",
-    "spec_tags": [
-      "Block",
-      "Figured"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.60591890925271,
-      -3.724921395017795
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 256.1,
-          "round_trip_miles": 512.2,
-          "drive_hours": 5.1,
-          "fuel_cost": 87.01
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 3082.01,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 50.4,
-          "round_trip_miles": 100.8,
-          "drive_hours": 1.0,
-          "fuel_cost": 17.12
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33012. Higher than competitive private/used rates.",
-          "true_landed_cost": 3012.12,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-09-09T22:34:57+00:00",
-    "days_on_market": 89,
-    "is_new_today": false,
-    "initial_price": 2995.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "ebay_v1|227563670567|0",
     "title": "Gibson ES-335 Dot 1997 - Figured Antique Natural",
     "price": 2585.0,
@@ -20209,80 +20060,79 @@
     "previous_price": null
   },
   {
-    "id": "ebay_v1|960281348591|0",
-    "title": "2024 Gibson Custom 1959 ES-335 Antique Natural VOS (with Case)",
-    "price": 3250.0,
-    "source": "eBay UK (scrappy5150)",
-    "url": "https://www.ebay.co.uk/itm/960281348591?_skw=gibson+es-335&hash=itemdf953a89ef:g:Rm4AAeSwSUNqmXW6",
-    "image_url": "https://i.ebayimg.com/images/g/Rm4AAeSwSUNqmXW6/s-l225.jpg",
-    "postcode": "SG18",
-    "brand_tier": "Gibson Custom Shop",
-    "year": 2024,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "id": "ebay_v1|237060122592|0",
+    "title": "gibson es335 figured Block Usa Electric Acoustic Guitar 335 (part Ex Welcome)",
+    "price": 2995.0,
+    "source": "eBay UK (undertakerpt)",
+    "url": "https://www.ebay.co.uk/itm/237060122592?_skw=gibson+es-335&hash=item3731e267e0:g:hY4AAeSwqhpqod7D",
+    "image_url": "https://i.ebayimg.com/images/g/hY4AAeSwqhpqod7D/s-l225.jpg",
+    "postcode": "SA13",
+    "brand_tier": "Gibson USA Standard",
+    "year": null,
+    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
     "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "era_notes": "Year not specified",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
-    "is_auction": true,
+    "is_auction": false,
     "buying_options": [
-      "AUCTION",
-      "BEST_OFFER"
+      "FIXED_PRICE"
     ],
     "shipping_available": true,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-12-06T20:17:19.000Z",
+    "shipping_cost": 100.0,
+    "shipping_carrier": "Seller Postage: \u00a3100.00",
+    "published_at": "2026-09-09T22:34:57.000Z",
     "model_family": "ES-335",
-    "finish": "Natural",
     "spec_tags": [
-      "Custom Shop"
+      "Block",
+      "Figured"
     ],
     "is_satin": false,
     "fake_risk": false,
     "fake_reason": "",
     "coords": [
-      52.08278919371723,
-      -0.2644989175392669
+      51.60591890925271,
+      -3.724921395017795
     ],
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 143.7,
-          "round_trip_miles": 287.4,
-          "drive_hours": 2.9,
-          "fuel_cost": 48.82
+          "one_way_miles": 256.1,
+          "round_trip_miles": 512.2,
+          "drive_hours": 5.1,
+          "fuel_cost": 87.01
         },
         "evaluation": {
           "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33299. Higher than competitive private/used rates.",
-          "true_landed_cost": 3298.82,
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 3082.01,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 163.6,
-          "round_trip_miles": 327.2,
-          "drive_hours": 3.3,
-          "fuel_cost": 55.58
+          "one_way_miles": 50.4,
+          "round_trip_miles": 100.8,
+          "drive_hours": 1.0,
+          "fuel_cost": 17.12
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-800 text-stone-400",
           "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33306. Higher than competitive private/used rates.",
-          "true_landed_cost": 3305.58,
+          "reason": "Landed at \u00a33012. Higher than competitive private/used rates.",
+          "true_landed_cost": 3012.12,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-12-06T20:17:19+00:00",
-    "days_on_market": 1,
-    "is_new_today": true,
-    "initial_price": 3250.0,
+    "first_seen": "2026-09-09T22:34:57+00:00",
+    "days_on_market": 89,
+    "is_new_today": false,
+    "initial_price": 2995.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -20359,6 +20209,84 @@
     "days_on_market": 25,
     "is_new_today": false,
     "initial_price": 4436.7,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
+    "id": "ebay_v1|960281348591|0",
+    "title": "2024 Gibson Custom 1959 ES-335 Antique Natural VOS (with Case)",
+    "price": 3250.0,
+    "source": "eBay UK (scrappy5150)",
+    "url": "https://www.ebay.co.uk/itm/960281348591?_skw=gibson+es-335&hash=itemdf953a89ef:g:Rm4AAeSwSUNqmXW6",
+    "image_url": "https://i.ebayimg.com/images/g/Rm4AAeSwSUNqmXW6/s-l225.jpg",
+    "postcode": "SG18",
+    "brand_tier": "Gibson Custom Shop",
+    "year": 2024,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": true,
+    "buying_options": [
+      "AUCTION",
+      "BEST_OFFER"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-12-06T20:17:19.000Z",
+    "model_family": "ES-335",
+    "finish": "Natural",
+    "spec_tags": [
+      "Custom Shop"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      52.08278919371723,
+      -0.2644989175392669
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 143.7,
+          "round_trip_miles": 287.4,
+          "drive_hours": 2.9,
+          "fuel_cost": 48.82
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33299. Higher than competitive private/used rates.",
+          "true_landed_cost": 3298.82,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 163.6,
+          "round_trip_miles": 327.2,
+          "drive_hours": 3.3,
+          "fuel_cost": 55.58
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33306. Higher than competitive private/used rates.",
+          "true_landed_cost": 3305.58,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-12-06T20:17:19+00:00",
+    "days_on_market": 1,
+    "is_new_today": true,
+    "initial_price": 3250.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -20592,6 +20520,83 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|800395567344|0",
+    "title": "2013 Gibson Custom Shop 50th Anniversary '63 Reissue ES-335 Nashville VOS Cherry",
+    "price": 3295.0,
+    "source": "eBay UK (odon05)",
+    "url": "https://www.ebay.co.uk/itm/800395567344?_skw=gibson+es-335&hash=itemba5b4b20f0:g:MU4AAeSwPjFq9Z53",
+    "image_url": "https://i.ebayimg.com/images/g/MU4AAeSwPjFq9Z53/s-l225.jpg",
+    "postcode": "SW6",
+    "brand_tier": "Gibson Custom Shop",
+    "year": 2013,
+    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
+    "era_boost": 0.5,
+    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 80.0,
+    "shipping_carrier": "Seller Postage: \u00a380.00",
+    "published_at": "2026-07-23T17:45:16.000Z",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Custom Shop"
+    ],
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      51.47654337516589,
+      -0.20094908366533906
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 196.1,
+          "round_trip_miles": 392.2,
+          "drive_hours": 3.9,
+          "fuel_cost": 66.63
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33362. Higher than competitive private/used rates.",
+          "true_landed_cost": 3361.63,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 152.2,
+          "round_trip_miles": 304.4,
+          "drive_hours": 3.0,
+          "fuel_cost": 51.71
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a33347. Higher than competitive private/used rates.",
+          "true_landed_cost": 3346.71,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-07-23T17:45:16+00:00",
+    "days_on_market": 137,
+    "is_new_today": false,
+    "initial_price": 3295.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|840176427348|0",
     "title": "\u265aMEGA RARE\u265aMINT\u265a2006 Gibson CUSTOM SHOP Ltd*ES-335 DIAMOND DOT\u265aBIGSBY\u265aDave Grohl",
     "price": 4495.0,
@@ -20666,83 +20671,6 @@
     "days_on_market": 8,
     "is_new_today": false,
     "initial_price": 4495.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|800395567344|0",
-    "title": "2013 Gibson Custom Shop 50th Anniversary '63 Reissue ES-335 Nashville VOS Cherry",
-    "price": 3295.0,
-    "source": "eBay UK (odon05)",
-    "url": "https://www.ebay.co.uk/itm/800395567344?_skw=gibson+es-335&hash=itemba5b4b20f0:g:MU4AAeSwPjFq9Z53",
-    "image_url": "https://i.ebayimg.com/images/g/MU4AAeSwPjFq9Z53/s-l225.jpg",
-    "postcode": "SW6",
-    "brand_tier": "Gibson Custom Shop",
-    "year": 2013,
-    "era_badge": "\ud83c\udf96\ufe0f MEMPHIS PEAK (13-18)",
-    "era_boost": 0.5,
-    "era_notes": "Rolled neck binding, Adirondack spruce, MHS PAFs",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 80.0,
-    "shipping_carrier": "Seller Postage: \u00a380.00",
-    "published_at": "2026-07-23T17:45:16.000Z",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Custom Shop"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.47654337516589,
-      -0.20094908366533906
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 196.1,
-          "round_trip_miles": 392.2,
-          "drive_hours": 3.9,
-          "fuel_cost": 66.63
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33362. Higher than competitive private/used rates.",
-          "true_landed_cost": 3361.63,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 152.2,
-          "round_trip_miles": 304.4,
-          "drive_hours": 3.0,
-          "fuel_cost": 51.71
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a33347. Higher than competitive private/used rates.",
-          "true_landed_cost": 3346.71,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-07-23T17:45:16+00:00",
-    "days_on_market": 137,
-    "is_new_today": false,
-    "initial_price": 3295.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -21142,6 +21070,79 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|236861403574|0",
+    "title": "2023 Gibson Es335 335 Usa Electric Acoustic Guitar",
+    "price": 2500.0,
+    "source": "eBay UK (undertakerpt)",
+    "url": "https://www.ebay.co.uk/itm/236861403574?_skw=gibson+es-335&hash=item37260a31b6:g:ngAAAeSwhCFqI-KS",
+    "image_url": "https://i.ebayimg.com/images/g/ngAAAeSwhCFqI-KS/s-l225.jpg",
+    "postcode": "SA13",
+    "brand_tier": "Gibson USA Standard",
+    "year": 2023,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 100.0,
+    "shipping_carrier": "Seller Postage: \u00a3100.00",
+    "published_at": "2026-06-06T09:06:07.000Z",
+    "model_family": "ES-335",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      51.60591890925271,
+      -3.724921395017795
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 256.1,
+          "round_trip_miles": 512.2,
+          "drive_hours": 5.1,
+          "fuel_cost": 87.01
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2587.01,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 50.4,
+          "round_trip_miles": 100.8,
+          "drive_hours": 1.0,
+          "fuel_cost": 17.12
+        },
+        "evaluation": {
+          "grade": "B",
+          "badge_class": "bg-stone-600 text-stone-200",
+          "verdict": "Grade B (Negotiate Down)",
+          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
+          "true_landed_cost": 2517.12,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-06-06T09:06:07+00:00",
+    "days_on_market": 184,
+    "is_new_today": false,
+    "initial_price": 2500.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|168829283234|0",
     "title": "Gibson Custom Shop  ES 335 2007",
     "price": 3015.7,
@@ -21215,79 +21216,6 @@
     "days_on_market": 37,
     "is_new_today": false,
     "initial_price": 3015.7,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|236861403574|0",
-    "title": "2023 Gibson Es335 335 Usa Electric Acoustic Guitar",
-    "price": 2500.0,
-    "source": "eBay UK (undertakerpt)",
-    "url": "https://www.ebay.co.uk/itm/236861403574?_skw=gibson+es-335&hash=item37260a31b6:g:ngAAAeSwhCFqI-KS",
-    "image_url": "https://i.ebayimg.com/images/g/ngAAAeSwhCFqI-KS/s-l225.jpg",
-    "postcode": "SA13",
-    "brand_tier": "Gibson USA Standard",
-    "year": 2023,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 100.0,
-    "shipping_carrier": "Seller Postage: \u00a3100.00",
-    "published_at": "2026-06-06T09:06:07.000Z",
-    "model_family": "ES-335",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.60591890925271,
-      -3.724921395017795
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 256.1,
-          "round_trip_miles": 512.2,
-          "drive_hours": 5.1,
-          "fuel_cost": 87.01
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2587.01,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 50.4,
-          "round_trip_miles": 100.8,
-          "drive_hours": 1.0,
-          "fuel_cost": 17.12
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-600 text-stone-200",
-          "verdict": "Grade B (Negotiate Down)",
-          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
-          "true_landed_cost": 2517.12,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-06-06T09:06:07+00:00",
-    "days_on_market": 184,
-    "is_new_today": false,
-    "initial_price": 2500.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -21908,81 +21836,79 @@
     "previous_price": null
   },
   {
-    "id": "ebay_v1|178164784068|0",
-    "title": "Gibson Memphis ES-335 Dot Figured Cherry 2012 w/ OHSC & Docs",
-    "price": 2620.0,
-    "source": "eBay UK (gas_station_guitars_uk)",
-    "url": "https://www.ebay.co.uk/itm/178164784068?_skw=gibson+es-335&hash=item297b72dbc4:g:9lAAAeSwRZlqFJZm",
-    "image_url": "https://i.ebayimg.com/images/g/9lAAAeSwRZlqFJZm/s-l225.jpg",
-    "postcode": "TA1",
+    "id": "ebay_v1|117420418298|0",
+    "title": "Gibson ES-335 Dot 2000 Cherry",
+    "price": 2499.99,
+    "source": "eBay UK (rad_guitars)",
+    "url": "https://www.ebay.co.uk/itm/117420418298?_skw=gibson+es-335&hash=item1b56cd64fa:g:tc4AAeSwPGtqUNII",
+    "image_url": "https://i.ebayimg.com/images/g/tc4AAeSwPGtqUNII/s-l225.jpg",
+    "postcode": "CW12",
     "brand_tier": "Gibson USA Standard",
-    "year": 2012,
-    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
-    "era_boost": -0.5,
-    "era_notes": "Check for baked maple / laminated rosewood board",
+    "year": 2000,
+    "era_badge": "\ud83d\udcc5 2000",
+    "era_boost": 0.0,
+    "era_notes": "Production year 2000",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
     "is_auction": false,
     "buying_options": [
-      "FIXED_PRICE",
-      "BEST_OFFER"
+      "FIXED_PRICE"
     ],
     "shipping_available": true,
-    "shipping_cost": 43.0,
-    "shipping_carrier": "Seller Postage: \u00a343.00",
-    "published_at": "2026-05-25T18:37:27.000Z",
+    "shipping_cost": 59.99,
+    "shipping_carrier": "Seller Postage: \u00a359.99",
+    "published_at": "2026-09-19T14:11:31.000Z",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
-      "Dot",
-      "Figured"
+      "Dot"
     ],
     "is_satin": false,
     "fake_risk": false,
     "fake_reason": "",
     "coords": [
-      51.01318609168086,
-      -3.10292137860781
+      53.16665482694115,
+      -2.214507587464922
     ],
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 277.4,
-          "round_trip_miles": 554.8,
-          "drive_hours": 5.5,
-          "fuel_cost": 94.25
+          "one_way_miles": 108.7,
+          "round_trip_miles": 217.4,
+          "drive_hours": 2.2,
+          "fuel_cost": 36.93
         },
         "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2714.25,
+          "grade": "B",
+          "badge_class": "bg-stone-600 text-stone-200",
+          "verdict": "Grade B (Negotiate Down)",
+          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
+          "true_landed_cost": 2536.92,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 20.3,
-          "round_trip_miles": 40.6,
-          "drive_hours": 0.4,
-          "fuel_cost": 6.9
+          "one_way_miles": 171.6,
+          "round_trip_miles": 343.2,
+          "drive_hours": 3.4,
+          "fuel_cost": 58.3
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-800 text-stone-400",
           "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32627. Higher than competitive private/used rates.",
-          "true_landed_cost": 2626.9,
+          "reason": "Landed at \u00a32558. Higher than competitive private/used rates.",
+          "true_landed_cost": 2558.29,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-05-25T18:37:27+00:00",
-    "days_on_market": 196,
+    "first_seen": "2026-09-19T14:11:31+00:00",
+    "days_on_market": 79,
     "is_new_today": false,
-    "initial_price": 2620.0,
+    "initial_price": 2499.99,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -22061,79 +21987,81 @@
     "previous_price": null
   },
   {
-    "id": "ebay_v1|117420418298|0",
-    "title": "Gibson ES-335 Dot 2000 Cherry",
-    "price": 2499.99,
-    "source": "eBay UK (rad_guitars)",
-    "url": "https://www.ebay.co.uk/itm/117420418298?_skw=gibson+es-335&hash=item1b56cd64fa:g:tc4AAeSwPGtqUNII",
-    "image_url": "https://i.ebayimg.com/images/g/tc4AAeSwPGtqUNII/s-l225.jpg",
-    "postcode": "CW12",
+    "id": "ebay_v1|178164784068|0",
+    "title": "Gibson Memphis ES-335 Dot Figured Cherry 2012 w/ OHSC & Docs",
+    "price": 2620.0,
+    "source": "eBay UK (gas_station_guitars_uk)",
+    "url": "https://www.ebay.co.uk/itm/178164784068?_skw=gibson+es-335&hash=item297b72dbc4:g:9lAAAeSwRZlqFJZm",
+    "image_url": "https://i.ebayimg.com/images/g/9lAAAeSwRZlqFJZm/s-l225.jpg",
+    "postcode": "TA1",
     "brand_tier": "Gibson USA Standard",
-    "year": 2000,
-    "era_badge": "\ud83d\udcc5 2000",
-    "era_boost": 0.0,
-    "era_notes": "Production year 2000",
+    "year": 2012,
+    "era_badge": "\u26a0\ufe0f 2012 SPEC CHECK",
+    "era_boost": -0.5,
+    "era_notes": "Check for baked maple / laminated rosewood board",
     "has_case": true,
     "has_repair": false,
     "is_left_handed": false,
     "is_auction": false,
     "buying_options": [
-      "FIXED_PRICE"
+      "FIXED_PRICE",
+      "BEST_OFFER"
     ],
     "shipping_available": true,
-    "shipping_cost": 59.99,
-    "shipping_carrier": "Seller Postage: \u00a359.99",
-    "published_at": "2026-09-19T14:11:31.000Z",
+    "shipping_cost": 43.0,
+    "shipping_carrier": "Seller Postage: \u00a343.00",
+    "published_at": "2026-05-25T18:37:27.000Z",
     "model_family": "ES-335",
     "finish": "Cherry",
     "spec_tags": [
-      "Dot"
+      "Dot",
+      "Figured"
     ],
     "is_satin": false,
     "fake_risk": false,
     "fake_reason": "",
     "coords": [
-      53.16665482694115,
-      -2.214507587464922
+      51.01318609168086,
+      -3.10292137860781
     ],
     "hubs": {
       "Hull": {
         "travel": {
-          "one_way_miles": 108.7,
-          "round_trip_miles": 217.4,
-          "drive_hours": 2.2,
-          "fuel_cost": 36.93
+          "one_way_miles": 277.4,
+          "round_trip_miles": 554.8,
+          "drive_hours": 5.5,
+          "fuel_cost": 94.25
         },
         "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-600 text-stone-200",
-          "verdict": "Grade B (Negotiate Down)",
-          "reason": "Room to negotiate \u00a3150-\u00a3250 off for travel offset.",
-          "true_landed_cost": 2536.92,
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (5.5h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2714.25,
           "case_penalty": 0
         }
       },
       "Somerset": {
         "travel": {
-          "one_way_miles": 171.6,
-          "round_trip_miles": 343.2,
-          "drive_hours": 3.4,
-          "fuel_cost": 58.3
+          "one_way_miles": 20.3,
+          "round_trip_miles": 40.6,
+          "drive_hours": 0.4,
+          "fuel_cost": 6.9
         },
         "evaluation": {
           "grade": "C",
           "badge_class": "bg-stone-800 text-stone-400",
           "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32558. Higher than competitive private/used rates.",
-          "true_landed_cost": 2558.29,
+          "reason": "Landed at \u00a32627. Higher than competitive private/used rates.",
+          "true_landed_cost": 2626.9,
           "case_penalty": 0
         }
       }
     },
-    "first_seen": "2026-09-19T14:11:31+00:00",
-    "days_on_market": 79,
+    "first_seen": "2026-05-25T18:37:27+00:00",
+    "days_on_market": 196,
     "is_new_today": false,
-    "initial_price": 2499.99,
+    "initial_price": 2620.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -22216,6 +22144,80 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|267815227243|0",
+    "title": "2000 Gibson ES-335 Cherry - Preowned with OHSC",
+    "price": 2858.9,
+    "source": "eBay UK (guitarbitzmusicstore)",
+    "url": "https://www.ebay.co.uk/itm/267815227243?_skw=gibson+es-335&hash=item3e5b080f6b:g:~74AAeSwqxRq73Ft",
+    "image_url": "https://i.ebayimg.com/images/g/~74AAeSwqxRq73Ft/s-l225.jpg",
+    "postcode": "BA1",
+    "brand_tier": "Gibson USA Standard",
+    "year": 2000,
+    "era_badge": "\ud83d\udcc5 2000",
+    "era_boost": 0.0,
+    "era_notes": "Production year 2000",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 0.0,
+    "shipping_carrier": "Seller Free UK Delivery",
+    "published_at": "2026-10-16T11:21:51.000Z",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      51.393256616644756,
+      -2.361254899082562
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 229.3,
+          "round_trip_miles": 458.6,
+          "drive_hours": 4.6,
+          "fuel_cost": 77.91
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 2936.81,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 36.8,
+          "round_trip_miles": 73.6,
+          "drive_hours": 0.7,
+          "fuel_cost": 12.5
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced)",
+          "reason": "Landed at \u00a32871. Higher than competitive private/used rates.",
+          "true_landed_cost": 2871.4,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-10-16T11:21:51+00:00",
+    "days_on_market": 52,
+    "is_new_today": false,
+    "initial_price": 2858.9,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|127895722994|0",
     "title": "Gibson Custom Shop 1959 ES-335 Reissue 2019 Vintage Natural",
     "price": 4999.0,
@@ -22290,80 +22292,6 @@
     "days_on_market": 190,
     "is_new_today": false,
     "initial_price": 4999.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|267815227243|0",
-    "title": "2000 Gibson ES-335 Cherry - Preowned with OHSC",
-    "price": 2858.9,
-    "source": "eBay UK (guitarbitzmusicstore)",
-    "url": "https://www.ebay.co.uk/itm/267815227243?_skw=gibson+es-335&hash=item3e5b080f6b:g:~74AAeSwqxRq73Ft",
-    "image_url": "https://i.ebayimg.com/images/g/~74AAeSwqxRq73Ft/s-l225.jpg",
-    "postcode": "BA1",
-    "brand_tier": "Gibson USA Standard",
-    "year": 2000,
-    "era_badge": "\ud83d\udcc5 2000",
-    "era_boost": 0.0,
-    "era_notes": "Production year 2000",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Seller Free UK Delivery",
-    "published_at": "2026-10-16T11:21:51.000Z",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.393256616644756,
-      -2.361254899082562
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 229.3,
-          "round_trip_miles": 458.6,
-          "drive_hours": 4.6,
-          "fuel_cost": 77.91
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 2936.81,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 36.8,
-          "round_trip_miles": 73.6,
-          "drive_hours": 0.7,
-          "fuel_cost": 12.5
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a32871. Higher than competitive private/used rates.",
-          "true_landed_cost": 2871.4,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-10-16T11:21:51+00:00",
-    "days_on_market": 52,
-    "is_new_today": false,
-    "initial_price": 2858.9,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -22593,6 +22521,83 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|298603719984|0",
+    "title": "2021 Gibson ES-335 - Satin Cherry | Guitars In The Attic",
+    "price": 2249.0,
+    "source": "eBay UK (thegita)",
+    "url": "https://www.ebay.co.uk/itm/298603719984?_skw=gibson+es-335&hash=item45862b2d30:g:p2YAAeSwUkpqhsu6",
+    "image_url": "https://i.ebayimg.com/images/g/p2YAAeSwUkpqhsu6/s-l225.jpg",
+    "postcode": "NG18",
+    "brand_tier": "Gibson USA Standard",
+    "year": 2021,
+    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
+    "era_boost": 0.0,
+    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 49.0,
+    "shipping_carrier": "Seller Postage: \u00a349.00",
+    "published_at": "2026-08-20T09:41:19.000Z",
+    "model_family": "ES-335",
+    "finish": "Cherry",
+    "spec_tags": [
+      "Satin"
+    ],
+    "is_satin": true,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      53.13808666638931,
+      -1.1840260806988325
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 68.2,
+          "round_trip_miles": 136.4,
+          "drive_hours": 1.4,
+          "fuel_cost": 23.17
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a32272 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 2272.17,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 190.1,
+          "round_trip_miles": 380.2,
+          "drive_hours": 3.8,
+          "fuel_cost": 64.59
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-800 text-stone-400",
+          "verdict": "Grade C (Overpriced Satin)",
+          "reason": "Satin finish landed at \u00a32314 \u2014 you can buy a Standard Gloss ES-335 for this price.",
+          "true_landed_cost": 2313.59,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-08-20T09:41:19+00:00",
+    "days_on_market": 109,
+    "is_new_today": false,
+    "initial_price": 2249.0,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|325735888908|0",
     "title": "1984 Gibson Custom Shop ES-335 DOT in pearl white finish",
     "price": 5800.0,
@@ -22667,83 +22672,6 @@
     "days_on_market": 1238,
     "is_new_today": false,
     "initial_price": 5800.0,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|298603719984|0",
-    "title": "2021 Gibson ES-335 - Satin Cherry | Guitars In The Attic",
-    "price": 2249.0,
-    "source": "eBay UK (thegita)",
-    "url": "https://www.ebay.co.uk/itm/298603719984?_skw=gibson+es-335&hash=item45862b2d30:g:p2YAAeSwUkpqhsu6",
-    "image_url": "https://i.ebayimg.com/images/g/p2YAAeSwUkpqhsu6/s-l225.jpg",
-    "postcode": "NG18",
-    "brand_tier": "Gibson USA Standard",
-    "year": 2021,
-    "era_badge": "\ud83d\udee1\ufe0f MODERN NASHVILLE",
-    "era_boost": 0.0,
-    "era_notes": "Calibrated T-Types, Rounded C neck, hand-wired",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 49.0,
-    "shipping_carrier": "Seller Postage: \u00a349.00",
-    "published_at": "2026-08-20T09:41:19.000Z",
-    "model_family": "ES-335",
-    "finish": "Cherry",
-    "spec_tags": [
-      "Satin"
-    ],
-    "is_satin": true,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      53.13808666638931,
-      -1.1840260806988325
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 68.2,
-          "round_trip_miles": 136.4,
-          "drive_hours": 1.4,
-          "fuel_cost": 23.17
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a32272 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 2272.17,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 190.1,
-          "round_trip_miles": 380.2,
-          "drive_hours": 3.8,
-          "fuel_cost": 64.59
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced Satin)",
-          "reason": "Satin finish landed at \u00a32314 \u2014 you can buy a Standard Gloss ES-335 for this price.",
-          "true_landed_cost": 2313.59,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-08-20T09:41:19+00:00",
-    "days_on_market": 109,
-    "is_new_today": false,
-    "initial_price": 2249.0,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -22904,6 +22832,80 @@
     "previous_price": null
   },
   {
+    "id": "ebay_v1|358266214986|0",
+    "title": "Shinichi Ubukata ES-335",
+    "price": 822.7,
+    "source": "eBay UK (keimur25)",
+    "url": "https://www.ebay.co.uk/itm/358266214986?_skw=gibson+es-335&hash=item536a549a4a:g:w4sAAeSw6U9pob9k",
+    "image_url": "https://i.ebayimg.com/images/g/w4sAAeSw6U9pob9k/s-l225.jpg",
+    "postcode": "EH22",
+    "brand_tier": "Other ES Equivalent",
+    "year": null,
+    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
+    "era_boost": 0.0,
+    "era_notes": "Year not specified",
+    "has_case": true,
+    "has_repair": false,
+    "is_left_handed": false,
+    "is_auction": false,
+    "buying_options": [
+      "FIXED_PRICE",
+      "BEST_OFFER"
+    ],
+    "shipping_available": true,
+    "shipping_cost": 13.63,
+    "shipping_carrier": "Seller Postage: \u00a313.63",
+    "published_at": "2026-02-27T16:10:44.000Z",
+    "model_family": "ES-335",
+    "is_satin": false,
+    "fake_risk": false,
+    "fake_reason": "",
+    "coords": [
+      55.885567049063276,
+      -3.061167134701164
+    ],
+    "hubs": {
+      "Hull": {
+        "travel": {
+          "one_way_miles": 229.2,
+          "round_trip_miles": 458.4,
+          "drive_hours": 4.6,
+          "fuel_cost": 77.87
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 900.57,
+          "case_penalty": 0
+        }
+      },
+      "Somerset": {
+        "travel": {
+          "one_way_miles": 401.4,
+          "round_trip_miles": 802.8,
+          "drive_hours": 8.0,
+          "fuel_cost": 136.38
+        },
+        "evaluation": {
+          "grade": "C",
+          "badge_class": "bg-stone-700 text-stone-300",
+          "verdict": "Too Far",
+          "reason": "Drive time (8.0h) exceeds the 4.5h hard travel cap.",
+          "true_landed_cost": 959.08,
+          "case_penalty": 0
+        }
+      }
+    },
+    "first_seen": "2026-02-27T16:10:44+00:00",
+    "days_on_market": 283,
+    "is_new_today": false,
+    "initial_price": 822.7,
+    "price_drop": 0.0,
+    "previous_price": null
+  },
+  {
     "id": "ebay_v1|117555822676|0",
     "title": "Gibson ES-335 Dot Left-Handed 1988 Vintage Sunburst",
     "price": 3399.99,
@@ -22977,80 +22979,6 @@
     "days_on_market": 4,
     "is_new_today": false,
     "initial_price": 3399.99,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|358266214986|0",
-    "title": "Shinichi Ubukata ES-335",
-    "price": 822.7,
-    "source": "eBay UK (keimur25)",
-    "url": "https://www.ebay.co.uk/itm/358266214986?_skw=gibson+es-335&hash=item536a549a4a:g:w4sAAeSw6U9pob9k",
-    "image_url": "https://i.ebayimg.com/images/g/w4sAAeSw6U9pob9k/s-l225.jpg",
-    "postcode": "EH22",
-    "brand_tier": "Other ES Equivalent",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
-    "era_boost": 0.0,
-    "era_notes": "Year not specified",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE",
-      "BEST_OFFER"
-    ],
-    "shipping_available": true,
-    "shipping_cost": 13.63,
-    "shipping_carrier": "Seller Postage: \u00a313.63",
-    "published_at": "2026-02-27T16:10:44.000Z",
-    "model_family": "ES-335",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      55.885567049063276,
-      -3.061167134701164
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 229.2,
-          "round_trip_miles": 458.4,
-          "drive_hours": 4.6,
-          "fuel_cost": 77.87
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (4.6h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 900.57,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 401.4,
-          "round_trip_miles": 802.8,
-          "drive_hours": 8.0,
-          "fuel_cost": 136.38
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (8.0h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 959.08,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2026-02-27T16:10:44+00:00",
-    "days_on_market": 283,
-    "is_new_today": false,
-    "initial_price": 822.7,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -26825,7 +26753,7 @@
     "title": "Very Rare Vintage 1977 Gibson ES-345 TD All Original And Stereo",
     "price": 5286.7,
     "source": "eBay UK (tim20466)",
-    "url": "https://www.ebay.co.uk/itm/206549806407?_skw=gibson+es-335&hash=item301753ed47:g:xmoAAeSwE6lqo9Il&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kxKQjXttRFVSYneR31S70zxEuMwlDw%2Fd0%2FQLHY2rgfSQSrEHn2P1ffFHoO9lDCkDk1pbz8tKfzSHd3RG51jlGkzauPljtMxAntBlUnu9CRVtj%2FeItvlscetcZNSJA9ASY%2FUhdMtxnaS3FSgz732MEabtetO84iTCSuoZBrl%2BtGYXHhRAmR3xqL5lo6N0qItxsj4SZCOTP3FXYb3FSutpxeCUEKqgZnFfF0w0fmBccmcxqt3vyNj11GqZVczdq4N2zJ7N4aAwRq3viBvsfTVOB1q5jinPcBtkm9kNWuJ7J%2F7Q%3D%3D",
+    "url": "https://www.ebay.co.uk/itm/206549806407?_skw=gibson+es-335&hash=item301753ed47:g:xmoAAeSwE6lqo9Il&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kxKQjXttRFVSYneR31S70zxEuMwlDw%2Fd0%2FQLHY2rgfSQSrEHn2P1ffFHoO9lDCkDk1pbz8tKfzSHd3RG51jlGkzauPljtMxAntBlUnu9CRVtj%2FeItvlscetcZNSJA9ASZ6n3L9fWiNuft%2B3tfsOq5y2bltF0Ffs19Dl%2B7%2FUyIW6L0FCtcPPf1p%2FlRZghUG0zqfjh82R9jjPuquSfiJyZz1d6p0bYxK8%2BFHD1Gu9cye4YZ48pFOlPTslaaunrWyxL8qAjWlQgbC4EEjKS5lf64L%2FEhJHIw638W8gMsm5q3mOg%3D%3D",
     "image_url": "https://i.ebayimg.com/images/g/xmoAAeSwE6lqo9Il/s-l225.jpg",
     "postcode": "IP11",
     "brand_tier": "Gibson USA Standard",
@@ -27049,7 +26977,7 @@
     "title": "Gibson Es-355 Electric Semi hollow guitar made in 2017",
     "price": 5986.7,
     "source": "eBay UK (kaissh0p)",
-    "url": "https://www.ebay.co.uk/itm/377622129937?_skw=gibson+335&hash=item57ec086d11:g:h5cAAeSwjzpq66CE&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mQIlr3BKWWfuBEFU%2FwJvU8U9iYcqAZHeLguGjgCbEUMcn2zypHC6NXg4VuAcHzsVZs43vvFk9O1hY80yLrqCChHvcRUT9YoCuT6Uo%2F9iRqOQqThBqva%2BTYiLwlyEQYHXAdI3qwhNwDVr2cR34K9BE5GMpxS1LfNrW%2BrFzsUfA8XUpA0ooKjMhpz8WZDIrB8pw9Z4BhM4EHA3Qx%2BUHnF%2Fi3gxAoGGW%2F2OGKYQ6ZowLKMXz9rEPPt28att4N2MZWbGnPivkzRulBrib70d3wnpmU1xJnzYgi0OK46vmV%2FndKQg%3D%3D",
+    "url": "https://www.ebay.co.uk/itm/377622129937?_skw=gibson+335&hash=item57ec086d11:g:h5cAAeSwjzpq66CE&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mQIlr3BKWWfuBEFU%2FwJvU8U9iYcqAZHeLguGjgCbEUMcn2zypHC6NXg4VuAcHzsVZs43vvFk9O1hY80yLrqCChHvcRUT9YoCuT6Uo%2F9iRqOQqThBqva%2BTYiLwlyEQYHXBEZyLHSJBYg5VZGU0Erl5NQE%2BannPD%2BfxMjdzNOgXYvtuOzMbgi3xhOSV80ix5eOq1oBY3dMTk9NqrHpmW8fXIrXjSVhzpXC5NwlQ3fRNil6Sdx7%2FHiYLlgoOPe8zD7EHpcOKolW%2Bw%2BpsrUTONmhxLPfksjhSOrRNam6LMbNRd6Q%3D%3D",
     "image_url": "https://i.ebayimg.com/images/g/h5cAAeSwjzpq66CE/s-l225.jpg",
     "postcode": "EC3R",
     "brand_tier": "Gibson USA Standard",
@@ -28329,7 +28257,7 @@
     "title": "1959 Gibson ES-350T In sunburst factory bigsby",
     "price": 10085.7,
     "source": "eBay UK (danielewi_960)",
-    "url": "https://www.ebay.co.uk/itm/840191530498?_skw=gibson+semi+hollow&hash=itemc39f515602:g:rSQAAeSwUuRrErMr&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lME%2FHM7rrXdZGUG103kywrVkfMhgww56QK0hS%2BBxQM64F%2FOvT%2B%2FUO64ThPPVocLjSAUd7UGM%2B1QJncmyAmZPI48nzr3ILV71pb4r8XrOIFOj%2B9%2FachLBbHtup74shYddDcQkTz5nGYMJJ9ir5LYjrw1BJv2UxsZSqDf4GU6Ja61Dp82UHuKymsfizFacnliZ%2BDNtoepWz52mfEMTmFmJ4EWOf9qm%2BmM3mDOSoU9SAWClAyt68CGSZru%2Bg7jZyCcBmbKxmiWdWv%2BZboVjtv6Cg%2BWDWOb2umNDcpuZdLntIqlg%3D%3D",
+    "url": "https://www.ebay.co.uk/itm/840191530498?_skw=gibson+semi+hollow&hash=itemc39f515602:g:rSQAAeSwUuRrErMr&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lME%2FHM7rrXdZGUG103kywrVkfMhgww56QK0hS%2BBxQM64F%2FOvT%2B%2FUO64ThPPVocLjSAUd7UGM%2B1QJncmyAmZPI48nzr3ILV71pb4r8XrOIFOj%2B9%2FachLBbHtup74shYddCa8xpU29b7ujJyC5s%2FVfGQCerx2mKcdWVYUhFbjAcqf19hbi5Oa3TTaA7K1ILVKk7OSwz0UZ4Ylt%2FN4qGEAktWwcOtxfAsKL2yTgO8ykTbBtiuO2LI5WHKvlVARo3W4eCwj%2BN%2F8jVgORPsipMFkQwCIKUZHk0lxrHJ26HP6kYKXA%3D%3D",
     "image_url": "https://i.ebayimg.com/images/g/rSQAAeSwUuRrErMr/s-l225.jpg",
     "postcode": "GL2",
     "brand_tier": "Gibson Custom Shop",
@@ -28487,82 +28415,6 @@
     "previous_price": 7336.7
   },
   {
-    "id": "ebay_v1|187602621647|0",
-    "title": "66/67' GIBSON ES-330TD with Bigsby",
-    "price": 6086.7,
-    "source": "eBay UK (billygondola_antiques)",
-    "url": "https://www.ebay.co.uk/itm/187602621647?_skw=gibson+semi+hollow&hash=item2badfcd4cf:g:O5UAAeSw~TNo2BTa",
-    "image_url": "https://i.ebayimg.com/images/g/O5UAAeSw~TNo2BTa/s-l225.jpg",
-    "postcode": "NW3",
-    "brand_tier": "Gibson USA Standard",
-    "year": null,
-    "era_badge": "\ud83d\udcc5 ERA UNKNOWN",
-    "era_boost": 0.0,
-    "era_notes": "Year not specified",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": false,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Collection in Person Only",
-    "published_at": "2025-09-27T16:52:46.000Z",
-    "model_family": "ES-335",
-    "spec_tags": [
-      "Bigsby"
-    ],
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.55235425644915,
-      -0.17254228983308043
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 189.6,
-          "round_trip_miles": 379.2,
-          "drive_hours": 3.8,
-          "fuel_cost": 64.42
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a36151. Higher than competitive private/used rates.",
-          "true_landed_cost": 6151.12,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 154.6,
-          "round_trip_miles": 309.2,
-          "drive_hours": 3.1,
-          "fuel_cost": 52.53
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-800 text-stone-400",
-          "verdict": "Grade C (Overpriced)",
-          "reason": "Landed at \u00a36139. Higher than competitive private/used rates.",
-          "true_landed_cost": 6139.23,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2025-09-27T16:52:46+00:00",
-    "days_on_market": 436,
-    "is_new_today": false,
-    "initial_price": 6086.7,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
     "id": "ebay_v1|117333497384|0",
     "title": "Gibson ES-345 1966 Cherry - Refin",
     "price": 7286.7,
@@ -28634,79 +28486,6 @@
     "days_on_market": 129,
     "is_new_today": false,
     "initial_price": 7286.7,
-    "price_drop": 0.0,
-    "previous_price": null
-  },
-  {
-    "id": "ebay_v1|177699310711|0",
-    "title": "1990\u2019s Riviera Customised, CTS Pots , Stormy Monday Blues Pickups",
-    "price": 975.7,
-    "source": "eBay UK (fabinnerspace)",
-    "url": "https://www.ebay.co.uk/itm/177699310711?_skw=gibson+semi+hollow&hash=item295fb44c77:g:9WgAAeSw7jRpSWWX",
-    "image_url": "https://i.ebayimg.com/images/g/9WgAAeSw7jRpSWWX/s-l225.jpg",
-    "postcode": "SP8",
-    "brand_tier": "Other ES Equivalent",
-    "year": 1990,
-    "era_badge": "\u2b50 GOOD WOOD (90s)",
-    "era_boost": 1.0,
-    "era_notes": "Honduran mahogany, early '57 Classics",
-    "has_case": true,
-    "has_repair": false,
-    "is_left_handed": false,
-    "is_auction": false,
-    "buying_options": [
-      "FIXED_PRICE"
-    ],
-    "shipping_available": false,
-    "shipping_cost": 0.0,
-    "shipping_carrier": "Collection in Person Only",
-    "published_at": "2025-12-22T15:52:30.000Z",
-    "model_family": "ES-335",
-    "is_satin": false,
-    "fake_risk": false,
-    "fake_reason": "",
-    "coords": [
-      51.03723640140842,
-      -2.2909292816901425
-    ],
-    "hubs": {
-      "Hull": {
-        "travel": {
-          "one_way_miles": 255.6,
-          "round_trip_miles": 511.2,
-          "drive_hours": 5.1,
-          "fuel_cost": 86.84
-        },
-        "evaluation": {
-          "grade": "C",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Too Far",
-          "reason": "Drive time (5.1h) exceeds the 4.5h hard travel cap.",
-          "true_landed_cost": 1062.54,
-          "case_penalty": 0
-        }
-      },
-      "Somerset": {
-        "travel": {
-          "one_way_miles": 42.0,
-          "round_trip_miles": 84.0,
-          "drive_hours": 0.8,
-          "fuel_cost": 14.27
-        },
-        "evaluation": {
-          "grade": "B",
-          "badge_class": "bg-stone-700 text-stone-300",
-          "verdict": "Grade B (General ES)",
-          "reason": "Landed at \u00a3990.",
-          "true_landed_cost": 989.97,
-          "case_penalty": 0
-        }
-      }
-    },
-    "first_seen": "2025-12-22T15:52:30+00:00",
-    "days_on_market": 350,
-    "is_new_today": false,
-    "initial_price": 975.7,
     "price_drop": 0.0,
     "previous_price": null
   },
@@ -28789,7 +28568,7 @@
     "title": "Gibson ES-175D Vintage Sunburst Hollowbody Electric Guitar, Case, 2000 - Used",
     "price": 4500.0,
     "source": "eBay UK (fair_deal_music_holdings)",
-    "url": "https://www.ebay.co.uk/itm/128176635667?_skw=gibson+semi+hollow&hash=item1dd7ec3f13:g:BgEAAeSwCb5q7GRp&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m%2B2dQq41g1e%2Fo19%2BXDM3deuwDGfrXEikDWwS8jAd98qehrP6gljFFYt4SpB6ycvJIPKlWyH7XCQGUUlO1DSLQS0H7NdmqxTCOXNnvktqBrZNhQI8d4%2BGhXSxRyOhweUS8qYaSCFouyCQrWR1hlYPw%2FB2KhVgUOe9HmTrvmZd66rD2Kx04D%2BPkDVyw1uYfqsHsPTnJlouYQmcQ6KXqgXQ35wYYlOi3EX%2FSJY%2FqNtQWurvNXWgeX9FWkZq3FKVj5c6zZa2c5CAVfBjUywjHBbxgniu3swwzZsd0H3Q0QFlowcA%3D%3D",
+    "url": "https://www.ebay.co.uk/itm/128176635667?_skw=gibson+semi+hollow&hash=item1dd7ec3f13:g:BgEAAeSwCb5q7GRp&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m%2B2dQq41g1e%2Fo19%2BXDM3deuwDGfrXEikDWwS8jAd98qehrP6gljFFYt4SpB6ycvJIPKlWyH7XCQGUUlO1DSLQS0H7NdmqxTCOXNnvktqBrZNhQI8d4%2BGhXSxRyOhweUS%2F1%2FApRv0tDtoHz4a8Zn%2BZzdTpnximDhS1fitPoMqyYhsodd6FPIk0QLMO161RVvE%2FakA7PwEDxUXf9Xet%2BU34Zr%2B38x%2BrcfjPBWoAJSUjzwu0WONmyp7bCikHxu%2BjIWRdXdrVz5gcji%2Fh6ItC7Ng%2BZgeIxg64bdGkNDnpyfaubBw%3D%3D",
     "image_url": "https://i.ebayimg.com/images/g/BgEAAeSwCb5q7GRp/s-l225.jpg",
     "postcode": "B18",
     "brand_tier": "Gibson USA Standard",
